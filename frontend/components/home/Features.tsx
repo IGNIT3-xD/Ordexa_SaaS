@@ -28,7 +28,7 @@ export const Features = () => {
     const isDark = mounted ? resolvedTheme === "dark" : true;
 
     return (
-        <section className="main-layout py-8 md:py-12">
+        <section className="main-layout pt-4 pb-8 md:pb-12">
             <div className="text-center mb-8">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {

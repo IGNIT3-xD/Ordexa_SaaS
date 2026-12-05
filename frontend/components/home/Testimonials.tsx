@@ -26,7 +26,7 @@ export const Testimonials = () => {
                 </p>
 
                 <div className="mt-5 border-t border-border/50 pt-4 dark:border-white/10">
-                    <p className="font-raleway text-sm font-medium text-color">
+                    <p className="font-raleway text-sm md:text-lg font-medium text-color">
                         {t(`${key}.name`)}
                     </p>
                     <p className="mt-0.5 text-xs para-color">

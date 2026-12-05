@@ -1,50 +1,26 @@
+"use client";
+
 import { useTranslations } from "next-intl";
-import StackScroll, { StackCard } from "../ui/CardsReveal";
+import { MapPin, Share2, ShieldCheck, Shirt, Truck } from "lucide-react";
+import { SpinRingStats, type SpinRingStatInput } from "@/components/ui/SpinRingStats";
+
+const STEP_ICONS = [Shirt, Share2, ShieldCheck, Truck, MapPin];
 
 export const HowItWorks = () => {
     const t = useTranslations("HowItWorks");
 
-    const cards: StackCard[] = [
-        {
-            title: t("steps.step1.title"),
-            index: "01",
-            lede: "Setup your catalog",
-            body: t("steps.step1.description"),
-            tone: "1",
-        },
-        {
-            title: t("steps.step2.title"),
-            index: "02",
-            lede: "Reach your customers",
-            body: t("steps.step2.description"),
-            tone: "2",
-        },
-        {
-            title: t("steps.step3.title"),
-            index: "03",
-            lede: "Protect your business",
-            body: t("steps.step3.description"),
-            tone: "3",
-        },
-        {
-            title: t("steps.step4.title"),
-            index: "04",
-            lede: "Automate delivery",
-            body: t("steps.step4.description"),
-            tone: "4",
-        },
-        {
-            title: t("steps.step5.title"),
-            index: "05",
-            lede: "Keep them updated",
-            body: t("steps.step5.description"),
-            tone: "5",
-        },
-    ];
+    const stats: SpinRingStatInput[] = STEP_ICONS.map((icon, i) => ({
+        title: t(`steps.step${i + 1}.title`),
+        value: String(i + 1).padStart(2, "0"),
+        note: t(`steps.step${i + 1}.description`),
+        icon,
+    }));
 
     return (
-        <section className="main-layout pt-8 md:pt-12 z-10">
-            <div className="text-center mb-8">
+        <section
+            className="main-layout z-10 pt-8 md:pt-12 [--srs-ink:#1a1a1b] [--srs-muted:#151415ea] [--srs-btn-bg:rgba(20,20,22,0.06)] [--srs-btn-hover:rgba(20,20,22,0.1)] dark:[--srs-ink:#F5F5F0] dark:[--srs-muted:#b3b3ad] dark:[--srs-btn-bg:rgba(255,255,255,0.08)] dark:[--srs-btn-hover:rgba(255,255,255,0.14)]"
+        >
+            <div className="text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
                         Anim: (chunks) => (
@@ -54,12 +30,15 @@ export const HowItWorks = () => {
                         ),
                     })}
                 </h2>
-                <p className="para-color para">
-                    {t('subheading')}
-                </p>
+                <p className="para para-color">{t("subheading")}</p>
             </div>
 
-            <StackScroll cards={cards} />
+            <SpinRingStats
+                stats={stats}
+                hideHeader
+                className="px-0 py-0 sm:px-0 md:py-0"
+                style={{ backgroundColor: "transparent",}}
+            />
         </section>
     );
 };
