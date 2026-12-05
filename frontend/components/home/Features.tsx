@@ -28,7 +28,7 @@ export const Features = () => {
     const isDark = mounted ? resolvedTheme === "dark" : true;
 
     return (
-        <section className="main-layout py-8 md:py-12">
+        <section className="main-layout pt-4 pb-8 md:pb-12">
             <div className="text-center mb-8">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
@@ -53,17 +53,17 @@ export const Features = () => {
                         icon={icon}
                         webcam={false}
                         tint={isDark ? "#322F3C" : "#ffffff"}
-                        metalness={0.7}
+                        metalness={0.6}
                         roughness={0.3}
                         blurStrength={6}
-                        shine={0.7}
+                        shine={1}
                         glare={0.5}
-                        grayscale={1}
+                        grayscale={0}
                         warp={0.6}
                         warpScale={1}
                         bevel={2}
                         tiltStrength={12}
-                        radius={16}
+                        radius={26}
                         width="100%"
                         height={280}
                         enableTilt
