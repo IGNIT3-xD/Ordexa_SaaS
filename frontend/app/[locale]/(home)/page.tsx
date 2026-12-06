@@ -1,6 +1,7 @@
 import { Features } from '@/components/home/Features';
 import { Hero } from '@/components/home/Hero';
 import { HowItWorks } from '@/components/home/HowItWorks';
+import { Pricing } from '@/components/home/Pricing';
 import { Testimonials } from '@/components/home/Testimonials';
 import { TrustedBy } from '@/components/home/TrustedBy';
 
@@ -12,6 +13,7 @@ export default function HomePage() {
       <HowItWorks />
       <Features />
       <Testimonials />
+      <Pricing />
     </main>
   );
 }
