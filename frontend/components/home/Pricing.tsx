@@ -43,7 +43,7 @@ export const Pricing = () => {
             cta: t("monthlyPlan.cta"),
             popular: true,
             showSave: isYearly,
-            colors: ["#ea580c", "#f97316", "#fb923c"],
+            colors: ["#FF6900", "#f97316", "#fb923c"],
             glowColor: "#f97316",
         },
         {
@@ -63,7 +63,7 @@ export const Pricing = () => {
 
     return (
         <section className="main-layout py-8 md:py-12">
-            <div className="mb-8 text-center">
+            <div className="mb-12 text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
                         Anim: (chunks) => (
@@ -137,7 +137,7 @@ export const Pricing = () => {
                         revealDuration={600}
                         spotlight={0.5}
                         glow={0.5}
-                        opacity={0.5}
+                        opacity={plan.popular ? 0.8 : 0.5}
                         fade={0.7}
                         trigger={plan.popular ? "always" : "hover"}
                         radius={24}
