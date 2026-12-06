@@ -54,7 +54,7 @@ export const Testimonials = () => {
                 </p>
             </div>
 
-            <div className="group relative mt-8">
+            <div className="group relative mt-12">
                 <div
                     className="animate-marquee-ltr"
                     style={{ "--marquee-duration": "55s" } as React.CSSProperties}

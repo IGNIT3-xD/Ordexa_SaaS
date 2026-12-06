@@ -29,7 +29,7 @@ export const Features = () => {
 
     return (
         <section className="main-layout pt-4 pb-8 md:pb-12">
-            <div className="text-center mb-8">
+            <div className="text-center mb-12">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
                         Anim: (chunks) => (

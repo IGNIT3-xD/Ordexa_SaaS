@@ -143,5 +143,35 @@
             "cta": "Go Enterprise"
         },
         "popular": "Most Popular"
+    },
+    "FAQ": {
+        "heading": "Frequently Asked <Anim>Questions</Anim>",
+        "subheading": "Everything you need to know about Ordexa. Can't find the answer you're looking for? Reach out to our team.",
+        "contactText": "Still have questions?",
+        "contactBtn": "Contact Support",
+        "q1": {
+            "question": "Do I need a website to use Ordexa?",
+            "answer": "No. Ordexa is a complete standalone platform. You can keep selling entirely on Facebook. Ordexa generates a unique order form link that you share with your customers in Messenger. They fill it out, and the order lands in your dashboard."
+        },
+        "q2": {
+            "question": "How does the Fraud Checker work?",
+            "answer": "We integrate with FraudBD to check the customer's phone number against historical courier data across Bangladesh. This includes their total parcels, successful deliveries, and cancellations. The system assigns a risk score so you know if a COD order is likely to be returned before you confirm it."
+        },
+        "q3": {
+            "question": "Can I book couriers directly from Ordexa?",
+            "answer": "Yes. Our Pro and Enterprise plans offer 1-click Steadfast booking. You can confirm an order and book the courier instantly without ever leaving your dashboard. Tracking codes are automatically generated and synced back into your system."
+        },
+        "q4": {
+            "question": "What happens when I hit my order limit on the Free plan?",
+            "answer": "You can still browse and manage existing orders, but you won't be able to confirm new ones. To continue accepting orders, you can upgrade to the Monthly or Yearly plan at any time. Your data will carry over seamlessly."
+        },
+        "q5": {
+            "question": "Do my customers need to create an account?",
+            "answer": "Absolutely not. Your customers only need to click the form link, fill in their name, phone, and address, and submit. It takes less than 60 seconds and works perfectly on mobile."
+        },
+        "q6": {
+            "question": "Is my business data safe?",
+            "answer": "Security is our top priority. All data is encrypted at rest and in transit. Courier credentials are stored using AES-256 encryption, and your data is completely isolated from other sellers on the platform."
+        }
     }
 }
