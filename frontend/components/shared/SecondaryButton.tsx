@@ -7,9 +7,10 @@ import { useEffect, useState } from "react"
 interface SecondaryButtonProps {
     btnText: string
     href?: string
+    className?: string
 }
 
-export default function SecondaryButton({ btnText, href }: SecondaryButtonProps) {
+export default function SecondaryButton({ btnText, href, className }: SecondaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -18,7 +19,7 @@ export default function SecondaryButton({ btnText, href }: SecondaryButtonProps)
     const isDark = mounted ? resolvedTheme === "dark" : true;
 
     return (
-        <div>
+        <div className={className}>
             <SpecularButton
                 href={href}
                 size="sm"

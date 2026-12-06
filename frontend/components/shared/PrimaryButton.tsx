@@ -7,9 +7,10 @@ import { useEffect, useState } from "react"
 interface PrimaryButtonProps {
     btnText: string
     href?: string
+    className?: string
 }
 
-export default function PrimaryButton({ btnText, href }: PrimaryButtonProps) {
+export default function PrimaryButton({ btnText, href, className }: PrimaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -18,8 +19,8 @@ export default function PrimaryButton({ btnText, href }: PrimaryButtonProps) {
     const isDark = mounted ? resolvedTheme === "dark" : true;
 
     return (
-        <div>
-            <SpecularButton
+        <div className={className}>
+            <SpecularButton 
                 href={href}
                 size="sm"
                 radius={20}

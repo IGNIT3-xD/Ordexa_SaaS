@@ -91,5 +91,57 @@
             "brand": "Style Hub",
             "location": "Rajshahi"
         }
+    },
+    "Pricing": {
+        "heading": "Simple, transparent <Anim>pricing</Anim>",
+        "subheading": "Start for free, upgrade when you're ready to scale. No hidden fees.",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "save": "Save 16%",
+        "free": {
+            "name": "Starter",
+            "price": "Free",
+            "period": "forever",
+            "description": "Perfect for new sellers testing the waters.",
+            "features": [
+                "Up to 5 orders / month",
+                "Manual courier tracking entry",
+                "Basic product catalog",
+                "Standard customer order form",
+                "1 Staff account"
+            ],
+            "cta": "Start for Free"
+        },
+        "monthlyPlan": {
+            "name": "Pro",
+            "price": "599",
+            "period": "/ month",
+            "description": "For growing brands handling daily orders.",
+            "features": [
+                "Up to 1,000 orders / month",
+                "Automated Steadfast Booking",
+                "FraudBD Checker included",
+                "Automated Messenger Updates",
+                "Up to 3 Staff accounts",
+                "PDF Invoice Generation"
+            ],
+            "cta": "Upgrade to Pro"
+        },
+        "yearlyPlan": {
+            "name": "Enterprise",
+            "price": "5,999",
+            "period": "/ year",
+            "description": "For established brands scaling up fast.",
+            "features": [
+                "Unlimited orders",
+                "All Pro features included",
+                "Priority Customer Support",
+                "Advanced Analytics Dashboard",
+                "Unlimited Staff accounts",
+                "Custom Branding"
+            ],
+            "cta": "Go Enterprise"
+        },
+        "popular": "Most Popular"
     }
 }
