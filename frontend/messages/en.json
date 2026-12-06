@@ -173,5 +173,30 @@
             "question": "Is my business data safe?",
             "answer": "Security is our top priority. All data is encrypted at rest and in transit. Courier credentials are stored using AES-256 encryption, and your data is completely isolated from other sellers on the platform."
         }
+    },
+    "Footer": {
+        "description": "The all-in-one operating system for Bangladeshi fashion sellers. Manage orders, prevent fraud, and automate deliveries effortlessly.",
+        "productTitle": "Product",
+        "productLinks": {
+            "features": "Features",
+            "pricing": "Pricing",
+            "howItWorks": "How it Works",
+            "faq": "FAQ"
+        },
+        "legalTitle": "Ordexa",
+        "legalLinks": {
+            "about": "About Us",
+            "contact": "Contact",
+            "privacy": "Privacy Policy",
+            "terms": "Terms of Service",
+            "refund": "Refund Policy"
+        },
+        "contactTitle": "Contact Us",
+        "contactInfo": {
+            "email": "support@ordexa.com",
+            "phone": "+880 1700-000000",
+            "address": "Dhaka, Bangladesh"
+        },
+        "copyrights": "© 2026 Ordexa All rights reserved."
     }
 }

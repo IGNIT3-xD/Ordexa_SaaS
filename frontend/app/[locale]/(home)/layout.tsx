@@ -1,3 +1,4 @@
+import Footer from '@/components/shared/Footer';
 import LightRays from '@/components/ui/LightRays';
 
 export default function HomeLayout({
@@ -37,6 +38,7 @@ export default function HomeLayout({
 
             <div className="relative z-10">
                 {children}
+                <Footer />
             </div>
         </div>
     );
