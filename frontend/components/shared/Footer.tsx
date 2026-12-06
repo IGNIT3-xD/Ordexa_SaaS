@@ -48,6 +48,7 @@ export default function Footer() {
                 doodleCount={0}
                 legal={legal}
                 columns={col}
+                className="max-h-auto"
             />
         </div>
     )
