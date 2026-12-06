@@ -263,7 +263,7 @@ export interface DoodleCrewFooterProps {
 }
 
 const PRESETS = {
-  auto: { background: "var(--color-background, #ffffff)", ink: "var(--color-foreground, #0d0d0d)", accent: "#ff6b2c" },
+  auto: { background: "color-mix(in srgb, var(--color-background, #ffffff) 50%, transparent)", ink: "var(--color-foreground, #0d0d0d)", accent: "#ff6b2c" },
   paper: { background: "#ffffff", ink: "#0d0d0d", accent: "#ff6b2c" },
   night: { background: "#0e0e10", ink: "#f4f1ea", accent: "#ff8a3d" },
   riso: { background: "#f4f2ff", ink: "#2433c9", accent: "#ff4f8b" },
@@ -1224,10 +1224,10 @@ const CSS =
   ".dcf-brand{display:flex;align-items:center;gap:10px;grid-column:1;grid-row:1}" +
   ".dcf-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:2px solid var(--dcf-ink);background:var(--dcf-bg);transform:rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}" +
   ".dcf-brand:hover .dcf-logo{transform:rotate(8deg) scale(1.06)}" +
-  ".dcf-brandname{font-weight:800;font-size:19px;letter-spacing:-.02em}" +
+  ".dcf-brandname{font-weight:700;font-size:18px;letter-spacing:-.02em;font-family:raleway}" +
   ".dcf-blurb{grid-column:1;grid-row:2;font-family:var(--dcf-serif);font-size:15px;line-height:1.55;color:var(--dcf-soft);max-width:34ch}" +
-  ".dcf-cols{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}" +
-  ".dcf-coltitle{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}" +
+  ".dcf-cols{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}" +
+  ".dcf-coltitle{font-size:14px;font-family:raleway;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}" +
   ".dcf-col li{margin:0 0 7px}" +
   ".dcf-link{position:relative;display:inline-block;font-size:14px;font-weight:550;color:var(--dcf-soft);padding:2px 0;transition:color .2s}" +
   ".dcf-link:hover{color:var(--dcf-ink)}" +
@@ -1235,7 +1235,7 @@ const CSS =
   ".dcf-squiggle path{fill:none;stroke:var(--dcf-accent);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s cubic-bezier(.4,0,.2,1)}" +
   ".dcf-link:hover .dcf-squiggle path,.dcf-link:focus-visible .dcf-squiggle path{stroke-dashoffset:0}" +
   // world
-  ".dcf-world{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,48px) var(--dcf-pad) 0;max-width:1360px;width:100%;margin:0 auto}" +
+  ".dcf-world{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:1280px;width:100%;margin:0 auto}" +
   ".dcf-stage{position:relative;z-index:1}" +
   ".dcf-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}" +
   ".dcf-svg text{fill:var(--dcf-ink)}" +
@@ -1293,7 +1293,7 @@ const CSS =
   ".dcf-inline{display:flex;flex-wrap:wrap;gap:4px 18px}" +
   ".dcf-inline .dcf-link{font-size:13px}" +
   ".dcf-socials .dcf-link{color:var(--dcf-ink);font-weight:700}" +
-  ".dcf-totop{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--dcf-ink);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}" +
+  ".dcf-totop{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#FF6900;color:white;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}" +
   ".dcf-totop svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}" +
   ".dcf-totop:hover{transform:translateY(-2px)}" +
   ".dcf-totop:hover svg{animation:dcf-up .6s ease-in-out infinite}" +
