@@ -198,5 +198,18 @@
             "address": "Dhaka, Bangladesh"
         },
         "copyrights": "© 2026 Ordexa All rights reserved."
+    },
+    "Login": {
+        "welcome": "Welcome back",
+        "desc": "Login to your Ordexa account",
+        "email": "Email",
+        "password": "Password",
+        "forget": "Forgot your password?",
+        "loginBtn": "Login to your account",
+        "divider": "Or continue with",
+        "emailPlaceholder": "Enter your email",
+        "passwordPlaceholder": "Enter your password",
+        "signUpBtn": "Sign up",
+        "signUpDesc": "Don't have an account?"
     }
 }

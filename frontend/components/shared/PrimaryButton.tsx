@@ -8,10 +8,11 @@ interface PrimaryButtonProps {
     btnText: string
     href?: string
     className?: string
-    type?: "button" | "reset" | "submit"
+    type?: "button" | "reset" | "submit",
+    isDisable?: boolean
 }
 
-export default function PrimaryButton({ btnText, href, className, type }: PrimaryButtonProps) {
+export default function PrimaryButton({ btnText, href, className, type, isDisable }: PrimaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -40,6 +41,7 @@ export default function PrimaryButton({ btnText, href, className, type }: Primar
                 proximity={250}
                 className="font-raleway"
                 type={type}
+                disabled={isDisable}
             >
                 {btnText}
             </SpecularButton>

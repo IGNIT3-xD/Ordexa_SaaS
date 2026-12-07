@@ -17,11 +17,12 @@ export const useLogin = () => {
             const res = await api.post("/auth/login", data);
             return res.data;
         },
-        onSuccess: (data) => {
+        onSuccess: async (data) => {
             console.log(data);
-            
-            queryClient.invalidateQueries({ queryKey: ["me"] });
-            router.push("/dashboard");
+
+            await queryClient.invalidateQueries({ queryKey: ["me"] });
+            router.push("/");
+            router.refresh();
         },
     });
 };

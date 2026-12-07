@@ -1,61 +1,221 @@
-import { cn } from "cn"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { cn } from "cn";
+import Link from "next/link";
+import { isAxiosError } from "axios";
+import { useForm } from "@tanstack/react-form";
+import { useTranslations } from "next-intl";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import Link from "next/link"
-import PrimaryButton from "../shared/PrimaryButton"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+import PrimaryButton from "../shared/PrimaryButton";
+import { useLogin } from "@/hooks/useAuthMutations";
+import { loginFormSchema } from "@/schema/auth/auth.schema";
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const t = useTranslations("Login");
+  const login = useLogin();
+
+  // Extract a readable API error message.
+  const getErrorMessage = (error: unknown) => {
+    if (isAxiosError(error)) {
+      const message = error.response?.data?.message;
+
+      if (Array.isArray(message)) {
+        return message.join(", ");
+      }
+
+      if (typeof message === "string") {
+        return message;
+      }
+    }
+
+    return "Something went wrong. Please try again.";
+  };
+
+  const form = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+
+    validators: {
+      onBlur: loginFormSchema,
+      onSubmit: loginFormSchema,
+    },
+
+    onSubmit: async ({ value }) => {
+      try {
+        await login.mutateAsync(value);
+      } catch {
+        // The mutation stores the error in login.error.
+        // We display it below the form fields.
+      }
+    },
+  });
+
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card className="overflow-hidden p-0">
+    <div
+      className={cn("flex flex-col gap-6", className)}
+      {...props}
+    >
+      <Card className="overflow-hidden p-0 bg-white/40 dark:bg-black/40">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <form className="p-6 md:p-8">
+          <form
+            className="p-6 md:p-8"
+            onSubmit={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              void form.handleSubmit();
+            }}
+          >
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-raleway font-medium">Welcome back</h1>
+                <h1 className="text-2xl font-raleway font-medium">
+                  {t("welcome")}
+                </h1>
+
                 <p className="text-balance text-muted-foreground">
-                  Login to your Ordexa account
+                  {t("desc")}
                 </p>
               </div>
+
+              {/* Email */}
+              <form.Field name="email">
+                {(field) => {
+                  const error = field.state.meta.errors[0]?.message;
+
+                  return (
+                    <Field>
+                      <FieldLabel htmlFor={field.name}>
+                        {t("email")}
+                      </FieldLabel>
+
+                      <Input
+                        id={field.name}
+                        name={field.name}
+                        type="email"
+                        placeholder={t("emailPlaceholder")}
+                        autoComplete="email"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => {
+                          login.reset();
+                          field.handleChange(e.target.value);
+                        }}
+                        aria-invalid={!!error}
+                        aria-describedby={
+                          error ? `${field.name}-error` : undefined
+                        }
+                        className="border border-black/15 dark:border-white/15 rounded-full"
+                      />
+
+                      {error && (
+                        <p
+                          id={`${field.name}-error`}
+                          className="text-sm text-destructive"
+                        >
+                          {error}
+                        </p>
+                      )}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+
+              {/* Password */}
+              <form.Field name="password">
+                {(field) => {
+                  const error = field.state.meta.errors[0]?.message;
+
+                  return (
+                    <Field>
+                      <div className="flex items-center">
+                        <FieldLabel htmlFor={field.name}>
+                          {t("password")}
+                        </FieldLabel>
+
+                        <Link
+                          href="/"
+                          className="ml-auto text-sm underline-offset-2 hover:underline"
+                        >
+                          {t("forget")}
+                        </Link>
+                      </div>
+
+                      <Input
+                        id={field.name}
+                        name={field.name}
+                        type="password"
+                        placeholder={t("passwordPlaceholder")}
+                        autoComplete="current-password"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => {
+                          login.reset();
+                          field.handleChange(e.target.value);
+                        }}
+                        aria-invalid={!!error}
+                        aria-describedby={
+                          error ? `${field.name}-error` : undefined
+                        }
+                        className="border border-black/15 dark:border-white/15 rounded-full"
+                      />
+
+                      {error && (
+                        <p
+                          id={`${field.name}-error`}
+                          className="text-sm text-destructive"
+                        >
+                          {error}
+                        </p>
+                      )}
+                    </Field>
+                  );
+                }}
+              </form.Field>
+
+              {/* API Error */}
+              {login.isError && (
+                <p
+                  role="alert"
+                  className="text-sm text-destructive text-center"
+                >
+                  {getErrorMessage(login.error)}
+                </p>
+              )}
+
+              {/* Submit */}
               <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter Your Email"
-                  required
+                <PrimaryButton
+                  type="submit"
+                  btnText={
+                    login.isPending
+                      ? "Logging in..."
+                      : t("loginBtn")
+                  }
+                  isDisable={login.isPending}
+                  className="w-full *:w-full"
                 />
               </Field>
-              <Field>
-                <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <Link
-                    href="/"
-                    className="ml-auto text-sm underline-offset-2 hover:underline"
-                  >
-                    Forgot your password?
-                  </Link>
-                </div>
-                <Input id="password" type="password" placeholder="Enter Your Password" required />
-              </Field>
-              <Field>
-                <PrimaryButton type="submit" btnText={"Login to your account"} className="w-full *:w-full" />
-              </Field>
-              <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                Or continue with
+
+              <FieldSeparator className="*:bg-transparent">
+                {t("divider")}
               </FieldSeparator>
+
+              {/* Social Login */}
               <Field className="grid grid-cols-2 gap-4">
                 <Button variant="outline" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -66,6 +226,7 @@ export function LoginForm({
                   </svg>
                   <span className="sr-only">Login with Google</span>
                 </Button>
+
                 <Button variant="outline" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
@@ -76,24 +237,32 @@ export function LoginForm({
                   <span className="sr-only">Login with Meta</span>
                 </Button>
               </Field>
+
               <FieldDescription className="text-center">
-                Don&apos;t have an account? <a href="#">Sign up</a>
+                {t("signUpDesc")}{" "}
+                <Link href="/register">
+                  {t("signUpBtn")}
+                </Link>
               </FieldDescription>
             </FieldGroup>
           </form>
+
           <div className="relative hidden bg-muted md:block">
-            {/* <img
-              src="./"
-              alt="Image"
-              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-            /> */}
+            {/* Your login illustration */}
           </div>
         </CardContent>
       </Card>
+
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        By clicking continue, you agree to our{" "}
+        <Link href="/terms" className="underline">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline">
+          Privacy Policy
+        </Link>.
       </FieldDescription>
     </div>
-  )
+  );
 }
