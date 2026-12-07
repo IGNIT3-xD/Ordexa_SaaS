@@ -8,9 +8,10 @@ interface PrimaryButtonProps {
     btnText: string
     href?: string
     className?: string
+    type?: "button" | "reset" | "submit"
 }
 
-export default function PrimaryButton({ btnText, href, className }: PrimaryButtonProps) {
+export default function PrimaryButton({ btnText, href, className, type }: PrimaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -20,7 +21,7 @@ export default function PrimaryButton({ btnText, href, className }: PrimaryButto
 
     return (
         <div className={className}>
-            <SpecularButton 
+            <SpecularButton
                 href={href}
                 size="sm"
                 radius={20}
@@ -38,6 +39,7 @@ export default function PrimaryButton({ btnText, href, className }: PrimaryButto
                 followMouse
                 proximity={250}
                 className="font-raleway"
+                type={type}
             >
                 {btnText}
             </SpecularButton>
