@@ -14,10 +14,12 @@ export const registerSchema = z.object({
     }),
 });
 
-export const loginSchema = z.object({
-    body: z.object({
-        email: z.email({ error: "Please provide a valid email address" }),
-        password: z.string().min(1, { error: "Password is required" }),
+export const loginFormSchema = z.object({
+    email: z.email({
+        error: "Please provide a valid email address",
+    }),
+    password: z.string().min(1, {
+        error: "Password is required",
     }),
 });
 
@@ -52,3 +54,5 @@ export const resetPasswordSchema = z.object({
             .regex(/[^A-Za-z0-9]/, { error: "Password must contain at least one special character" }),
     }),
 });
+
+export type LoginFormValues = z.infer<typeof loginFormSchema>;

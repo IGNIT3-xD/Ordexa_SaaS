@@ -44,11 +44,22 @@ api.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config;
 
-        if (error.response?.status === 401 && !originalRequest._retry) {
-            if (originalRequest.url === "/auth/refresh" || originalRequest.url === "/auth/login") {
-                return Promise.reject(error);
-            }
+        // Skip refresh logic for auth endpoints, including /my-profile
+        // These endpoints return 401 for legitimate "not logged in" reasons,
+        // not because a valid session expired.
+        const skipRefresh = [
+            "/auth/login",
+            "/auth/register",
+            "/auth/refresh",
+            "/auth/logout",
+            "/my-profile",
+        ].some((url) => originalRequest.url?.includes(url));
 
+        if (skipRefresh) {
+            return Promise.reject(error);
+        }
+
+        if (error.response?.status === 401 && !originalRequest._retry) {
             if (isRefreshing) {
                 return new Promise((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
@@ -66,14 +77,23 @@ api.interceptors.response.use(
                 return api(originalRequest);
             } catch (refreshError) {
                 processQueue(refreshError);
+
+                // Only redirect if we're NOT already on the login/register page
                 if (typeof window !== "undefined") {
-                    window.location.href = "/auth/login";
+                    const isOnAuthPage =
+                        window.location.pathname.includes("/login") ||
+                        window.location.pathname.includes("/register");
+
+                    if (!isOnAuthPage) {
+                        window.location.href = "/login";
+                    }
                 }
                 return Promise.reject(refreshError);
             } finally {
                 isRefreshing = false;
             }
         }
+
         return Promise.reject(error);
     }
 );
