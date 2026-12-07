@@ -51,7 +51,7 @@ export function LoginForm({
                 <Input id="password" type="password" placeholder="Enter Your Password" required />
               </Field>
               <Field>
-                <PrimaryButton type="submit" btnText={"Login"} className="w-full *:w-full" />
+                <PrimaryButton type="submit" btnText={"Login to your account"} className="w-full *:w-full" />
               </Field>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
                 Or continue with
@@ -82,11 +82,11 @@ export function LoginForm({
             </FieldGroup>
           </form>
           <div className="relative hidden bg-muted md:block">
-            <img
-              src="/placeholder.svg"
+            {/* <img
+              src="./"
               alt="Image"
               className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-            />
+            /> */}
           </div>
         </CardContent>
       </Card>

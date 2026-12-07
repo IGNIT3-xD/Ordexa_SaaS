@@ -1,7 +1,44 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { NextRequest, NextResponse } from "next/server";
 
-export default createMiddleware(routing);
+// Initialize the next-intl proxy
+const intlMiddleware = createMiddleware(routing);
+
+export default function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // 1. Check for the presence of the auth cookie
+  const hasAuthCookie = request.cookies.has("accessToken");
+
+  // 2. Define which paths require authentication
+  const isProtectedPath = pathname.includes("/dashboard") || pathname.includes("/onboarding");
+
+  // 3. Define which paths are for guests only (like login/register)
+  const isAuthPath = pathname.includes("/login") || pathname.includes("/register");
+
+  // 4. Extract the locale from the URL (e.g., "/en/dashboard" -> "en")
+  const locale = pathname.split("/")[1] || routing.defaultLocale;
+  const hasLocale = routing.locales.includes(locale as any);
+
+  // 5. Authentication Guard Logic
+  if (isProtectedPath && !hasAuthCookie) {
+    // If trying to access dashboard without auth, redirect to login
+    return NextResponse.redirect(
+      new URL(`/${hasLocale ? locale : routing.defaultLocale}/login`, request.url)
+    );
+  }
+
+  if (isAuthPath && hasAuthCookie) {
+    // If trying to access login/register while already logged in, redirect to dashboard
+    return NextResponse.redirect(
+      new URL(`/${hasLocale ? locale : routing.defaultLocale}/dashboard`, request.url)
+    );
+  }
+
+  // 6. Let next-intl handle the locale routing for all other paths
+  return intlMiddleware(request);
+}
 
 export const config = {
   // Match all pathnames except for
