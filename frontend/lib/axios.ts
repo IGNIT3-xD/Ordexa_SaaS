@@ -52,7 +52,7 @@ api.interceptors.response.use(
             "/auth/register",
             "/auth/refresh",
             "/auth/logout",
-            "/my-profile",
+            // "/my-profile",
         ].some((url) => originalRequest.url?.includes(url));
 
         if (skipRefresh) {
