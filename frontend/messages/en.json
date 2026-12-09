@@ -240,5 +240,27 @@
         "verificationDesc": "We've sent a 6-digit code to",
         "verificationCode": "Verification Code",
         "verificationBtn": "Verify & Login"
+    },
+    "VerifyEmail": {
+        "title": "Verify your email",
+        "desc": "We've sent a 6-digit code to",
+        "descFallback": "your email address",
+        "codeLabel": "Verification Code",
+        "codePlaceholder": "000000",
+        "verifyBtn": "Verify & Continue",
+        "verifying": "Verifying...",
+        "resendText": "Didn't receive the code?",
+        "resendBtn": "Resend Code",
+        "resending": "Sending...",
+        "resendSuccess": "A new code has been sent to your email.",
+        "warningTitle": "Time Sensitive",
+        "warning": "If you don't verify your account within 15 minutes, your account will be automatically deleted. You'll need to sign up again.",
+        "backToLogin": "Back to login",
+        "errors": {
+            "invalidCode": "Invalid verification code. Please try again.",
+            "expiredCode": "This code has expired. Please request a new one.",
+            "tooManyAttempts": "Too many failed attempts. Please try again later.",
+            "codeRequired": "Please enter the 6-digit code."
+        }
     }
 }
