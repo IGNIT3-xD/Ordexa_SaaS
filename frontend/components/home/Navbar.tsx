@@ -9,6 +9,7 @@ import GooeyNav from "../ui/GooeyNav";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
 import Link from "next/link";
+import { useAuth } from "@/providers/auth-provider";
 
 const NAV_LABELS = {
     en: ["Home", "About", "Skills", "Projects", "Contact"],
@@ -20,6 +21,9 @@ const SECTIONS = ["hero", "about", "skills", "projects", "contact"];
 export function Navbar() {
     const locale = useLocale();
     const { resolvedTheme } = useTheme();
+
+    const me = useAuth()
+    console.log(me);
 
     const [mounted, setMounted] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
