@@ -2,6 +2,7 @@
 
 import { createContext, useContext, ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 import { api } from "@/lib/axios";
 
 interface User {
@@ -28,8 +29,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             try {
                 const res = await api.get("/my-profile");
                 return res.data as User;
-            } catch (error: any) {
-                if (error.response?.status === 401)
+            } catch (error) {
+                if (isAxiosError(error) && error.response?.status === 401)
                     return null; // Not logged in
                 throw error;
             }

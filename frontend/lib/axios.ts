@@ -1,7 +1,9 @@
 import axios from 'axios'
 
 export const api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
+    // Always hit our own `/api` route handler, which proxies to the real backend.
+    // This keeps auth cookies first-party so the browser actually sends them.
+    baseURL: "/api",
     withCredentials: true,
     headers: {
         "Content-Type": "application/json",
@@ -29,9 +31,13 @@ api.interceptors.request.use(
 
 // Response Interceptor: Silent Refresh on 401
 let isRefreshing = false;
-let failedQueue: any[] = [];
+type QueuedRequest = {
+    resolve: (value: unknown) => void;
+    reject: (reason?: unknown) => void;
+};
+let failedQueue: QueuedRequest[] = [];
 
-const processQueue = (error: any) => {
+const processQueue = (error: unknown) => {
     failedQueue.forEach((prom) => {
         if (error) prom.reject(error);
         else prom.resolve(null);
@@ -44,15 +50,16 @@ api.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config;
 
-        // Skip refresh logic for auth endpoints, including /my-profile
+        // Skip refresh logic for auth endpoints and /my-profile.
         // These endpoints return 401 for legitimate "not logged in" reasons,
-        // not because a valid session expired.
+        // not because a valid session expired. Refreshing here would cause the
+        // app to bounce every logged-out visitor to /login on first load.
         const skipRefresh = [
             "/auth/login",
             "/auth/register",
             "/auth/refresh",
             "/auth/logout",
-            // "/my-profile",
+            "/my-profile",
         ].some((url) => originalRequest.url?.includes(url));
 
         if (skipRefresh) {
@@ -80,12 +87,16 @@ api.interceptors.response.use(
 
                 // Only redirect if we're NOT already on the login/register page
                 if (typeof window !== "undefined") {
+                    const { pathname } = window.location;
                     const isOnAuthPage =
-                        window.location.pathname.includes("/login") ||
-                        window.location.pathname.includes("/register");
+                        pathname.includes("/login") ||
+                        pathname.includes("/register");
 
                     if (!isOnAuthPage) {
-                        window.location.href = "/login";
+                        const segment = pathname.split("/").filter(Boolean)[0];
+                        const locale =
+                            segment === "bn" || segment === "en" ? segment : "en";
+                        window.location.href = `/${locale}/auth/login`;
                     }
                 }
                 return Promise.reject(refreshError);

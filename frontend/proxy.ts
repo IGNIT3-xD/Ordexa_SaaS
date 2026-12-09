@@ -12,27 +12,30 @@ export default function proxy(request: NextRequest) {
   const hasAuthCookie = request.cookies.has("accessToken");
 
   // 2. Define which paths require authentication
-  const isProtectedPath = pathname.includes("/dashboard") || pathname.includes("/onboarding");
+  const isProtectedPath =
+    pathname.includes("/dashboard") || pathname.includes("/onboarding");
 
   // 3. Define which paths are for guests only (like login/register)
-  const isAuthPath = pathname.includes("/login") || pathname.includes("/register");
+  const isAuthPath =
+    pathname.includes("/login") || pathname.includes("/register");
 
   // 4. Extract the locale from the URL (e.g., "/en/dashboard" -> "en")
-  const locale = pathname.split("/")[1] || routing.defaultLocale;
-  const hasLocale = routing.locales.includes(locale as any);
+  const segment = pathname.split("/")[1];
+  const hasLocale = routing.locales.includes(segment as never);
+  const locale = hasLocale ? segment : routing.defaultLocale;
 
   // 5. Authentication Guard Logic
   if (isProtectedPath && !hasAuthCookie) {
     // If trying to access dashboard without auth, redirect to login
     return NextResponse.redirect(
-      new URL(`/${hasLocale ? locale : routing.defaultLocale}/login`, request.url)
+      new URL(`/${locale}/auth/login`, request.url)
     );
   }
 
   if (isAuthPath && hasAuthCookie) {
     // If trying to access login/register while already logged in, redirect to dashboard
     return NextResponse.redirect(
-      new URL(`/${hasLocale ? locale : routing.defaultLocale}/dashboard`, request.url)
+      new URL(`/${locale}/dashboard`, request.url)
     );
   }
 

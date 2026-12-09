@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import PrimaryButton from "../shared/PrimaryButton";
 import { useLogin } from "@/hooks/useAuthMutations";
 import { loginFormSchema } from "@/schema/auth/auth.schema";
+import { toast } from "sonner";
 
 export function LoginForm({
   className,
@@ -59,6 +60,7 @@ export function LoginForm({
     onSubmit: async ({ value }) => {
       try {
         await login.mutateAsync(value);
+        toast.success("Login Successful")
       } catch {
         // The mutation stores the error in login.error.
         // We display it below the form fields.
@@ -240,7 +242,7 @@ export function LoginForm({
 
               <FieldDescription className="text-center">
                 {t("signUpDesc")}{" "}
-                <Link href="/register">
+                <Link href="/auth/register">
                   {t("signUpBtn")}
                 </Link>
               </FieldDescription>

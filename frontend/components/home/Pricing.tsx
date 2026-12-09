@@ -194,13 +194,13 @@ export const Pricing = () => {
                             {plan.popular ? (
                                 <PrimaryButton
                                     btnText={plan.cta}
-                                    href="/register"
+                                    href="/auth/register"
                                     className="mt-5 w-full *:w-full"
                                 />
                             ) : (
                                 <SecondaryButton
                                     btnText={plan.cta}
-                                    href="/register"
+                                    href="/auth/register"
                                     className="mt-5 w-full *:w-full"
                                 />
                             )}

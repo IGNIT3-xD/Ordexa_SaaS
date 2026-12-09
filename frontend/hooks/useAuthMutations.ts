@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/axios";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 
 // Login Hook
 type Login = {
@@ -17,12 +17,9 @@ export const useLogin = () => {
             const res = await api.post("/auth/login", data);
             return res.data;
         },
-        onSuccess: async (data) => {
-            console.log(data);
-
+        onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: ["me"] });
             router.push("/");
-            router.refresh();
         },
     });
 };
@@ -40,7 +37,7 @@ export const useLogout = () => {
             // Clear all cached data
             queryClient.clear();
             // Redirect to login
-            router.push("/login");
+            router.push("/auth/login");
         },
     });
 };
