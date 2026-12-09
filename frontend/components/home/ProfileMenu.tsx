@@ -16,6 +16,8 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import Image from 'next/image'
 
 const LABELS = {
     en: { login: "Login", profile: "Profile menu", dashboard: "Dashboard", logout: "Logout" },
@@ -50,7 +52,7 @@ export function ProfileMenu({ compact = false }: ProfileMenuProps) {
             <Button
                 asChild
                 size={compact ? "sm" : "default"}
-                className="rounded-full whitespace-nowrap px-4"
+                className="rounded-full whitespace-nowrap px-4 bg-orange-500"
             >
                 <Link href="/auth/login">{labels.login}</Link>
             </Button>
@@ -74,10 +76,12 @@ export function ProfileMenu({ compact = false }: ProfileMenuProps) {
                 >
                     {user.profilePic ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                             src={user.profilePic}
                             alt={user.name}
                             className="size-full object-cover"
+                            width={20}
+                            height={20}
                         />
                     ) : (
                         <span className="flex size-full items-center justify-center bg-orange-500 text-primary-foreground">
