@@ -53,8 +53,8 @@ export const Hero = () => {
                 </p>
 
                 <div className="flex flex-row items-start gap-4">
-                    <PrimaryButton btnText={t('btnPrimary')} href="/register" />
-                    <SecondaryButton btnText={t('btnSecondary')} href="/login" />
+                    <PrimaryButton btnText={t('btnPrimary')} href="/auth/register" />
+                    <SecondaryButton btnText={t('btnSecondary')} href="/auth/login" />
                 </div>
 
                 {t.has('trustText') && (

@@ -18,7 +18,8 @@ const accessTokenOptions = {
 const refreshTokenOptions = {
     ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: "/api/auth/refresh", // Only send this cookie to the refresh endpoint
+    // Sent to /refresh and /logout (logout needs it to revoke the session)
+    path: "/api/auth",
 };
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
@@ -67,7 +68,7 @@ export const logout = asyncHandler(async (req: Request, res: Response) => {
 
     // Clear the cookies
     res.clearCookie("accessToken");
-    res.clearCookie("refreshToken", { path: "/api/auth/refresh" });
+    res.clearCookie("refreshToken", { path: "/api/auth" });
 
     res.json({ message: "Logged out successfully" });
 });

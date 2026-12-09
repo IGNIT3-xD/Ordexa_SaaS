@@ -35,7 +35,7 @@ export const updatePassword = asyncHandler(async (req: Request, res: Response) =
 
     // Clear auth cookies since we invalidated all sessions
     res.clearCookie("accessToken");
-    res.clearCookie("refreshToken", { path: "/api/auth/refresh" });
+    res.clearCookie("refreshToken", { path: "/api/auth" });
 
     res.json(result);
 });

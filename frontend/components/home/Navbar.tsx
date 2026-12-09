@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { Code2, Menu, X } from "lucide-react";
@@ -9,7 +9,7 @@ import GooeyNav from "../ui/GooeyNav";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
 import Link from "next/link";
-import { useAuth } from "@/providers/auth-provider";
+import { ProfileMenu } from "./ProfileMenu";
 
 const NAV_LABELS = {
     en: ["Home", "About", "Skills", "Projects", "Contact"],
@@ -22,14 +22,15 @@ export function Navbar() {
     const locale = useLocale();
     const { resolvedTheme } = useTheme();
 
-    const me = useAuth()
-    console.log(me);
-
-    const [mounted, setMounted] = useState(false);
+    // Hydration-safe "is mounted" without setState-in-effect.
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false
+    );
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    useEffect(() => setMounted(true), []);
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 16);
@@ -93,19 +94,23 @@ export function Navbar() {
                 <div className="hidden md:flex items-center gap-2">
                     <ThemeToggle />
                     <LocaleSwitcher />
+                    <ProfileMenu />
                 </div>
 
-                {/* Mobile Hamburger */}
-                <button
-                    type="button"
-                    onClick={() => setMenuOpen((prev) => !prev)}
-                    aria-label={menuOpen ? "Close menu" : "Open menu"}
-                    aria-expanded={menuOpen}
-                    aria-controls="mobile-navigation"
-                    className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur-md transition-colors hover:bg-muted md:hidden"
-                >
-                    {menuOpen ? <X size={21} /> : <Menu size={21} />}
-                </button>
+                {/* Mobile Actions */}
+                <div className="flex items-center gap-2 md:hidden">
+                    <ProfileMenu compact />
+                    <button
+                        type="button"
+                        onClick={() => setMenuOpen((prev) => !prev)}
+                        aria-label={menuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={menuOpen}
+                        aria-controls="mobile-navigation"
+                        className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur-md transition-colors hover:bg-muted"
+                    >
+                        {menuOpen ? <X size={21} /> : <Menu size={21} />}
+                    </button>
+                </div>
             </nav>
 
             {/* Mobile Dropdown */}
@@ -117,7 +122,7 @@ export function Navbar() {
                     }`}
             >
                 <div className="flex flex-col gap-1">
-                    {items.map((item, index) => (
+                    {items.map((item) => (
                         <Link
                             key={item.href}
                             href={item.href}

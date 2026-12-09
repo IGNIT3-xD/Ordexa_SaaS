@@ -89,7 +89,7 @@ export default async function RootLayout({
             </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
-        <Toaster />
+        <Toaster position="top-center" closeButton={true}/>
       </body>
     </html>
   );
