@@ -148,7 +148,7 @@ export function LoginForm({
                         </FieldLabel>
 
                         <Link
-                          href="/"
+                          href="/auth/forget-password"
                           className="ml-auto text-sm underline-offset-2 hover:underline"
                         >
                           {t("forget")}
