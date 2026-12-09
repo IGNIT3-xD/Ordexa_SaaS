@@ -9,6 +9,11 @@ type Login = {
     password: string
 }
 
+type VerifyEmail = {
+    email: string
+    code: string
+}
+
 export const useLogin = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
@@ -35,11 +40,31 @@ export const useRegister = () => {
             const res = await api.post("/auth/register", data, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
-            return res.data;
+
+            // Read the email from the INPUT FormData, not the response
+            const email = data.get("email") as string;
+
+            return { ...res.data, email };
+        },
+        onSuccess: (data) => {
+            toast.success("A 6-digit code has been sent to your email.");
+            router.push(`/auth/verify-email?email=${encodeURIComponent(data.email)}`);
+        },
+    });
+};
+
+// Verify Email Hook
+export const useVerifyEmail = () => {
+    const router = useRouter()
+
+    return useMutation({
+        mutationFn: async (data: VerifyEmail) => {
+            const res = await api.post("/auth/verify-email", data)
+            return res.data
         },
         onSuccess: async () => {
-            toast.success("A 6-digit code has been sent to your email.");
-            router.push("/auth/verify-email")
+            toast.success("Successfully verified. You can login now.");
+            router.push("/auth/login")
         }
     })
 }

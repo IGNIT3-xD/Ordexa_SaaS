@@ -22,10 +22,8 @@ export const loginFormSchema = z.object({
 });
 
 export const verifyEmailSchema = z.object({
-    body: z.object({
-        email: z.email({ error: "Please provide a valid email address" }),
-        code: z.string().length(6, { error: "Verification code must be exactly 6 digits" }),
-    }),
+    email: z.email({ error: "Please provide a valid email address" }),
+    code: z.string().length(6, { error: "Verification code must be exactly 6 digits" }),
 });
 
 export const forgotPasswordSchema = z.object({

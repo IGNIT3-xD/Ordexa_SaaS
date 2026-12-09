@@ -17,7 +17,7 @@ export default function proxy(request: NextRequest) {
 
   // 3. Define which paths are for guests only (like login/register)
   const isAuthPath =
-    pathname.includes("/login") || pathname.includes("/register");
+    pathname.includes("/login") || pathname.includes("/register") || pathname.includes("verify-email");
 
   // 4. Extract the locale from the URL (e.g., "/en/dashboard" -> "en")
   const segment = pathname.split("/")[1];
