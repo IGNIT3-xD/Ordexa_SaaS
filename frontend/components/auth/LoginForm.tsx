@@ -60,7 +60,6 @@ export function LoginForm({
     onSubmit: async ({ value }) => {
       try {
         await login.mutateAsync(value);
-        toast.success("Login Successful")
       } catch {
         // The mutation stores the error in login.error.
         // We display it below the form fields.
