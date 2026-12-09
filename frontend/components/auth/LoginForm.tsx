@@ -20,7 +20,6 @@ import { Input } from "@/components/ui/input";
 import PrimaryButton from "../shared/PrimaryButton";
 import { useLogin } from "@/hooks/useAuthMutations";
 import { loginFormSchema } from "@/schema/auth/auth.schema";
-import { toast } from "sonner";
 
 export function LoginForm({
   className,

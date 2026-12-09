@@ -26,6 +26,24 @@ export const useLogin = () => {
     });
 };
 
+// Register Hook
+export const useRegister = () => {
+    const router = useRouter();
+
+    return useMutation({
+        mutationFn: async (data: FormData) => {
+            const res = await api.post("/auth/register", data, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+            return res.data;
+        },
+        onSuccess: async () => {
+            toast.success("A 6-digit code has been sent to your email.");
+            router.push("/auth/verify-email")
+        }
+    })
+}
+
 // Logout Hook
 export const useLogout = () => {
     const queryClient = useQueryClient();

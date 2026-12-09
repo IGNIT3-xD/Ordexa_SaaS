@@ -666,12 +666,16 @@ function DetailMark({ kind, play }: { kind: Detail; play: boolean }) {
         return (
             <svg {...common}>
                 {Array.from({ length: 32 }, (_, i) => {
-                    const h = 6 + 16 * Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17));
+                    const h =
+                        Math.round(
+                            (6 + 16 * Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17))) * 1000
+                        ) / 1000;
+                    const y = Math.round((16 - h / 2) * 1000) / 1000;
                     return (
                         <motion.rect
                             key={i}
                             x={i * 5}
-                            y={16 - h / 2}
+                            y={y}
                             width={1.6}
                             height={h}
                             fill={i === 20 ? "#fff" : "rgba(255,255,255,0.45)"}
