@@ -59,6 +59,10 @@ api.interceptors.response.use(
             "/auth/register",
             "/auth/refresh",
             "/auth/logout",
+            "/auth/verify-email",
+            "/auth/forgot-password",
+            "/auth/verify-reset-code",
+            "/auth/reset-password",
             "/my-profile",
         ].some((url) => originalRequest.url?.includes(url));
 

@@ -262,5 +262,37 @@
             "tooManyAttempts": "Too many failed attempts. Please try again later.",
             "codeRequired": "Please enter the 6-digit code."
         }
+    },
+    "ForgetPassword": {
+        "title": "Forgot password?",
+        "desc": "Enter the email address associated with your account and we'll send you a 6-digit code to reset your password.",
+        "email": "Email",
+        "emailPlaceholder": "Enter your email",
+        "submitBtn": "Send reset code",
+        "sending": "Sending...",
+        "backToLogin": "Back to login"
+    },
+    "VerifyResetCode": {
+        "title": "Check your email",
+        "desc": "We sent a 6-digit reset code to",
+        "codeLabel": "Reset Code",
+        "codePlaceholder": "000000",
+        "submitBtn": "Verify code",
+        "verifying": "Verifying...",
+        "wrongEmail": "Wrong email?",
+        "tryAgain": "Request again",
+        "backToLogin": "Back to login"
+    },
+    "ResetPassword": {
+        "title": "Set a new password",
+        "desc": "Choose a strong password. You'll use it to log in from now on.",
+        "newPassword": "New password",
+        "newPasswordPlaceholder": "Min. 8 chars with upper, lower, number & symbol",
+        "confirmPassword": "Confirm new password",
+        "confirmPasswordPlaceholder": "Re-enter your new password",
+        "passwordMismatch": "Passwords do not match.",
+        "submitBtn": "Reset password",
+        "resetting": "Resetting...",
+        "backToLogin": "Back to login"
     }
 }

@@ -88,3 +88,67 @@ export const useLogout = () => {
         },
     });
 };
+
+type ForgotPassword = {
+    email: string
+}
+
+type VerifyResetCode = {
+    email: string
+    code: string
+}
+
+type ResetPassword = {
+    newPassword: string
+}
+
+// Forgot Password Hook
+export const useForgotPassword = () => {
+    const router = useRouter();
+
+    return useMutation({
+        mutationFn: async (data: ForgotPassword) => {
+            const res = await api.post("/auth/forgot-password", data);
+            // Read the email from the input, not the response
+            return { ...res.data, email: data.email };
+        },
+        onSuccess: (data) => {
+            toast.success("A 6-digit reset code has been sent to your email.");
+            router.push(
+                `/auth/verify-reset-password-code?email=${encodeURIComponent(data.email)}`
+            );
+        },
+    });
+};
+
+// Verify Reset Code Hook
+export const useVerifyResetCode = () => {
+    const router = useRouter();
+
+    return useMutation({
+        mutationFn: async (data: VerifyResetCode) => {
+            const res = await api.post("/auth/verify-reset-code", data);
+            return res.data;
+        },
+        onSuccess: () => {
+            toast.success("Code verified. You can now set a new password.");
+            router.push("/auth/reset-password");
+        },
+    });
+};
+
+// Reset Password Hook
+export const useResetPassword = () => {
+    const router = useRouter();
+
+    return useMutation({
+        mutationFn: async (data: ResetPassword) => {
+            const res = await api.post("/auth/reset-password", data);
+            return res.data;
+        },
+        onSuccess: () => {
+            toast.success("Password reset successfully. Please log in.");
+            router.push("/auth/login");
+        },
+    });
+};
