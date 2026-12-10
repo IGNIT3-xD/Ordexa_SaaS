@@ -13,7 +13,16 @@ export default function proxy(request: NextRequest) {
 
   // 2. Define which paths require authentication
   const isProtectedPath =
-    pathname.includes("/dashboard") || pathname.includes("/onboarding");
+    pathname.includes("/dashboard") ||
+    pathname.includes("/onboarding") ||
+    pathname.includes("/profile") ||
+    pathname.includes("/businesses") ||
+    pathname.includes("/products") ||
+    pathname.includes("/orders") ||
+    pathname.includes("/shipments") ||
+    pathname.includes("/fraud-checker") ||
+    pathname.includes("/facebook-page") ||
+    pathname.includes("/billing");
 
   // 3. Define which paths are for guests only (like login/register)
   const isAuthPath =

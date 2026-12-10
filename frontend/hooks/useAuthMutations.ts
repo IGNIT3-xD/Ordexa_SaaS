@@ -3,7 +3,6 @@ import { api } from "@/lib/axios";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "sonner";
 
-// Login Hook
 type Login = {
     email: string
     password: string
@@ -27,6 +26,18 @@ type ResetPassword = {
     newPassword: string
 }
 
+type UpdateNameEmail = {
+    name?: string
+    email?: string
+    currentPassword?: string
+}
+
+type UpdatePassword = {
+    currentPassword: string
+    newPassword: string
+}
+
+// Login Hook
 export const useLogin = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
@@ -152,3 +163,53 @@ export const useResetPassword = () => {
         },
     });
 };
+
+// Update Profile Name And Email Hoook
+export const useUpdateNameEmail = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (data: UpdateNameEmail) => {
+            const res = await api.patch("/my-profile", data)
+            return res.data
+        },
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["me"] });
+            toast.success("Profile updated successfully!")
+        }
+    })
+}
+
+// Update Profile Profile Pic Hook
+export const useProfilePic = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (data: FormData) => {
+            const res = await api.patch("/my-profile/profile-pic", data, {
+                headers: { "Content-Type": "multipart/form-data" },
+            })
+            return res.data
+        },
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["me"] });
+            toast.success("Profile picture updated successfully!")
+        }
+    })
+}
+
+// Update Password Hook
+export const useUpdatePassword = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (data: UpdatePassword) => {
+            const res = await api.patch("/my-profile/password", data)
+            return res.data
+        },
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["me"] });
+            toast.success("Password updated successfully!")
+        }
+    })
+}
