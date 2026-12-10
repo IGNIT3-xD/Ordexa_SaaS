@@ -11,6 +11,7 @@ interface User {
     name: string;
     profilePic?: string;
     isVerified: boolean;
+    createdAt?: string;
 }
 
 interface AuthContextType {

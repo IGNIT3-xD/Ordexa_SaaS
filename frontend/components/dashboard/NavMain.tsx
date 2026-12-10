@@ -56,20 +56,20 @@ export function NavMain() {
       icon: Menu,
       children: [
         { title: t("dashboard"), url: "/dashboard", icon: LayoutDashboard },
-        { title: t("myBusinesses"), url: "/dashboard/businesses", icon: Building2 },
-        { title: t("productsInventory"), url: "/dashboard/products", icon: Package },
-        { title: t("ordersSubmissions"), url: "/dashboard/orders", icon: ClipboardList },
-        { title: t("shipmentsCourier"), url: "/dashboard/shipments", icon: Truck },
-        { title: t("fraudChecker"), url: "/dashboard/fraud-checker", icon: ShieldAlert },
+        { title: t("myBusinesses"), url: "/businesses", icon: Building2 },
+        { title: t("productsInventory"), url: "/products", icon: Package },
+        { title: t("ordersSubmissions"), url: "/orders", icon: ClipboardList },
+        { title: t("shipmentsCourier"), url: "/shipments", icon: Truck },
+        { title: t("fraudChecker"), url: "/fraud-checker", icon: ShieldAlert },
       ],
     },
     {
       title: t("settingsProfile"),
       icon: Settings2,
       children: [
-        { title: t("myProfile"), url: "/dashboard/profile", icon: User },
-        { title: t("addFacebookPage"), url: "/dashboard/facebook-page", icon: Megaphone },
-        { title: t("billingsSubscriptions"), url: "/dashboard/billing", icon: CreditCard },
+        { title: t("myProfile"), url: "/profile", icon: User },
+        { title: t("addFacebookPage"), url: "/facebook-page", icon: Megaphone },
+        { title: t("billingsSubscriptions"), url: "/billing", icon: CreditCard },
       ],
     },
   ]
