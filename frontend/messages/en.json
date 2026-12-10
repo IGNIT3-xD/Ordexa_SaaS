@@ -306,6 +306,7 @@
         "fraudChecker": "Fraud Checker",
         "myProfile": "My Profile",
         "addFacebookPage": "Add Facebook Page",
-        "billingsSubscriptions": "Billings & Subscriptions"
+        "billingsSubscriptions": "Billings & Subscriptions",
+        "logout": "Log out"
     }
 }

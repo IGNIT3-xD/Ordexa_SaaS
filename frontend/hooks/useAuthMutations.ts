@@ -39,7 +39,7 @@ export const useLogin = () => {
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: ["me"] });
             toast.success("Successfully logged in!")
-            router.push("/dashboard");
+            router.replace("/dashboard");
         },
     });
 };
@@ -97,7 +97,7 @@ export const useLogout = () => {
             queryClient.clear();
             // Redirect to login
             toast.success("Successfully logged out!")
-            router.push("/auth/login");
+            router.replace("/auth/login");
         },
     });
 };

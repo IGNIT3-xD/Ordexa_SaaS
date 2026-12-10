@@ -38,7 +38,7 @@ export const Testimonials = () => {
     ))
 
     return (
-        <section className="overflow-hidden py-8 md:py-12">
+        <section id="testimonials" className="overflow-hidden py-8 md:py-12 scroll-mt-24">
             <div className="text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {

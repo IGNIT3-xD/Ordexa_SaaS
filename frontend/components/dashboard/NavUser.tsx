@@ -1,13 +1,7 @@
 "use client"
 
-import {
-    BadgeCheck,
-    Bell,
-    ChevronsUpDown,
-    CreditCard,
-    LogOut,
-    Sparkles,
-} from "lucide-react"
+import { ChevronsUpDown, LogOut } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import {
     Avatar,
@@ -17,7 +11,6 @@ import {
 import {
     DropdownMenu,
     DropdownMenuContent,
-    DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
@@ -29,17 +22,50 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher"
+import { useAuth } from "@/providers/auth-provider"
+import { useLogout } from "@/hooks/useAuthMutations"
 
-export function NavUser({
-    user,
-}: {
-    user: {
-        name: string
-        email: string
-        avatar: string
-    }
-}) {
+export function NavUser() {
     const { isMobile } = useSidebar()
+    const { user, isLoading } = useAuth()
+    const logout = useLogout()
+    const t = useTranslations("Sidebar")
+
+    if (isLoading) {
+        return (
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <div className="flex items-center gap-2 p-2" aria-hidden>
+                        <div className="size-8 animate-pulse rounded-lg bg-sidebar-accent" />
+                        <div className="grid flex-1 gap-1">
+                            <div className="h-3 w-24 animate-pulse rounded bg-sidebar-accent" />
+                            <div className="h-2.5 w-32 animate-pulse rounded bg-sidebar-accent" />
+                        </div>
+                    </div>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        )
+    }
+
+    if (!user)
+        return null
+
+    const initial =
+        user.name?.trim().charAt(0).toUpperCase() ||
+        user.email.trim().charAt(0).toUpperCase()
+
+    const avatar = (
+        <Avatar className="h-8 w-8 rounded-lg">
+            {user.profilePic ? (
+                <AvatarImage src={user.profilePic} alt={user.name} />
+            ) : null}
+            <AvatarFallback className="rounded-lg bg-orange-500 font-semibold text-primary-foreground">
+                {initial}
+            </AvatarFallback>
+        </Avatar>
+    )
 
     return (
         <SidebarMenu>
@@ -50,10 +76,7 @@ export function NavUser({
                             size="lg"
                             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
-                            <Avatar className="h-8 w-8 rounded-lg">
-                                <AvatarImage src={user.avatar} alt={user.name} />
-                                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-                            </Avatar>
+                            {avatar}
                             <div className="grid flex-1 text-left text-sm leading-tight">
                                 <span className="truncate font-medium">{user.name}</span>
                                 <span className="truncate text-xs">{user.email}</span>
@@ -69,10 +92,7 @@ export function NavUser({
                     >
                         <DropdownMenuLabel className="p-0 font-normal">
                             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                                <Avatar className="h-8 w-8 rounded-lg">
-                                    <AvatarImage src={user.avatar} alt={user.name} />
-                                    <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-                                </Avatar>
+                                {avatar}
                                 <div className="grid flex-1 text-left text-sm leading-tight">
                                     <span className="truncate font-medium">{user.name}</span>
                                     <span className="truncate text-xs">{user.email}</span>
@@ -80,31 +100,22 @@ export function NavUser({
                             </div>
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuGroup>
-                            <DropdownMenuItem>
-                                <Sparkles />
-                                Upgrade to Pro
-                            </DropdownMenuItem>
-                        </DropdownMenuGroup>
+                        <div className="flex items-center gap-2 px-1 py-2">
+                            <ThemeToggle />
+                            <LocaleSwitcher />
+                        </div>
                         <DropdownMenuSeparator />
-                        <DropdownMenuGroup>
-                            <DropdownMenuItem>
-                                <BadgeCheck />
-                                Account
-                            </DropdownMenuItem>
-                            <DropdownMenuItem>
-                                <CreditCard />
-                                Billing
-                            </DropdownMenuItem>
-                            <DropdownMenuItem>
-                                <Bell />
-                                Notifications
-                            </DropdownMenuItem>
-                        </DropdownMenuGroup>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem>
+                        <DropdownMenuItem
+                            variant="destructive"
+                            disabled={logout.isPending}
+                            onSelect={(event) => {
+                                event.preventDefault()
+                                logout.mutate()
+                            }}
+                            className="cursor-pointer"
+                        >
                             <LogOut />
-                            Log out
+                            {t("logout")}
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>

@@ -82,11 +82,6 @@ export function NavMain() {
           pathname === child.url || pathname.startsWith(`${child.url}/`)
       )?.url ?? ""
 
-  const defaultOpen = sections.findIndex((section) =>
-    section.children.some((child) => child.url === activeUrl)
-  )
-  const openSection = defaultOpen >= 0 ? defaultOpen : 0
-
   // Collapsed sidebar: show section icons with a dropdown of their children.
   if (state === "collapsed" && !isMobile) {
     return (
@@ -145,7 +140,7 @@ export function NavMain() {
     <SidebarGroup className="py-2">
       <BranchedMenu
         items={items}
-        defaultOpen={openSection}
+        defaultOpen={sections.map((_, index) => index)}
         defaultActive={activeUrl}
         activeValue={activeUrl}
         onSelect={(value) => router.push(value)}
