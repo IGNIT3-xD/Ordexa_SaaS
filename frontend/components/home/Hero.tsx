@@ -6,7 +6,7 @@ export const Hero = () => {
     const t = useTranslations('Hero');
 
     return (
-        <section className="relative w-full flex flex-col justify-end min-h-screen py-10">
+        <section id="hero" className="relative w-full flex flex-col justify-end min-h-screen py-10 scroll-mt-24">
             {/* LightRays Background */}
             {/* <div className="absolute inset-0 z-0 pointer-events-none">
                 <LightRays

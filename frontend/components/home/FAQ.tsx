@@ -6,7 +6,7 @@ export const FAQ = () => {
     const FAQ_KEYS = ["q1", "q2", "q3", "q4", "q5", "q6"] as const
 
     return (
-        <section className="main-layout py-8 md:py-12">
+        <section id="faq" className="main-layout py-8 md:py-12 scroll-mt-24">
             <div className="mb-12 text-center">
                 <h1 className="heading text-color mb-4">
                     {t.rich("heading", {

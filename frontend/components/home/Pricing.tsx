@@ -62,7 +62,7 @@ export const Pricing = () => {
     ];
 
     return (
-        <section className="main-layout py-8 md:py-12">
+        <section id="pricing" className="main-layout py-8 md:py-12 scroll-mt-24">
             <div className="mb-12 text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {

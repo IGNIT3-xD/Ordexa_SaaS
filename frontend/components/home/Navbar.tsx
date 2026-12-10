@@ -12,11 +12,11 @@ import Link from "next/link";
 import { ProfileMenu } from "./ProfileMenu";
 
 const NAV_LABELS = {
-    en: ["Home", "About", "Skills", "Projects", "Contact"],
-    bn: ["হোম", "সম্পর্কে", "দক্ষতা", "প্রজেক্ট", "যোগাযোগ"],
+    en: ["Home", "How It Works", "Testimonials", "Pricing", "Faq"],
+    bn: ["হোম", "এটি যেভাবে কাজ করে", "গ্রাহকদের রিভিউ", "মূল্য", "সচরাচর জিজ্ঞাসা"],
 };
 
-const SECTIONS = ["hero", "about", "skills", "projects", "contact"];
+const SECTIONS = ["hero", "how-it-works", "testimonials", "pricing", "faq"];
 
 export function Navbar() {
     const locale = useLocale();
@@ -24,7 +24,7 @@ export function Navbar() {
 
     // Hydration-safe "is mounted" without setState-in-effect.
     const mounted = useSyncExternalStore(
-        () => () => {},
+        () => () => { },
         () => true,
         () => false
     );
@@ -46,7 +46,7 @@ export function Navbar() {
 
     const items = SECTIONS.map((section, index) => ({
         label: labels[index],
-        href: `/${locale}#${section}`,
+        href: `#${section}`,
     }));
 
     return (
@@ -123,14 +123,14 @@ export function Navbar() {
             >
                 <div className="flex flex-col gap-1">
                     {items.map((item) => (
-                        <Link
+                        <a
                             key={item.href}
                             href={item.href}
                             onClick={() => setMenuOpen(false)}
                             className="rounded-xl px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                         >
                             {item.label}
-                        </Link>
+                        </a>
                     ))}
                 </div>
 
