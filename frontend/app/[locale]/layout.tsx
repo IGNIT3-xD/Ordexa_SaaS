@@ -13,6 +13,7 @@ import { ThemeProvider } from "@/components/ui/theme-provider";
 import QueryProvider from "@/providers/query-provider";
 import { AuthProvider } from "@/providers/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -83,13 +84,14 @@ export default async function RootLayout({
           >
             <QueryProvider>
               <AuthProvider>
-                <Navbar />
-                {children}
+                <TooltipProvider>
+                  {children}
+                </TooltipProvider>
               </AuthProvider>
             </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
-        <Toaster position="top-center" closeButton={true}/>
+        <Toaster position="top-center" closeButton={true} />
       </body>
     </html>
   );

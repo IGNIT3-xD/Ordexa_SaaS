@@ -238,9 +238,9 @@ export function LoginForm({
                 </Button>
               </Field>
 
-              <FieldDescription className="text-center">
+              <FieldDescription className="text-center text-sm">
                 {t("signUpDesc")}{" "}
-                <Link href="/auth/register">
+                <Link href="/auth/register" className="font-semibold text-orange-500 hover:underline">
                   {t("signUpBtn")}
                 </Link>
               </FieldDescription>
