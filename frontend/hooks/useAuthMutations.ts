@@ -14,6 +14,19 @@ type VerifyEmail = {
     code: string
 }
 
+type ForgotPassword = {
+    email: string
+}
+
+type VerifyResetCode = {
+    email: string
+    code: string
+}
+
+type ResetPassword = {
+    newPassword: string
+}
+
 export const useLogin = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
@@ -26,7 +39,7 @@ export const useLogin = () => {
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: ["me"] });
             toast.success("Successfully logged in!")
-            router.push("/");
+            router.push("/dashboard");
         },
     });
 };
@@ -88,19 +101,6 @@ export const useLogout = () => {
         },
     });
 };
-
-type ForgotPassword = {
-    email: string
-}
-
-type VerifyResetCode = {
-    email: string
-    code: string
-}
-
-type ResetPassword = {
-    newPassword: string
-}
 
 // Forgot Password Hook
 export const useForgotPassword = () => {

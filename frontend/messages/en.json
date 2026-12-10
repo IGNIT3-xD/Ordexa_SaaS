@@ -294,5 +294,18 @@
         "submitBtn": "Reset password",
         "resetting": "Resetting...",
         "backToLogin": "Back to login"
+    },
+    "Sidebar": {
+        "menu": "Main Menu",
+        "settingsProfile": "Settings & Profile",
+        "dashboard": "Dashboard",
+        "myBusinesses": "My Businesses",
+        "productsInventory": "Products & Inventory",
+        "ordersSubmissions": "Orders & Submissions",
+        "shipmentsCourier": "Shipments & Courier",
+        "fraudChecker": "Fraud Checker",
+        "myProfile": "My Profile",
+        "addFacebookPage": "Add Facebook Page",
+        "billingsSubscriptions": "Billings & Subscriptions"
     }
 }

@@ -294,5 +294,18 @@
         "submitBtn": "পাসওয়ার্ড রিসেট করুন",
         "resetting": "রিসেট হচ্ছে...",
         "backToLogin": "লগইনে ফিরে যান"
+    },
+    "Sidebar": {
+        "menu":"মূল মেনু",
+        "settingsProfile": "সেটিংস ও প্রোফাইল",
+        "dashboard": "ড্যাশবোর্ড",
+        "myBusinesses": "আমার ব্যবসা",
+        "productsInventory": "পণ্য ও ইনভেন্টরি",
+        "ordersSubmissions": "অর্ডার ও সাবমিশন",
+        "shipmentsCourier": "শিপমেন্ট ও কুরিয়ার",
+        "fraudChecker": "ফ্রড চেকার",
+        "myProfile": "আমার প্রোফাইল",
+        "addFacebookPage": "ফেসবুক পেজ যোগ করুন",
+        "billingsSubscriptions": "বিলিং ও সাবস্ক্রিপশন"
     }
 }
