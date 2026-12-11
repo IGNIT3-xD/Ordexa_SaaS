@@ -1,33 +1,79 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import { useTranslations } from "next-intl"
-import { Loader2 } from "lucide-react"
+import { useState } from "react";
+import { useRouter } from "@/i18n/navigation";
+import { BusinessSetupForm } from "@/components/onboarding/BusinessSetupForm";
+import { MetaStep, SteadfastStep, ProductStep, FormLinkStep } from "@/components/onboarding/OnboardingSteps";
+import { useTranslations } from "next-intl";
 
-import { useRouter } from "@/i18n/navigation"
-import { useMyBusinessList } from "@/hooks/useBusinessMutations"
-import { BusinessSetupForm } from "@/components/onboarding/BusinessSetupForm"
+export default function OnBoardPage() {
+    const router = useRouter();
+    // 1 = Business Setup, 2 = Meta, 3 = Steadfast, 4 = Product, 5 = Form Link
+    const [step, setStep] = useState(1);
+    const [businessId, setBusinessId] = useState<string | null>(null);
+    const t = useTranslations("Onboarding");
 
-export default function OnboardingPage() {
-    const t = useTranslations("Onboarding")
-    const router = useRouter()
-    const { data, isLoading } = useMyBusinessList()
-    const hasBusiness = (data?.length ?? 0) > 0
+    const handleBusinessSuccess = (id: string) => {
+        setBusinessId(id);
+        setStep(2);
+    };
 
-    useEffect(() => {
-        if (!isLoading && hasBusiness) {
-            router.replace("/dashboard")
+    const handleNext = () => {
+        setStep((prev) => prev + 1);
+    };
+
+    const handleSkip = () => {
+        setStep((prev) => prev + 1);
+    };
+
+    const handleComplete = () => {
+        if (businessId) {
+            // Save to session storage so dashboard knows to show welcome banner
+            sessionStorage.setItem("ordexa.pendingWelcome", "1");
+            router.replace(`/dashboard/${businessId}`);
         }
-    }, [isLoading, hasBusiness, router])
+    };
 
-    if (isLoading || hasBusiness) {
-        return (
-            <div className="flex items-center gap-3 text-muted-foreground">
-                <Loader2 className="size-5 animate-spin" />
-                <span className="text-sm">{t("checking")}</span>
+    // Progress Bar Calculation
+    const totalSteps = 5;
+    const progress = ((step - 1) / (totalSteps - 1)) * 100;
+
+    return (
+        <div className="w-full flex flex-col items-center">
+            {/* Progress Bar */}
+            <div className="w-full max-w-md mb-8">
+                <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                    <span>{t("stepOf", { step, totalSteps })}</span>
+                    <span>{Math.round(progress)}%</span>
+                </div>
+                <div className="w-full h-2 bg-black/20 dark:bg-white/20 rounded-full overflow-hidden">
+                    <div
+                        className="h-full bg-orange-500 rounded-full transition-all duration-500 ease-in-out"
+                        style={{ width: `${progress}%` }}
+                    />
+                </div>
             </div>
-        )
-    }
 
-    return <BusinessSetupForm />
+            {/* Render Current Step */}
+            {step === 1 && (
+                <BusinessSetupForm onSuccess={handleBusinessSuccess} />
+            )}
+
+            {step === 2 && businessId && (
+                <MetaStep businessId={businessId} onNext={handleNext} onSkip={handleSkip} />
+            )}
+
+            {step === 3 && businessId && (
+                <SteadfastStep businessId={businessId} onNext={handleNext} onSkip={handleSkip} />
+            )}
+
+            {step === 4 && businessId && (
+                <ProductStep businessId={businessId} onNext={handleNext} onSkip={handleSkip} />
+            )}
+
+            {step === 5 && businessId && (
+                <FormLinkStep businessId={businessId} onNext={handleComplete} />
+            )}
+        </div>
+    );
 }

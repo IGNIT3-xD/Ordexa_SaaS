@@ -103,11 +103,10 @@ export const useLogout = () => {
             await api.post("/auth/logout");
         },
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: ["me"] });
-            // Clear all cached data
+            await queryClient.cancelQueries();
             queryClient.clear();
-            // Redirect to login
-            toast.success("Successfully logged out!")
+
+            toast.success("Successfully logged out!");
             router.replace("/auth/login");
         },
     });

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { Skeleton } from "../ui/skeleton";
 
 const LABELS = {
     en: {
@@ -47,15 +48,7 @@ export function ProfileMenu({ compact = false }: ProfileMenuProps) {
     const logout = useLogout();
 
     if (isLoading) {
-        return (
-            <div
-                aria-hidden
-                className={cn(
-                    "animate-pulse rounded-full bg-muted",
-                    compact ? "size-8" : "size-9"
-                )}
-            />
-        );
+        return <Skeleton className="w-10 h-10 rounded-full" />;
     }
 
     if (!isAuthenticated || !user) {

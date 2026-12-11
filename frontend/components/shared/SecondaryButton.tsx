@@ -2,15 +2,18 @@
 
 import SpecularButton from "../ui/SpecularButton"
 import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
+import { MouseEventHandler, useEffect, useState } from "react"
 
 interface SecondaryButtonProps {
     btnText: string
     href?: string
     className?: string
+    type?: "button" | "reset" | "submit",
+    isDisable?: boolean
+    onClick?: MouseEventHandler<HTMLElement>
 }
 
-export default function SecondaryButton({ btnText, href, className }: SecondaryButtonProps) {
+export default function SecondaryButton({ btnText, href, className, isDisable, onClick, type }: SecondaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -38,6 +41,9 @@ export default function SecondaryButton({ btnText, href, className }: SecondaryB
                 followMouse
                 proximity={250}
                 className="font-raleway"
+                onClick={onClick}
+                disabled={isDisable}
+                type={type}
             >
                 {btnText}
             </SpecularButton>
