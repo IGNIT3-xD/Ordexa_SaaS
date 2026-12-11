@@ -23,7 +23,6 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    // Fetch the current user on load
     const { data: user, isLoading } = useQuery({
         queryKey: ["me"],
         queryFn: async () => {
@@ -32,11 +31,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 return res.data as User;
             } catch (error) {
                 if (isAxiosError(error) && error.response?.status === 401)
-                    return null; // Not logged in
+                    return null;
                 throw error;
             }
         },
-        retry: false, // Don't retry if they are just not logged in
+        retry: false,
+        staleTime: Infinity,   // 🚨 Add this
+        gcTime: Infinity,      // 🚨 And this
     });
 
     return (

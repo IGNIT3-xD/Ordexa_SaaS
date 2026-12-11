@@ -2,7 +2,7 @@
 
 import SpecularButton from "../ui/SpecularButton"
 import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
+import { MouseEventHandler, useEffect, useState } from "react"
 
 interface PrimaryButtonProps {
     btnText: string
@@ -10,9 +10,10 @@ interface PrimaryButtonProps {
     className?: string
     type?: "button" | "reset" | "submit",
     isDisable?: boolean
+    onClick?: MouseEventHandler<HTMLElement>
 }
 
-export default function PrimaryButton({ btnText, href, className, type, isDisable }: PrimaryButtonProps) {
+export default function PrimaryButton({ btnText, href, className, type, isDisable, onClick }: PrimaryButtonProps) {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
@@ -42,6 +43,7 @@ export default function PrimaryButton({ btnText, href, className, type, isDisabl
                 className="font-raleway"
                 type={type}
                 disabled={isDisable}
+                onClick={onClick}
             >
                 {btnText}
             </SpecularButton>

@@ -437,7 +437,37 @@
     "createBtn": "Create business",
     "creating": "Creating...",
     "checking": "Checking your account...",
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "stepOf": "Step {step} of {totalSteps}",
+    "meta": {
+      "title": "Connect Facebook Page",
+      "desc": "Connect your page so customers automatically receive order confirmations and tracking links via Messenger.",
+      "connectBtn": "Connect Facebook",
+      "skipBtn": "Skip for now"
+    },
+    "steadfast": {
+      "title": "Connect Steadfast",
+      "desc": "Add your Steadfast API keys to book couriers in one click directly from your dashboard.",
+      "apiKey": "API Key",
+      "secretKey": "Secret Key",
+      "connectBtn": "Connect Steadfast",
+      "skipBtn": "Skip for now"
+    },
+    "product": {
+      "title": "Add Your First Product",
+      "desc": "Create a simple product now to test your store. You can add images and more variants later.",
+      "name": "Product Name",
+      "price": "Price (BDT)",
+      "stock": "Stock Quantity",
+      "addBtn": "Add Product & Continue",
+      "skipBtn": "Skip for now"
+    },
+    "formLink": {
+      "title": "Your store is ready! 🎉",
+      "desc": "Share this link in your Facebook bio, Messenger auto-replies, or send it directly to customers.",
+      "generating": "Generating your link...",
+      "goToDashboard": "Go to Dashboard"
+    }
   },
   "BusinessSelection": {
     "title": "Choose a business",
