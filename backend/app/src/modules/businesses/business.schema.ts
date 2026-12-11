@@ -14,6 +14,11 @@ export const createBusinessSchema = z.object({
 export const updateBusinessSchema = z.object({
     body: z.object({
         name: z.string().min(2, { error: "Business name must be at least 2 characters" }).optional(),
+        slug: z
+            .string()
+            .min(3, { error: "Slug must be at least 3 characters" })
+            .regex(/^[a-z0-9-]+$/, { error: "Slug can only contain lowercase letters, numbers, and hyphens" })
+            .optional(),
         currency: z.enum([currency.BDT, currency.EUR, currency.USD]).optional(),
         timezone: z.string().optional(),
     }),

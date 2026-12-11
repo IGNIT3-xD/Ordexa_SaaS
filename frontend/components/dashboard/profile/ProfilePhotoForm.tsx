@@ -99,7 +99,7 @@ export function ProfilePhotoForm() {
                 <form onSubmit={onSubmit}>
                     <FieldGroup>
                         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-                            <Avatar className="h-20 w-20 rounded-2xl ring-2 ring-orange-500/40">
+                            <Avatar className="h-20 w-20 rounded-full ring-2 ring-orange-500/40">
                                 {preview || user?.profilePic ? (
                                     <AvatarImage
                                         src={preview ?? user?.profilePic}

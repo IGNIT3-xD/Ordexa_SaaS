@@ -50,17 +50,23 @@ export function NavMain() {
   const pathname = usePathname()
   const { state, isMobile } = useSidebar()
 
+  const segments = pathname.split("/").filter(Boolean)
+  const dashboardIndex = segments.indexOf("dashboard")
+  const businessId = dashboardIndex !== -1 ? segments[dashboardIndex + 1] : undefined
+  const scoped = (path: string) =>
+    businessId ? `/dashboard/${businessId}${path === "/dashboard" ? "" : path}` : path
+
   const sections: NavSection[] = [
     {
       title: t("menu"),
       icon: Menu,
       children: [
-        { title: t("dashboard"), url: "/dashboard", icon: LayoutDashboard },
+        { title: t("dashboard"), url: scoped("/dashboard"), icon: LayoutDashboard },
         { title: t("myBusinesses"), url: "/businesses", icon: Building2 },
-        { title: t("productsInventory"), url: "/products", icon: Package },
-        { title: t("ordersSubmissions"), url: "/orders", icon: ClipboardList },
-        { title: t("shipmentsCourier"), url: "/shipments", icon: Truck },
-        { title: t("fraudChecker"), url: "/fraud-checker", icon: ShieldAlert },
+        { title: t("productsInventory"), url: scoped("/products"), icon: Package },
+        { title: t("ordersSubmissions"), url: scoped("/orders"), icon: ClipboardList },
+        { title: t("shipmentsCourier"), url: scoped("/shipments"), icon: Truck },
+        { title: t("fraudChecker"), url: scoped("/fraud-checker"), icon: ShieldAlert },
       ],
     },
     {
@@ -68,8 +74,8 @@ export function NavMain() {
       icon: Settings2,
       children: [
         { title: t("myProfile"), url: "/profile", icon: User },
-        { title: t("addFacebookPage"), url: "/facebook-page", icon: Megaphone },
-        { title: t("billingsSubscriptions"), url: "/billing", icon: CreditCard },
+        { title: t("addFacebookPage"), url: scoped("/facebook-page"), icon: Megaphone },
+        { title: t("billingsSubscriptions"), url: scoped("/billing"), icon: CreditCard },
       ],
     },
   ]
@@ -77,10 +83,11 @@ export function NavMain() {
   const activeUrl =
     sections
       .flatMap((section) => section.children)
-      .find(
+      .filter(
         (child) =>
           pathname === child.url || pathname.startsWith(`${child.url}/`)
-      )?.url ?? ""
+      )
+      .sort((a, b) => b.url.length - a.url.length)[0]?.url ?? ""
 
   // Collapsed sidebar: show section icons with a dropdown of their children.
   if (state === "collapsed" && !isMobile) {

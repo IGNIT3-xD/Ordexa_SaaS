@@ -1,355 +1,421 @@
 {
-    "Hero": {
-        "title1": "Turn Facebook Chats into",
-        "title2": "Confirmed Orders.",
-        "title3": "Zero <Anim>Fake Orders.</Anim>",
-        "subtitle": "Stop juggling Messenger, spreadsheets, and courier dashboards. Ordexa centralizes your order forms, inventory, and Steadfast delivery tracking into one powerful workspace.",
-        "btnPrimary": "Get Started",
-        "btnSecondary": "Contact",
-        "trustText": "No credit card required. Setup in 2 minutes."
-    },
-    "TrustedBy": {
-        "heading": "Works with the <Anim>tools</Anim> you already use",
-        "subheading": "Seamlessly integrate with Facebook Messenger, top courier services, and payment gateways."
-    },
-    "HowItWorks": {
-        "heading": "How Ordexa <Anim>Works</Anim>.",
-        "subheading": "From Facebook chat to delivery - automate your entire workflow in 5 simple steps.",
-        "steps": {
-            "step1": {
-                "title": "Add Your Products",
-                "description": "Upload your clothing catalog, set sizes, colors, and prices. Instantly generate a secure, unique order form."
-            },
-            "step2": {
-                "title": "Share the Link",
-                "description": "Send the form link to customers on Messenger. They fill in their delivery details without needing to create an account."
-            },
-            "step3": {
-                "title": "Verify & Confirm",
-                "description": "Review the submission, run a quick fraud check on the customer's phone number, and confirm the order with one click."
-            },
-            "step4": {
-                "title": "Book Courier Automatically",
-                "description": "Instantly book the delivery with Steadfast. Our system automatically deducts inventory and generates the shipping label."
-            },
-            "step5": {
-                "title": "Auto Tracking & Updates",
-                "description": "Customers receive automatic Messenger notifications and a unique tracking link to monitor their parcel until it arrives."
-            }
-        }
-    },
-    "Features": {
-        "heading": "Everything you need to <Anim>scale</Anim>",
-        "subheading": "Stop paying for 5 different tools. Ordexa gives you everything to run your fashion business from one dashboard.",
-        "fraud": {
-            "title": "AI-Powered Fraud Checker",
-            "description": "Never lose money to fake COD orders again. Instantly check customer phone numbers against delivery history across Bangladesh."
-        },
-        "courier": {
-            "title": "1-Click Steadfast Booking",
-            "description": "No more manual data entry. Book couriers directly from your dashboard. We automatically sync tracking codes and delivery statuses."
-        },
-        "messenger": {
-            "title": "Automated Messenger Updates",
-            "description": "Send order confirmations, tracking links, and delivery updates to your customers on Facebook Messenger automatically."
-        },
-        "inventory": {
-            "title": "Real-time Inventory",
-            "description": "Track sizes, colors, and stock in real-time. Never oversell an item again with automatic stock deductions when orders are confirmed."
-        }
-    },
-    "Testimonials": {
-        "heading": "<Anim>Trusted</Anim> by Modern Fashion Sellers",
-        "subheading": "Join the brands saving time, preventing fake orders, and delivering smiles across Bangladesh.",
-        "t1": {
-            "quote": "I used to lose hours tracking down sizes and colors in Messenger chats. Ordexa's custom order forms fixed that immediately. Now, my inventory is always accurate, and I save at least 4 hours every day.",
-            "name": "Nusrat Jahan",
-            "brand": "Thread & Style",
-            "location": "Dhaka"
-        },
-        "t2": {
-            "quote": "Cash-on-delivery fraud was eating up 20% of my revenue. The built-in FraudBD checker gives me a clear risk score before I confirm any order. My return rate dropped from 25% to almost zero.",
-            "name": "Fahim Rahman",
-            "brand": "Urban Fit BD",
-            "location": "Chattogram"
-        },
-        "t3": {
-            "quote": "Booking deliveries used to be a nightmare of copy-pasting addresses into Steadfast. Now, with one click, the order is booked, and the tracking ID is automatically sent to the customer on Messenger.",
-            "name": "Adnan Chowdhury",
-            "brand": "Luxe Attire",
-            "location": "Sylhet"
-        },
-        "t4": {
-            "quote": "Sending automated PDF invoices and real-time tracking links makes my small Facebook page look like a major enterprise. My customers constantly compliment how professional the experience feels.",
-            "name": "Farhana Akter",
-            "brand": "Elegance Collection",
-            "location": "Dhaka"
-        },
-        "t5": {
-            "quote": "I'm not a tech person, but Ordexa was incredibly easy to set up. The bilingual interface in Bangla makes it perfect for my team. It's the complete operating system my clothing business needed.",
-            "name": "Imran Hossain",
-            "brand": "Style Hub",
-            "location": "Rajshahi"
-        }
-    },
-    "Pricing": {
-        "heading": "Simple, transparent <Anim>pricing</Anim>",
-        "subheading": "Start for free, upgrade when you're ready to scale. No hidden fees.",
-        "monthly": "Monthly",
-        "yearly": "Yearly",
-        "save": "Save 16%",
-        "free": {
-            "name": "Starter",
-            "price": "Free",
-            "period": "forever",
-            "description": "Perfect for new sellers testing the waters.",
-            "features": [
-                "Up to 5 orders / month",
-                "Manual courier tracking entry",
-                "Basic product catalog",
-                "Standard customer order form",
-                "1 Staff account"
-            ],
-            "cta": "Start for Free"
-        },
-        "monthlyPlan": {
-            "name": "Pro",
-            "price": "599",
-            "period": "/ month",
-            "description": "For growing brands handling daily orders.",
-            "features": [
-                "Up to 1,000 orders / month",
-                "Automated Steadfast Booking",
-                "FraudBD Checker included",
-                "Automated Messenger Updates",
-                "Up to 3 Staff accounts",
-                "PDF Invoice Generation"
-            ],
-            "cta": "Upgrade to Pro"
-        },
-        "yearlyPlan": {
-            "name": "Enterprise",
-            "price": "5,999",
-            "period": "/ year",
-            "description": "For established brands scaling up fast.",
-            "features": [
-                "Unlimited orders",
-                "All Pro features included",
-                "Priority Customer Support",
-                "Advanced Analytics Dashboard",
-                "Unlimited Staff accounts",
-                "Custom Branding"
-            ],
-            "cta": "Go Enterprise"
-        },
-        "popular": "Most Popular"
-    },
-    "FAQ": {
-        "heading": "Frequently Asked <Anim>Questions</Anim>",
-        "subheading": "Everything you need to know about Ordexa. Can't find the answer you're looking for? Reach out to our team.",
-        "contactText": "Still have questions?",
-        "contactBtn": "Contact Support",
-        "q1": {
-            "question": "Do I need a website to use Ordexa?",
-            "answer": "No. Ordexa is a complete standalone platform. You can keep selling entirely on Facebook. Ordexa generates a unique order form link that you share with your customers in Messenger. They fill it out, and the order lands in your dashboard."
-        },
-        "q2": {
-            "question": "How does the Fraud Checker work?",
-            "answer": "We integrate with FraudBD to check the customer's phone number against historical courier data across Bangladesh. This includes their total parcels, successful deliveries, and cancellations. The system assigns a risk score so you know if a COD order is likely to be returned before you confirm it."
-        },
-        "q3": {
-            "question": "Can I book couriers directly from Ordexa?",
-            "answer": "Yes. Our Pro and Enterprise plans offer 1-click Steadfast booking. You can confirm an order and book the courier instantly without ever leaving your dashboard. Tracking codes are automatically generated and synced back into your system."
-        },
-        "q4": {
-            "question": "What happens when I hit my order limit on the Free plan?",
-            "answer": "You can still browse and manage existing orders, but you won't be able to confirm new ones. To continue accepting orders, you can upgrade to the Monthly or Yearly plan at any time. Your data will carry over seamlessly."
-        },
-        "q5": {
-            "question": "Do my customers need to create an account?",
-            "answer": "Absolutely not. Your customers only need to click the form link, fill in their name, phone, and address, and submit. It takes less than 60 seconds and works perfectly on mobile."
-        },
-        "q6": {
-            "question": "Is my business data safe?",
-            "answer": "Security is our top priority. All data is encrypted at rest and in transit. Courier credentials are stored using AES-256 encryption, and your data is completely isolated from other sellers on the platform."
-        }
-    },
-    "Footer": {
-        "description": "The all-in-one operating system for Bangladeshi fashion sellers. Manage orders, prevent fraud, and automate deliveries effortlessly.",
-        "productTitle": "Product",
-        "productLinks": {
-            "features": "Features",
-            "pricing": "Pricing",
-            "howItWorks": "How it Works",
-            "faq": "FAQ"
-        },
-        "legalTitle": "Policies and Terms",
-        "legalLinks": {
-            "about": "About Us",
-            "contact": "Contact",
-            "privacy": "Privacy Policy",
-            "terms": "Terms of Service",
-            "refund": "Refund Policy"
-        },
-        "contactTitle": "Contact Us",
-        "contactInfo": {
-            "email": "support@ordexa.com",
-            "phone": "+880 1700-000000",
-            "address": "Dhaka, Bangladesh"
-        },
-        "copyrights": "© 2026 Ordexa All rights reserved."
-    },
-    "Login": {
-        "welcome": "Welcome back",
-        "desc": "Login to your Ordexa account",
-        "email": "Email",
-        "password": "Password",
-        "forget": "Forgot your password?",
-        "loginBtn": "Login to your account",
-        "divider": "Or continue with",
-        "emailPlaceholder": "Enter your email",
-        "passwordPlaceholder": "Enter your password",
-        "signUpBtn": "Sign up",
-        "signUpDesc": "Don't have an account?"
-    },
-    "Register": {
-        "title": "Create your account",
-        "desc": "Start managing your orders, inventory, and deliveries from one dashboard.",
-        "name": "Full Name",
-        "namePlaceholder": "Enter your name",
-        "email": "Email Address",
-        "emailPlaceholder": "Enter your email",
-        "password": "Enter your password",
-        "passwordPlaceholder": "Min. 8 chars, A-Z, 0-9, @#$",
-        "confirmPassword": "Confirm Password",
-        "confirmPasswordPlaceholder": "Re-enter your password",
-        "profilePic": "Profile Picture (Optional)",
-        "profilePicHelp": "JPG, PNG or WEBP. Max 5MB.",
-        "registerBtn": "Create Account",
-        "alreadyHaveAccount": "Already have an account?",
-        "loginBtn": "Log in",
-        "termsAgree": "By signing up, you agree to our",
-        "termsLink": "Terms of Service",
-        "privacyLink": "Privacy Policy",
-        "and": "and",
-        "success": "Account created! Please check your email for the verification code.",
-        "errorPasswordMismatch": "Passwords do not match.",
-        "errorPasswordWeak": "Password must be at least 8 characters and include uppercase, lowercase, number, and a special character.",
-        "errorEmailTaken": "This email is already registered. Try logging in.",
-        "verificationTitle": "Verify your email",
-        "verificationDesc": "We've sent a 6-digit code to",
-        "verificationCode": "Verification Code",
-        "verificationBtn": "Verify & Login"
-    },
-    "VerifyEmail": {
-        "title": "Verify your email",
-        "desc": "We've sent a 6-digit code to",
-        "descFallback": "your email address",
-        "codeLabel": "Verification Code",
-        "codePlaceholder": "000000",
-        "verifyBtn": "Verify & Continue",
-        "verifying": "Verifying...",
-        "resendText": "Didn't receive the code?",
-        "resendBtn": "Resend Code",
-        "resending": "Sending...",
-        "resendSuccess": "A new code has been sent to your email.",
-        "warningTitle": "Time Sensitive",
-        "warning": "If you don't verify your account within 15 minutes, your account will be automatically deleted. You'll need to sign up again.",
-        "backToLogin": "Back to login",
-        "errors": {
-            "invalidCode": "Invalid verification code. Please try again.",
-            "expiredCode": "This code has expired. Please request a new one.",
-            "tooManyAttempts": "Too many failed attempts. Please try again later.",
-            "codeRequired": "Please enter the 6-digit code."
-        }
-    },
-    "ForgetPassword": {
-        "title": "Forgot password?",
-        "desc": "Enter the email address associated with your account and we'll send you a 6-digit code to reset your password.",
-        "email": "Email",
-        "emailPlaceholder": "Enter your email",
-        "submitBtn": "Send reset code",
-        "sending": "Sending...",
-        "backToLogin": "Back to login"
-    },
-    "VerifyResetCode": {
-        "title": "Check your email",
-        "desc": "We sent a 6-digit reset code to",
-        "codeLabel": "Reset Code",
-        "codePlaceholder": "000000",
-        "submitBtn": "Verify code",
-        "verifying": "Verifying...",
-        "wrongEmail": "Wrong email?",
-        "tryAgain": "Request again",
-        "backToLogin": "Back to login"
-    },
-    "ResetPassword": {
-        "title": "Set a new password",
-        "desc": "Choose a strong password. You'll use it to log in from now on.",
-        "newPassword": "New password",
-        "newPasswordPlaceholder": "Min. 8 chars with upper, lower, number & symbol",
-        "confirmPassword": "Confirm new password",
-        "confirmPasswordPlaceholder": "Re-enter your new password",
-        "passwordMismatch": "Passwords do not match.",
-        "submitBtn": "Reset password",
-        "resetting": "Resetting...",
-        "backToLogin": "Back to login"
-    },
-    "Sidebar": {
-        "menu": "Main Menu",
-        "settingsProfile": "Settings & Profile",
-        "dashboard": "Dashboard",
-        "myBusinesses": "My Businesses",
-        "productsInventory": "Products & Inventory",
-        "ordersSubmissions": "Orders & Submissions",
-        "shipmentsCourier": "Shipments & Courier",
-        "fraudChecker": "Fraud Checker",
-        "myProfile": "My Profile",
-        "addFacebookPage": "Add Facebook Page",
-        "billingsSubscriptions": "Billings & Subscriptions",
-        "logout": "Log out"
-    },
-    "Profile": {
-        "title": "My Profile",
-        "subtitle": "Manage your personal information, profile photo and password.",
-        "cardHint": "Tip: drag the card around",
-        "cardVerified": "Verified",
-        "cardUnverified": "Unverified",
-        "cardMemberSince": "Member since",
-        "cardAccountId": "Account ID",
-        "detailsTitle": "Personal information",
-        "detailsDesc": "Update your name and email address.",
-        "name": "Full name",
-        "namePlaceholder": "Your name",
-        "nameError": "Name must be at least 2 characters.",
-        "email": "Email",
-        "emailPlaceholder": "you@example.com",
-        "emailError": "Please enter a valid email address.",
-        "currentPassword": "Current password",
-        "currentPasswordPlaceholder": "Enter your current password",
-        "currentPasswordHint": "Required only when changing your email.",
-        "currentPasswordRequired": "Enter your current password to change your email.",
-        "save": "Save changes",
-        "saving": "Saving...",
-        "noChanges": "There are no changes to save.",
-        "photoTitle": "Profile photo",
-        "photoDesc": "Upload a new profile picture (JPEG, PNG or WebP).",
-        "choosePhoto": "Choose a photo",
-        "photoHelp": "Max 5 MB. JPEG, PNG or WebP.",
-        "photoTypeError": "Please select an image file.",
-        "photoSizeError": "Image must be smaller than 5 MB.",
-        "photoRequired": "Pick a photo first.",
-        "upload": "Upload photo",
-        "uploading": "Uploading...",
-        "passwordTitle": "Change password",
-        "passwordDesc": "Choose a strong password to keep your account secure.",
-        "newPassword": "New password",
-        "newPasswordPlaceholder": "Min. 8 chars with upper, lower, number & symbol",
-        "confirmPassword": "Confirm new password",
-        "confirmPasswordPlaceholder": "Re-enter your new password",
-        "passwordMismatch": "Passwords do not match.",
-        "updatePassword": "Update password",
-        "updating": "Updating...",
-        "genericError": "Something went wrong. Please try again."
+  "Hero": {
+    "title1": "Turn Facebook Chats into",
+    "title2": "Confirmed Orders.",
+    "title3": "Zero <Anim>Fake Orders.</Anim>",
+    "subtitle": "Stop juggling Messenger, spreadsheets, and courier dashboards. Ordexa centralizes your order forms, inventory, and Steadfast delivery tracking into one powerful workspace.",
+    "btnPrimary": "Get Started",
+    "btnSecondary": "Contact",
+    "trustText": "No credit card required. Setup in 2 minutes."
+  },
+  "TrustedBy": {
+    "heading": "Works with the <Anim>tools</Anim> you already use",
+    "subheading": "Seamlessly integrate with Facebook Messenger, top courier services, and payment gateways."
+  },
+  "HowItWorks": {
+    "heading": "How Ordexa <Anim>Works</Anim>.",
+    "subheading": "From Facebook chat to delivery - automate your entire workflow in 5 simple steps.",
+    "steps": {
+      "step1": {
+        "title": "Add Your Products",
+        "description": "Upload your clothing catalog, set sizes, colors, and prices. Instantly generate a secure, unique order form."
+      },
+      "step2": {
+        "title": "Share the Link",
+        "description": "Send the form link to customers on Messenger. They fill in their delivery details without needing to create an account."
+      },
+      "step3": {
+        "title": "Verify & Confirm",
+        "description": "Review the submission, run a quick fraud check on the customer's phone number, and confirm the order with one click."
+      },
+      "step4": {
+        "title": "Book Courier Automatically",
+        "description": "Instantly book the delivery with Steadfast. Our system automatically deducts inventory and generates the shipping label."
+      },
+      "step5": {
+        "title": "Auto Tracking & Updates",
+        "description": "Customers receive automatic Messenger notifications and a unique tracking link to monitor their parcel until it arrives."
+      }
     }
+  },
+  "Features": {
+    "heading": "Everything you need to <Anim>scale</Anim>",
+    "subheading": "Stop paying for 5 different tools. Ordexa gives you everything to run your fashion business from one dashboard.",
+    "fraud": {
+      "title": "AI-Powered Fraud Checker",
+      "description": "Never lose money to fake COD orders again. Instantly check customer phone numbers against delivery history across Bangladesh."
+    },
+    "courier": {
+      "title": "1-Click Steadfast Booking",
+      "description": "No more manual data entry. Book couriers directly from your dashboard. We automatically sync tracking codes and delivery statuses."
+    },
+    "messenger": {
+      "title": "Automated Messenger Updates",
+      "description": "Send order confirmations, tracking links, and delivery updates to your customers on Facebook Messenger automatically."
+    },
+    "inventory": {
+      "title": "Real-time Inventory",
+      "description": "Track sizes, colors, and stock in real-time. Never oversell an item again with automatic stock deductions when orders are confirmed."
+    }
+  },
+  "Testimonials": {
+    "heading": "<Anim>Trusted</Anim> by Modern Fashion Sellers",
+    "subheading": "Join the brands saving time, preventing fake orders, and delivering smiles across Bangladesh.",
+    "t1": {
+      "quote": "I used to lose hours tracking down sizes and colors in Messenger chats. Ordexa's custom order forms fixed that immediately. Now, my inventory is always accurate, and I save at least 4 hours every day.",
+      "name": "Nusrat Jahan",
+      "brand": "Thread & Style",
+      "location": "Dhaka"
+    },
+    "t2": {
+      "quote": "Cash-on-delivery fraud was eating up 20% of my revenue. The built-in FraudBD checker gives me a clear risk score before I confirm any order. My return rate dropped from 25% to almost zero.",
+      "name": "Fahim Rahman",
+      "brand": "Urban Fit BD",
+      "location": "Chattogram"
+    },
+    "t3": {
+      "quote": "Booking deliveries used to be a nightmare of copy-pasting addresses into Steadfast. Now, with one click, the order is booked, and the tracking ID is automatically sent to the customer on Messenger.",
+      "name": "Adnan Chowdhury",
+      "brand": "Luxe Attire",
+      "location": "Sylhet"
+    },
+    "t4": {
+      "quote": "Sending automated PDF invoices and real-time tracking links makes my small Facebook page look like a major enterprise. My customers constantly compliment how professional the experience feels.",
+      "name": "Farhana Akter",
+      "brand": "Elegance Collection",
+      "location": "Dhaka"
+    },
+    "t5": {
+      "quote": "I'm not a tech person, but Ordexa was incredibly easy to set up. The bilingual interface in Bangla makes it perfect for my team. It's the complete operating system my clothing business needed.",
+      "name": "Imran Hossain",
+      "brand": "Style Hub",
+      "location": "Rajshahi"
+    }
+  },
+  "Pricing": {
+    "heading": "Simple, transparent <Anim>pricing</Anim>",
+    "subheading": "Start for free, upgrade when you're ready to scale. No hidden fees.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save 16%",
+    "free": {
+      "name": "Starter",
+      "price": "Free",
+      "period": "forever",
+      "description": "Perfect for new sellers testing the waters.",
+      "features": [
+        "Up to 5 orders / month",
+        "Manual courier tracking entry",
+        "Basic product catalog",
+        "Standard customer order form",
+        "1 Staff account"
+      ],
+      "cta": "Start for Free"
+    },
+    "monthlyPlan": {
+      "name": "Pro",
+      "price": "599",
+      "period": "/ month",
+      "description": "For growing brands handling daily orders.",
+      "features": [
+        "Up to 1,000 orders / month",
+        "Automated Steadfast Booking",
+        "FraudBD Checker included",
+        "Automated Messenger Updates",
+        "Up to 3 Staff accounts",
+        "PDF Invoice Generation"
+      ],
+      "cta": "Upgrade to Pro"
+    },
+    "yearlyPlan": {
+      "name": "Enterprise",
+      "price": "5,999",
+      "period": "/ year",
+      "description": "For established brands scaling up fast.",
+      "features": [
+        "Unlimited orders",
+        "All Pro features included",
+        "Priority Customer Support",
+        "Advanced Analytics Dashboard",
+        "Unlimited Staff accounts",
+        "Custom Branding"
+      ],
+      "cta": "Go Enterprise"
+    },
+    "popular": "Most Popular"
+  },
+  "FAQ": {
+    "heading": "Frequently Asked <Anim>Questions</Anim>",
+    "subheading": "Everything you need to know about Ordexa. Can't find the answer you're looking for? Reach out to our team.",
+    "contactText": "Still have questions?",
+    "contactBtn": "Contact Support",
+    "q1": {
+      "question": "Do I need a website to use Ordexa?",
+      "answer": "No. Ordexa is a complete standalone platform. You can keep selling entirely on Facebook. Ordexa generates a unique order form link that you share with your customers in Messenger. They fill it out, and the order lands in your dashboard."
+    },
+    "q2": {
+      "question": "How does the Fraud Checker work?",
+      "answer": "We integrate with FraudBD to check the customer's phone number against historical courier data across Bangladesh. This includes their total parcels, successful deliveries, and cancellations. The system assigns a risk score so you know if a COD order is likely to be returned before you confirm it."
+    },
+    "q3": {
+      "question": "Can I book couriers directly from Ordexa?",
+      "answer": "Yes. Our Pro and Enterprise plans offer 1-click Steadfast booking. You can confirm an order and book the courier instantly without ever leaving your dashboard. Tracking codes are automatically generated and synced back into your system."
+    },
+    "q4": {
+      "question": "What happens when I hit my order limit on the Free plan?",
+      "answer": "You can still browse and manage existing orders, but you won't be able to confirm new ones. To continue accepting orders, you can upgrade to the Monthly or Yearly plan at any time. Your data will carry over seamlessly."
+    },
+    "q5": {
+      "question": "Do my customers need to create an account?",
+      "answer": "Absolutely not. Your customers only need to click the form link, fill in their name, phone, and address, and submit. It takes less than 60 seconds and works perfectly on mobile."
+    },
+    "q6": {
+      "question": "Is my business data safe?",
+      "answer": "Security is our top priority. All data is encrypted at rest and in transit. Courier credentials are stored using AES-256 encryption, and your data is completely isolated from other sellers on the platform."
+    }
+  },
+  "Footer": {
+    "description": "The all-in-one operating system for Bangladeshi fashion sellers. Manage orders, prevent fraud, and automate deliveries effortlessly.",
+    "productTitle": "Product",
+    "productLinks": {
+      "features": "Features",
+      "pricing": "Pricing",
+      "howItWorks": "How it Works",
+      "faq": "FAQ"
+    },
+    "legalTitle": "Policies and Terms",
+    "legalLinks": {
+      "about": "About Us",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "refund": "Refund Policy"
+    },
+    "contactTitle": "Contact Us",
+    "contactInfo": {
+      "email": "support@ordexa.com",
+      "phone": "+880 1700-000000",
+      "address": "Dhaka, Bangladesh"
+    },
+    "copyrights": "© 2026 Ordexa All rights reserved."
+  },
+  "Login": {
+    "welcome": "Welcome back",
+    "desc": "Login to your Ordexa account",
+    "email": "Email",
+    "password": "Password",
+    "forget": "Forgot your password?",
+    "loginBtn": "Login to your account",
+    "divider": "Or continue with",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "signUpBtn": "Sign up",
+    "signUpDesc": "Don't have an account?"
+  },
+  "Register": {
+    "title": "Create your account",
+    "desc": "Start managing your orders, inventory, and deliveries from one dashboard.",
+    "name": "Full Name",
+    "namePlaceholder": "Enter your name",
+    "email": "Email Address",
+    "emailPlaceholder": "Enter your email",
+    "password": "Enter your password",
+    "passwordPlaceholder": "Min. 8 chars, A-Z, 0-9, @#$",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "profilePic": "Profile Picture (Optional)",
+    "profilePicHelp": "JPG, PNG or WEBP. Max 5MB.",
+    "registerBtn": "Create Account",
+    "alreadyHaveAccount": "Already have an account?",
+    "loginBtn": "Log in",
+    "termsAgree": "By signing up, you agree to our",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "and": "and",
+    "success": "Account created! Please check your email for the verification code.",
+    "errorPasswordMismatch": "Passwords do not match.",
+    "errorPasswordWeak": "Password must be at least 8 characters and include uppercase, lowercase, number, and a special character.",
+    "errorEmailTaken": "This email is already registered. Try logging in.",
+    "verificationTitle": "Verify your email",
+    "verificationDesc": "We've sent a 6-digit code to",
+    "verificationCode": "Verification Code",
+    "verificationBtn": "Verify & Login"
+  },
+  "VerifyEmail": {
+    "title": "Verify your email",
+    "desc": "We've sent a 6-digit code to",
+    "descFallback": "your email address",
+    "codeLabel": "Verification Code",
+    "codePlaceholder": "000000",
+    "verifyBtn": "Verify & Continue",
+    "verifying": "Verifying...",
+    "resendText": "Didn't receive the code?",
+    "resendBtn": "Resend Code",
+    "resending": "Sending...",
+    "resendSuccess": "A new code has been sent to your email.",
+    "warningTitle": "Time Sensitive",
+    "warning": "If you don't verify your account within 15 minutes, your account will be automatically deleted. You'll need to sign up again.",
+    "backToLogin": "Back to login",
+    "errors": {
+      "invalidCode": "Invalid verification code. Please try again.",
+      "expiredCode": "This code has expired. Please request a new one.",
+      "tooManyAttempts": "Too many failed attempts. Please try again later.",
+      "codeRequired": "Please enter the 6-digit code."
+    }
+  },
+  "ForgetPassword": {
+    "title": "Forgot password?",
+    "desc": "Enter the email address associated with your account and we'll send you a 6-digit code to reset your password.",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email",
+    "submitBtn": "Send reset code",
+    "sending": "Sending...",
+    "backToLogin": "Back to login"
+  },
+  "VerifyResetCode": {
+    "title": "Check your email",
+    "desc": "We sent a 6-digit reset code to",
+    "codeLabel": "Reset Code",
+    "codePlaceholder": "000000",
+    "submitBtn": "Verify code",
+    "verifying": "Verifying...",
+    "wrongEmail": "Wrong email?",
+    "tryAgain": "Request again",
+    "backToLogin": "Back to login"
+  },
+  "ResetPassword": {
+    "title": "Set a new password",
+    "desc": "Choose a strong password. You'll use it to log in from now on.",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "Min. 8 chars with upper, lower, number & symbol",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordPlaceholder": "Re-enter your new password",
+    "passwordMismatch": "Passwords do not match.",
+    "submitBtn": "Reset password",
+    "resetting": "Resetting...",
+    "backToLogin": "Back to login"
+  },
+  "Sidebar": {
+    "menu": "Main Menu",
+    "settingsProfile": "Settings & Profile",
+    "dashboard": "Dashboard",
+    "myBusinesses": "My Businesses",
+    "productsInventory": "Products & Inventory",
+    "ordersSubmissions": "Orders & Submissions",
+    "shipmentsCourier": "Shipments & Courier",
+    "fraudChecker": "Fraud Checker",
+    "myProfile": "My Profile",
+    "addFacebookPage": "Add Facebook Page",
+    "billingsSubscriptions": "Billings & Subscriptions",
+    "logout": "Log out",
+    "business": "Business",
+    "switchBusiness": "Switch business",
+    "noBusinesses": "No businesses yet",
+    "manageBusinesses": "Manage businesses",
+    "createBusiness": "Create business",
+    "owner": "Owner",
+    "manager": "Manager",
+    "staff": "Staff"
+  },
+  "Profile": {
+    "title": "My Profile",
+    "subtitle": "Manage your personal information, profile photo and password.",
+    "cardHint": "Tip: drag the card around",
+    "cardVerified": "Verified",
+    "cardUnverified": "Unverified",
+    "cardMemberSince": "Member since",
+    "cardAccountId": "Account ID",
+    "detailsTitle": "Personal information",
+    "detailsDesc": "Update your name and email address.",
+    "name": "Full name",
+    "namePlaceholder": "Your name",
+    "nameError": "Name must be at least 2 characters.",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "emailError": "Please enter a valid email address.",
+    "currentPassword": "Current password",
+    "currentPasswordPlaceholder": "Enter your current password",
+    "currentPasswordHint": "Required only when changing your email.",
+    "currentPasswordRequired": "Enter your current password to change your email.",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "noChanges": "There are no changes to save.",
+    "photoTitle": "Profile photo",
+    "photoDesc": "Upload a new profile picture (JPEG, PNG or WebP).",
+    "choosePhoto": "Choose a photo",
+    "photoHelp": "Max 5 MB. JPEG, PNG or WebP.",
+    "photoTypeError": "Please select an image file.",
+    "photoSizeError": "Image must be smaller than 5 MB.",
+    "photoRequired": "Pick a photo first.",
+    "upload": "Upload photo",
+    "uploading": "Uploading...",
+    "passwordTitle": "Change password",
+    "passwordDesc": "Choose a strong password to keep your account secure.",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "Min. 8 chars with upper, lower, number & symbol",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordPlaceholder": "Re-enter your new password",
+    "passwordMismatch": "Passwords do not match.",
+    "updatePassword": "Update password",
+    "updating": "Updating...",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "Businesses": {
+    "title": "My Businesses",
+    "subtitle": "Create and manage the businesses linked to your account.",
+    "create": "Create business",
+    "createTitle": "Create a business",
+    "createDesc": "Add a new business to your account. You will be the owner.",
+    "editTitle": "Edit business",
+    "editDesc": "Update your business name and public slug.",
+    "name": "Business name",
+    "namePlaceholder": "e.g. Infinity Stone",
+    "slug": "Slug",
+    "slugPlaceholder": "infinity-stone",
+    "slugHint": "Used in your storefront URL. Lowercase letters, numbers and hyphens only.",
+    "createBtn": "Create business",
+    "creating": "Creating...",
+    "save": "Save changes",
+    "saving": "Saving...",
+    "emptyTitle": "No businesses found",
+    "emptyDesc": "You don't have any business yet. Create your first business to get started.",
+    "emptyAction": "Create your first business",
+    "colBusiness": "Business",
+    "colStatus": "Status",
+    "colRole": "Your role",
+    "colCurrency": "Currency",
+    "colCreated": "Created",
+    "colActions": "Actions",
+    "open": "Open workspace",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete \"{name}\"? This will suspend the business.",
+    "cancel": "Cancel",
+    "membersTitle": "Team members",
+    "membersDesc": "Manage who has access to this business.",
+    "invite": "Invite member",
+    "inviteTitle": "Invite a member",
+    "inviteDesc": "Send an invitation to join this business.",
+    "email": "Email",
+    "emailPlaceholder": "member@example.com",
+    "role": "Role",
+    "sendInvite": "Send invitation",
+    "sendingInvite": "Sending...",
+    "member": "Member",
+    "joined": "Joined",
+    "remove": "Remove",
+    "removeConfirm": "Remove {name} from this business?",
+    "owner": "Owner",
+    "manager": "Manager",
+    "staff": "Staff",
+    "noMembers": "No members yet",
+    "noMembersDesc": "Invite your team to collaborate on this business.",
+    "notFoundTitle": "Business not found",
+    "notFoundDesc": "You may not have access to this business, or it no longer exists.",
+    "backToBusinesses": "Back to businesses",
+    "configTitle": "Business settings",
+    "configDesc": "Update your business details or delete it.",
+    "deleteBusiness": "Delete business",
+    "deleting": "Deleting..."
+  }
 }

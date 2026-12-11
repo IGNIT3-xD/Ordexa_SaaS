@@ -9,7 +9,7 @@ export default function ProfilePage() {
     const t = useTranslations("Profile")
 
     return (
-        <div className="mx-auto w-full max-w-6xl space-y-6 py-2">
+        <div className="space-y-6">
             <header className="space-y-2">
                 <h1 className="heading text-color">{t("title")}</h1>
                 <p className="font-light text-sm md:text-[16px] max-w-2xl para-color">{t("subtitle")}</p>

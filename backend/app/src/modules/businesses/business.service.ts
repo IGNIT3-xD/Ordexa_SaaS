@@ -75,12 +75,23 @@ export class BusinessService {
 
     static async updateBusiness(
         businessId: string,
-        data: { name?: string; currency?: currency; timezone?: string }
+        data: { name?: string; slug?: string; currency?: currency; timezone?: string }
     ) {
+        if (data.slug) {
+            const existingSlug = await prisma.business.findUnique({
+                where: { slug: data.slug },
+            });
+
+            if (existingSlug && existingSlug.id !== businessId) {
+                throw new ApiError(409, "This slug is already taken");
+            }
+        }
+
         return prisma.business.update({
             where: { id: businessId },
             data: {
                 name: data.name,
+                slug: data.slug,
                 currency: data.currency,
                 timezone: data.timezone,
             },

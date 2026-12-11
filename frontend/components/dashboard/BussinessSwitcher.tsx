@@ -1,6 +1,6 @@
 "use client"
 
-import * as React from "react"
+import { useTranslations } from "next-intl"
 import { ChevronsUpDown, Plus } from "lucide-react"
 
 import {
@@ -9,7 +9,6 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
-    DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -18,21 +17,59 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from "@/components/ui/sidebar"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Link, usePathname, useRouter } from "@/i18n/navigation"
+import { useMyBusinessList } from "@/hooks/useBusinessMutations"
 
-export function BussinessSwitcher({
-    teams,
-}: {
-    teams: {
-        name: string
-        logo: React.ElementType
-        plan: string
-    }[]
-}) {
+export function BussinessSwitcher() {
+    const t = useTranslations("Sidebar")
     const { isMobile } = useSidebar()
-    const [activeTeam, setActiveTeam] = React.useState(teams[0])
+    const router = useRouter()
+    const pathname = usePathname()
+    const { data, isLoading } = useMyBusinessList()
 
-    if (!activeTeam) {
-        return null
+    const businesses = data ?? []
+    const segments = pathname.split("/").filter(Boolean)
+    const dashboardIndex = segments.indexOf("dashboard")
+    const currentId = dashboardIndex !== -1 ? segments[dashboardIndex + 1] : undefined
+    const activeBusiness = businesses.find((business) => business.id === currentId) ?? businesses[0]
+
+    if (isLoading) {
+        return (
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton size="lg" disabled>
+                        <Skeleton className="size-8 rounded-lg" />
+                        <div className="grid flex-1 gap-1.5">
+                            <Skeleton className="h-3 w-24" />
+                            <Skeleton className="h-2.5 w-16" />
+                        </div>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        )
+    }
+
+    if (!activeBusiness) {
+        return (
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild size="lg">
+                        <Link href="/businesses">
+                            <div className="flex aspect-square size-8 items-center justify-center rounded-lg border bg-background">
+                                <Plus className="size-4" />
+                            </div>
+                            <div className="grid flex-1 text-left text-sm leading-tight">
+                                <span className="truncate font-medium">{t("createBusiness")}</span>
+                                <span className="truncate text-xs text-muted-foreground">
+                                    {t("noBusinesses")}
+                                </span>
+                            </div>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        )
     }
 
     return (
@@ -42,14 +79,17 @@ export function BussinessSwitcher({
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton
                             size="lg"
+                            tooltip={activeBusiness.name}
                             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
-                            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                                <activeTeam.logo className="size-4" />
+                            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">
+                                {activeBusiness.name.charAt(0).toUpperCase()}
                             </div>
                             <div className="grid flex-1 text-left text-sm leading-tight">
-                                <span className="truncate font-medium">{activeTeam.name}</span>
-                                <span className="truncate text-xs">{activeTeam.plan}</span>
+                                <span className="truncate font-medium">{activeBusiness.name}</span>
+                                <span className="truncate text-xs capitalize text-muted-foreground">
+                                    {t(activeBusiness.role.toLowerCase() as "owner" | "manager" | "staff")}
+                                </span>
                             </div>
                             <ChevronsUpDown className="ml-auto" />
                         </SidebarMenuButton>
@@ -61,27 +101,30 @@ export function BussinessSwitcher({
                         sideOffset={4}
                     >
                         <DropdownMenuLabel className="text-xs text-muted-foreground">
-                            Teams
+                            {t("business")}
                         </DropdownMenuLabel>
-                        {teams.map((team, index) => (
+                        {businesses.map((business) => (
                             <DropdownMenuItem
-                                key={team.name}
-                                onClick={() => setActiveTeam(team)}
+                                key={business.id}
+                                onSelect={() => router.push(`/dashboard/${business.id}`)}
                                 className="gap-2 p-2"
                             >
-                                <div className="flex size-6 items-center justify-center rounded-md border">
-                                    <team.logo className="size-3.5 shrink-0" />
+                                <div className="flex size-6 items-center justify-center rounded-md border text-xs font-semibold">
+                                    {business.name.charAt(0).toUpperCase()}
                                 </div>
-                                {team.name}
-                                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+                                <span className="truncate">{business.name}</span>
                             </DropdownMenuItem>
                         ))}
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="gap-2 p-2">
-                            <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-                                <Plus className="size-4" />
-                            </div>
-                            <div className="font-medium text-muted-foreground">Add team</div>
+                        <DropdownMenuItem asChild className="gap-2 p-2">
+                            <Link href="/businesses">
+                                <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
+                                    <Plus className="size-4" />
+                                </div>
+                                <span className="font-medium text-muted-foreground">
+                                    {t("manageBusinesses")}
+                                </span>
+                            </Link>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
