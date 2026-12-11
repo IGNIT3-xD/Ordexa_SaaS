@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/home/Navbar';
 import Footer from '@/components/shared/Footer';
+import { NavWithoutMenu } from '@/components/shared/NavWithoutMenu';
 import LightRays from '@/components/ui/LightRays';
 
 export default function HomeLayout({
@@ -38,7 +39,7 @@ export default function HomeLayout({
             </div>
 
             <div className="relative z-10">
-                <Navbar />
+                <NavWithoutMenu />
                 {children}
             </div>
         </div>
