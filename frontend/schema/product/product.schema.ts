@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 const variantSchema = z.object({
     sku: z.string().optional(),
     size: z.string().optional(),

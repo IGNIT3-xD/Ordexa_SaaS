@@ -136,7 +136,7 @@ export function BusinessSheet({
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             {trigger ? <SheetTrigger asChild>{trigger}</SheetTrigger> : null}
             <SheetContent
-                side="top"
+                side="right"
                 className="data-[side=top]:max-h-[85vh]"
             >
                 <SheetHeader>

@@ -417,5 +417,32 @@
     "configDesc": "Update your business details or delete it.",
     "deleteBusiness": "Delete business",
     "deleting": "Deleting..."
+  },
+  "Onboarding": {
+    "badge": "Getting started",
+    "sideTitle": "Your store, ready for its first order.",
+    "sideDesc": "Create your business workspace to unlock products, order forms, couriers, and analytics.",
+    "featureCatalog": "Set up your catalog",
+    "featureFacebook": "Connect Facebook for auto-notifications",
+    "featureCourier": "Book couriers in one click",
+    "freePlanTitle": "Free plan included",
+    "freePlanDesc": "Start on the Free plan. Upgrade anytime from Settings to Billing.",
+    "title": "Create your first business",
+    "subtitle": "Set up your store in under a minute. You can change these details later.",
+    "name": "Business name",
+    "namePlaceholder": "e.g. Infinity Stone",
+    "slug": "Store URL",
+    "slugPlaceholder": "infinity-stone",
+    "slugHint": "Lowercase letters, numbers and hyphens only.",
+    "createBtn": "Create business",
+    "creating": "Creating...",
+    "checking": "Checking your account...",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "BusinessSelection": {
+    "title": "Choose a business",
+    "subtitle": "Select a workspace to continue. You can switch anytime from the sidebar.",
+    "open": "Open workspace",
+    "manage": "Manage businesses"
   }
 }
