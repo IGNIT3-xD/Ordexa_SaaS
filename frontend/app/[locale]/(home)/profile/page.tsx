@@ -9,8 +9,8 @@ export default function ProfilePage() {
     const t = useTranslations("Profile")
 
     return (
-        <div className="space-y-6">
-            <header className="space-y-2">
+        <div className="main-layout py-16 md:py-24">
+            <header className="mb-8">
                 <h1 className="heading text-color">{t("title")}</h1>
                 <p className="font-light text-sm md:text-[16px] max-w-2xl para-color">{t("subtitle")}</p>
             </header>
