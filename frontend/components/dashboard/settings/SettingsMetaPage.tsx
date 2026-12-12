@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { MessageCircle, Link2, ShieldCheck } from "lucide-react"
+import { CheckCircle2, Link2, MessageCircle, ShieldCheck, XCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,7 +12,14 @@ import {
     CardTitle,
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { useGetAuthUrl } from "@/hooks/useMetaAdapter"
+import { useGetAuthUrl, useGetMetaStatus } from "@/hooks/useMetaAdapter"
+
+const formatDate = (value: string) => {
+    const date = new Date(value)
+    if (Number.isNaN(date.getTime())) return value
+
+    return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date)
+}
 
 export function SettingsMetaPage({
     businessId,
@@ -23,6 +30,13 @@ export function SettingsMetaPage({
 }) {
     const t = useTranslations("Settings")
     const { refetch, isFetching, isError } = useGetAuthUrl(businessId)
+    const {
+        data: meta,
+        isLoading: statusLoading,
+        isError: statusError,
+    } = useGetMetaStatus(businessId)
+
+    const isConnected = meta?.isConnected ?? false
 
     const handleConnect = async () => {
         const result = await refetch()
@@ -51,23 +65,87 @@ export function SettingsMetaPage({
                                 {t("metaPageDesc")}
                             </p>
                         </div>
+                        {statusLoading ? null : isConnected ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                <CheckCircle2 className="size-3.5" />
+                                {t("connected")}
+                            </span>
+                        ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                                <XCircle className="size-3.5" />
+                                {t("notConnected")}
+                            </span>
+                        )}
+                    </div>
+
+                    <div className="mt-4 border-t border-black/10 pt-4 dark:border-white/10">
+                        {statusLoading ? (
+                            <p className="text-sm text-muted-foreground">{t("checking")}</p>
+                        ) : statusError ? (
+                            <p className="text-sm text-destructive">{t("metaStatusLoadError")}</p>
+                        ) : isConnected ? (
+                            <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                                <div className="space-y-1">
+                                    <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                                        {t("metaStatusLabel")}
+                                    </dt>
+                                    <dd className="font-medium text-emerald-600 dark:text-emerald-400">
+                                        {t("connected")}
+                                    </dd>
+                                </div>
+                                {meta?.pageName ? (
+                                    <div className="space-y-1">
+                                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                                            {t("metaPageNameLabel")}
+                                        </dt>
+                                        <dd className="truncate font-medium">{meta.pageName}</dd>
+                                    </div>
+                                ) : null}
+                                {meta?.pageId ? (
+                                    <div className="space-y-1">
+                                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                                            {t("metaPageIdLabel")}
+                                        </dt>
+                                        <dd className="truncate font-medium">{meta.pageId}</dd>
+                                    </div>
+                                ) : null}
+                                {meta?.connectedAt ? (
+                                    <div className="space-y-1">
+                                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                                            {t("metaConnectedAtLabel")}
+                                        </dt>
+                                        <dd className="font-medium">{formatDate(meta.connectedAt)}</dd>
+                                    </div>
+                                ) : null}
+                            </dl>
+                        ) : (
+                            <p className="text-sm text-muted-foreground">
+                                {t("metaNotConnectedDesc")}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Button
                             onClick={handleConnect}
                             disabled={!canManage || isFetching}
                             className="bg-orange-500"
                         >
-                            {isFetching ? t("connecting") : t("connectFacebook")}
+                            {isFetching
+                                ? t("connecting")
+                                : isConnected
+                                    ? t("reconnect")
+                                    : t("connectFacebook")}
                         </Button>
+                        {!canManage ? (
+                            <p className="text-xs text-amber-600 dark:text-amber-400">
+                                {t("ownerOnly")}
+                            </p>
+                        ) : null}
+                        {isError ? (
+                            <p className="text-sm text-destructive">{t("metaError")}</p>
+                        ) : null}
                     </div>
-
-                    {!canManage ? (
-                        <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-                            {t("ownerOnly")}
-                        </p>
-                    ) : null}
-                    {isError ? (
-                        <p className="mt-3 text-sm text-destructive">{t("metaError")}</p>
-                    ) : null}
                 </div>
 
                 <Separator />

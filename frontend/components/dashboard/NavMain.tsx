@@ -56,11 +56,12 @@ export function NavMain() {
   const dashboardIndex = segments.indexOf("dashboard")
 
   // Safely extract businessId, ignoring static routes
+  const UNSCOPED_DASHBOARD_SEGMENTS = new Set(["businesses", "integrations"])
   let businessId = undefined
 
   if (dashboardIndex !== -1 && segments[dashboardIndex + 1]) {
     const candidate = segments[dashboardIndex + 1]
-    if (candidate !== "businesses") {
+    if (!UNSCOPED_DASHBOARD_SEGMENTS.has(candidate)) {
       businessId = candidate
     }
   }

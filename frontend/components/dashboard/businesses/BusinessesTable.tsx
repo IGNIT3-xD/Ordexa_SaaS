@@ -120,18 +120,24 @@ export function BusinessesTable({
                                                         {t("open")}
                                                     </Link>
                                                 </DropdownMenuItem>
-                                                <DropdownMenuItem onSelect={() => onEdit(business)}>
-                                                    <Pencil className="size-4" />
-                                                    {t("edit")}
-                                                </DropdownMenuItem>
-                                                <DropdownMenuSeparator />
-                                                <DropdownMenuItem
-                                                    variant="destructive"
-                                                    onSelect={() => onDelete(business)}
-                                                >
-                                                    <Trash2 className="size-4" />
-                                                    {t("delete")}
-                                                </DropdownMenuItem>
+                                                {business.role !== "STAFF" ? (
+                                                    <DropdownMenuItem onSelect={() => onEdit(business)}>
+                                                        <Pencil className="size-4" />
+                                                        {t("edit")}
+                                                    </DropdownMenuItem>
+                                                ) : null}
+                                                {business.role === "OWNER" ? (
+                                                    <>
+                                                        <DropdownMenuSeparator />
+                                                        <DropdownMenuItem
+                                                            variant="destructive"
+                                                            onSelect={() => onDelete(business)}
+                                                        >
+                                                            <Trash2 className="size-4" />
+                                                            {t("delete")}
+                                                        </DropdownMenuItem>
+                                                    </>
+                                                ) : null}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </div>

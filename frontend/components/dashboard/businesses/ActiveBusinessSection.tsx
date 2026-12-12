@@ -64,18 +64,22 @@ export function ActiveBusinessSection({
                                 <ArrowUpRight className="size-4" />
                             </Link>
                         </Button>
-                        <Button variant="outline" onClick={() => onEdit(business)}>
-                            <Pencil className="size-4" />
-                            {t("edit")}
-                        </Button>
-                        <Button
-                            variant="outline"
-                            onClick={() => onDelete(business)}
-                            className="text-destructive hover:text-destructive"
-                        >
-                            <Trash2 className="size-4" />
-                            {t("delete")}
-                        </Button>
+                        {business.role !== "STAFF" ? (
+                            <Button variant="outline" onClick={() => onEdit(business)}>
+                                <Pencil className="size-4" />
+                                {t("edit")}
+                            </Button>
+                        ) : null}
+                        {business.role === "OWNER" ? (
+                            <Button
+                                variant="outline"
+                                onClick={() => onDelete(business)}
+                                className="text-destructive hover:text-destructive"
+                            >
+                                <Trash2 className="size-4" />
+                                {t("delete")}
+                            </Button>
+                        ) : null}
                     </div>
                 </div>
 

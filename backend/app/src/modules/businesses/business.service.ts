@@ -111,9 +111,8 @@ export class BusinessService {
     }
 
     static async deleteBusiness(businessId: string) {
-        return prisma.business.update({
-            where: { id: businessId },
-            data: { isDeleted: true, status: "SUSPENDED" },
+        return prisma.business.delete({
+            where: { id: businessId }
         });
     }
 

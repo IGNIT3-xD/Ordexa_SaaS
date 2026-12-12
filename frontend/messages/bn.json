@@ -562,6 +562,12 @@
     "metaStatusInvalidState": "সংযোগের অনুরোধের সময় শেষ হয়েছে। আবার চেষ্টা করুন।",
     "metaStatusError": "পেজ সংযুক্ত করার সময় কিছু ভুল হয়েছে।",
     "backToSettings": "সেটিংসে যান",
-    "chooseBusiness": "একটি ব্যবসা নির্বাচন করুন"
+    "chooseBusiness": "একটি ব্যবসা নির্বাচন করুন",
+    "metaStatusLoadError": "সংযোগের অবস্থা লোড করা যায়নি।",
+    "metaStatusLabel": "অবস্থা",
+    "metaPageNameLabel": "সংযুক্ত পেজ",
+    "metaPageIdLabel": "পেজ আইডি",
+    "metaConnectedAtLabel": "সংযুক্ত হয়েছে",
+    "metaNotConnectedDesc": "এখনো কোনো ফেসবুক পেজ সংযুক্ত হয়নি।"
   }
 }
