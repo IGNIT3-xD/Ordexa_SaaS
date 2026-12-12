@@ -10,6 +10,10 @@ export const api = axios.create({
     },
 });
 
+// Dashboard routes that are not scoped to a single business. Their path
+// segment must never be treated as a business id.
+const UNSCOPED_DASHBOARD_SEGMENTS = new Set(["businesses", "integrations"]);
+
 // REQUEST INTERCEPTOR: Extract businessId from URL
 api.interceptors.request.use(
     (config) => {
@@ -21,7 +25,15 @@ api.interceptors.request.use(
 
             if (dashboardIdx !== -1 && pathSegments[dashboardIdx + 1]) {
                 const businessId = pathSegments[dashboardIdx + 1];
-                config.headers["x-business-id"] = businessId;
+
+                // Leave explicit headers (e.g. on unscoped pages) untouched and
+                // never send a static route name as the business id.
+                if (
+                    !UNSCOPED_DASHBOARD_SEGMENTS.has(businessId) &&
+                    !config.headers["x-business-id"]
+                ) {
+                    config.headers["x-business-id"] = businessId;
+                }
             }
         }
         return config;
