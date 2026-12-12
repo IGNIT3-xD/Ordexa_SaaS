@@ -497,7 +497,9 @@
     "productTile": "শীর্ষ পণ্যসমূহ",
     "productPlaceholder": "এখনো কোনো বিক্রয় হয়নি।",
     "lowStockTitle": "স্বল্প মজুতের সতর্কবার্তা",
-    "lowStockPlaceholder": "সব পণ্যের পর্যাপ্ত মজুত রয়েছে!!!"
+    "lowStockPlaceholder": "সব পণ্যের পর্যাপ্ত মজুত রয়েছে!!!",
+    "welcome": "{business}-এ স্বাগতম, {name}",
+    "welcomeBusiness": "{business}-এ স্বাগতম"
   },
   "Settings": {
     "title": "ব্যবসার সেটিংস",

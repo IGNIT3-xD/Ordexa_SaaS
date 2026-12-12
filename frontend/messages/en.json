@@ -497,7 +497,9 @@
     "productTile": "Top Products",
     "productPlaceholder": "No sales yet.",
     "lowStockTitle": "Low Stock Alerts",
-    "lowStockPlaceholder": "All products are well-stocked !!!."
+    "lowStockPlaceholder": "All products are well-stocked !!!.",
+    "welcome": "Welcome {name} to {business}",
+    "welcomeBusiness": "Welcome to {business}"
   },
   "Settings": {
     "title": "Business settings",

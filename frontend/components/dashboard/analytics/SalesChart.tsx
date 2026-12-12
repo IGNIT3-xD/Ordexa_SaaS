@@ -2,6 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SalesDataPoint } from "@/hooks/useAnalytics";
+import { TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
     AreaChart,
@@ -22,10 +23,20 @@ export function SalesChart({ data }: { data: SalesDataPoint[] }) {
         label: new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
     }));
 
+    const totalRevenue = data.reduce((sum, point) => sum + point.revenue, 0);
+
     return (
         <Card className="bg-white/40 dark:bg-black/40 backdrop-blur-xl border-black/5 dark:border-white/10">
-            <CardHeader>
-                <CardTitle className="font-raleway text-lg">{t("chartTitle")}</CardTitle>
+            <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+                <CardTitle className="font-raleway text-lg flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-orange-500" />
+                    {t("chartTitle")}
+                </CardTitle>
+                {chartData.length > 0 ? (
+                    <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                        ৳{totalRevenue.toLocaleString()}
+                    </span>
+                ) : null}
             </CardHeader>
             <CardContent>
                 {chartData.length === 0 ? (

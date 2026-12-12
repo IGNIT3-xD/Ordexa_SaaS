@@ -11,31 +11,43 @@ interface StatCardProps {
 }
 
 const ACCENT_MAP = {
-    orange: "bg-orange-500/10 text-orange-500",
-    green: "bg-green-500/10 text-green-500",
-    blue: "bg-blue-500/10 text-blue-500",
-    red: "bg-red-500/10 text-red-500",
-};
+    orange: "bg-orange-500/10 text-orange-600 dark:bg-orange-400/10 dark:text-orange-400",
+    green: "bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400",
+    blue: "bg-sky-500/10 text-sky-700 dark:bg-sky-400/10 dark:text-sky-400",
+    red: "bg-rose-500/10 text-rose-700 dark:bg-rose-400/10 dark:text-rose-400",
+} as const;
 
-export function StatCard({ title, value, icon, subtitle, accent = "orange" }: StatCardProps) {
+export function StatCard({
+    title,
+    value,
+    icon,
+    subtitle,
+    accent = "orange",
+}: StatCardProps) {
     return (
-        <Card className="overflow-hidden bg-white/40 dark:bg-black/40 backdrop-blur-xl border-black/5 dark:border-white/10">
-            <CardContent className="p-6">
+        <Card className="rounded-xl border border-border/70 bg-card/80 py-0 shadow-none backdrop-blur-md transition-colors hover:border-border">
+            <CardContent className="p-5">
                 <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                        <p className="text-base md:text-xl font-raleway font-medium tracking-wider text-black dark:text-white mb-2">
+                    <div className="min-w-0 space-y-1">
+                        <p className="text-xs font-medium text-muted-foreground">
                             {title}
                         </p>
-                        <p className="text-3xl md:text-4xl font-medium text-color truncate">
+                        <p className="truncate text-2xl font-semibold tracking-tight text-foreground tabular-nums md:text-[28px]">
                             {value}
                         </p>
-                        {subtitle && (
-                            <p className="mt-2 text-xs md:text-base text-muted-foreground">
+                        {subtitle ? (
+                            <p className="truncate text-xs text-muted-foreground/85">
                                 {subtitle}
                             </p>
-                        )}
+                        ) : null}
                     </div>
-                    <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center shrink-0", ACCENT_MAP[accent])}>
+
+                    <div
+                        className={cn(
+                            "flex size-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 hover:scale-[1.03]",
+                            ACCENT_MAP[accent]
+                        )}
+                    >
                         {icon}
                     </div>
                 </div>
