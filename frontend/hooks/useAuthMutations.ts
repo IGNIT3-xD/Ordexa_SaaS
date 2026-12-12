@@ -104,6 +104,7 @@ export const useLogout = () => {
         },
         onSuccess: async () => {
             await queryClient.cancelQueries();
+            queryClient.setQueryData(["me"], null);
             queryClient.clear();
 
             toast.success("Successfully logged out!");
