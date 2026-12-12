@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useMyBusinessList } from "@/hooks/useBusinessMutations";
+import { setLastBusinessId } from "@/lib/last-business";
 import { Loader2 } from "lucide-react";
 
 export default function BusinessLayout({ children }: { children: React.ReactNode }) {
@@ -25,8 +26,11 @@ export default function BusinessLayout({ children }: { children: React.ReactNode
         if (!isValidBusiness) {
             // User tried to access a business they don't own
             router.replace(`/dashboard/${businesses[0].id}`);
+            return;
         }
-    }, [isValidBusiness, businesses, isLoading, router]);
+
+        setLastBusinessId(businessId);
+    }, [businessId, isValidBusiness, businesses, isLoading, router]);
 
     if (isLoading || !isValidBusiness) {
         return (

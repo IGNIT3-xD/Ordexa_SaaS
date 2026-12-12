@@ -416,7 +416,15 @@
     "configTitle": "Business settings",
     "configDesc": "Update your business details or delete it.",
     "deleteBusiness": "Delete business",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "deleteTitle": "Delete business",
+    "removeTitle": "Remove member",
+    "activeBusinessTitle": "Current business",
+    "activeBusinessDesc": "The workspace you are currently working in.",
+    "activeLabel": "Active",
+    "allTitle": "All businesses",
+    "allDesc": "Every business linked to your account.",
+    "colTimezone": "Timezone"
   },
   "Onboarding": {
     "badge": "Getting started",

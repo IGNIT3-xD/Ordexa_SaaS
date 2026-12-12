@@ -6,15 +6,15 @@ import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import {
-    Sheet,
-    SheetClose,
-    SheetContent,
-    SheetDescription,
-    SheetFooter,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from "@/components/ui/sheet"
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
@@ -24,7 +24,7 @@ import {
 } from "@/hooks/useBusinessMutations"
 import { createBusinessSchema, updateBusinessSchema } from "@/schema/business/business.schema"
 
-interface BusinessSheetProps {
+interface BusinessDialogProps {
     mode: "create" | "edit"
     business?: Business
     open?: boolean
@@ -39,13 +39,13 @@ const slugify = (value: string) =>
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")
 
-export function BusinessSheet({
+export function BusinessDialog({
     mode,
     business,
     open,
     onOpenChange,
     trigger,
-}: BusinessSheetProps) {
+}: BusinessDialogProps) {
     const t = useTranslations("Businesses")
     const create = useCreateBusiness()
     const update = useUpdateBusiness()
@@ -53,8 +53,8 @@ export function BusinessSheet({
 
     const [internalOpen, setInternalOpen] = useState(false)
     const controlled = open !== undefined
-    const sheetOpen = controlled ? open : internalOpen
-    const setSheetOpen = (value: boolean) => {
+    const dialogOpen = controlled ? open : internalOpen
+    const setDialogOpen = (value: boolean) => {
         if (controlled) onOpenChange?.(value)
         else setInternalOpen(value)
     }
@@ -65,14 +65,14 @@ export function BusinessSheet({
     const [errors, setErrors] = useState<Record<string, string>>({})
 
     useEffect(() => {
-        if (!sheetOpen) return
+        if (!dialogOpen) return
         setName(business?.name ?? "")
         setSlug(business?.slug ?? "")
         setSlugTouched(mode === "edit")
         setErrors({})
         mutation.reset()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [sheetOpen, business, mode])
+    }, [dialogOpen, business, mode])
 
     const getApiErrorMessage = (error: unknown) => {
         if (isAxiosError(error)) {
@@ -115,7 +115,7 @@ export function BusinessSheet({
                     await update.mutateAsync({ businessId: business.id, ...patch })
                 }
             }
-            setSheetOpen(false)
+            setDialogOpen(false)
         } catch {
             // handled by mutation state
         }
@@ -133,84 +133,80 @@ export function BusinessSheet({
                 : t("save")
 
     return (
-        <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-            {trigger ? <SheetTrigger asChild>{trigger}</SheetTrigger> : null}
-            <SheetContent
-                side="right"
-                className="data-[side=top]:max-h-[85vh]"
-            >
-                <SheetHeader>
-                    <SheetTitle>{title}</SheetTitle>
-                    <SheetDescription>{description}</SheetDescription>
-                </SheetHeader>
-                <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
-                    <div className="no-scrollbar overflow-y-auto px-4">
-                        <FieldGroup>
-                            <Field>
-                                <FieldLabel htmlFor={`${mode}-business-name`}>{t("name")}</FieldLabel>
-                                <Input
-                                    id={`${mode}-business-name`}
-                                    name="name"
-                                    placeholder={t("namePlaceholder")}
-                                    value={name}
-                                    onChange={(e) => {
-                                        mutation.reset()
-                                        setErrors((prev) => ({ ...prev, name: "" }))
-                                        setName(e.target.value)
-                                        if (mode === "create" && !slugTouched) {
-                                            setSlug(slugify(e.target.value))
-                                        }
-                                    }}
-                                    aria-invalid={!!errors.name}
-                                    className="rounded-full border border-black/15 dark:border-white/15"
-                                />
-                                {errors.name ? (
-                                    <p className="text-sm text-destructive">{errors.name}</p>
-                                ) : null}
-                            </Field>
-
-                            <Field>
-                                <FieldLabel htmlFor={`${mode}-business-slug`}>{t("slug")}</FieldLabel>
-                                <Input
-                                    id={`${mode}-business-slug`}
-                                    name="slug"
-                                    placeholder={t("slugPlaceholder")}
-                                    value={slug}
-                                    onChange={(e) => {
-                                        mutation.reset()
-                                        setSlugTouched(true)
-                                        setErrors((prev) => ({ ...prev, slug: "" }))
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            {trigger ? <DialogTrigger asChild>{trigger}</DialogTrigger> : null}
+            <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                    <DialogTitle>{title}</DialogTitle>
+                    <DialogDescription>{description}</DialogDescription>
+                </DialogHeader>
+                <form onSubmit={onSubmit}>
+                    <FieldGroup>
+                        <Field>
+                            <FieldLabel htmlFor={`${mode}-business-name`}>{t("name")}</FieldLabel>
+                            <Input
+                                id={`${mode}-business-name`}
+                                name="name"
+                                placeholder={t("namePlaceholder")}
+                                value={name}
+                                onChange={(e) => {
+                                    mutation.reset()
+                                    setErrors((prev) => ({ ...prev, name: "" }))
+                                    setName(e.target.value)
+                                    if (mode === "create" && !slugTouched) {
                                         setSlug(slugify(e.target.value))
-                                    }}
-                                    aria-invalid={!!errors.slug}
-                                    className="rounded-full border border-black/15 dark:border-white/15"
-                                />
-                                {errors.slug ? (
-                                    <p className="text-sm text-destructive">{errors.slug}</p>
-                                ) : (
-                                    <FieldDescription>{t("slugHint")}</FieldDescription>
-                                )}
-                            </Field>
-
-                            {mutation.isError ? (
-                                <p role="alert" className="text-sm text-destructive">
-                                    {getApiErrorMessage(mutation.error)}
-                                </p>
+                                    }
+                                }}
+                                aria-invalid={!!errors.name}
+                                className="rounded-full border border-black/15 dark:border-white/15"
+                            />
+                            {errors.name ? (
+                                <p className="text-sm text-destructive">{errors.name}</p>
                             ) : null}
-                        </FieldGroup>
-                    </div>
-                    <SheetFooter>
+                        </Field>
+
+                        <Field>
+                            <FieldLabel htmlFor={`${mode}-business-slug`}>{t("slug")}</FieldLabel>
+                            <Input
+                                id={`${mode}-business-slug`}
+                                name="slug"
+                                placeholder={t("slugPlaceholder")}
+                                value={slug}
+                                onChange={(e) => {
+                                    mutation.reset()
+                                    setSlugTouched(true)
+                                    setErrors((prev) => ({ ...prev, slug: "" }))
+                                    setSlug(slugify(e.target.value))
+                                }}
+                                aria-invalid={!!errors.slug}
+                                className="rounded-full border border-black/15 dark:border-white/15"
+                            />
+                            {errors.slug ? (
+                                <p className="text-sm text-destructive">{errors.slug}</p>
+                            ) : (
+                                <FieldDescription>{t("slugHint")}</FieldDescription>
+                            )}
+                        </Field>
+
+                        {mutation.isError ? (
+                            <p role="alert" className="text-sm text-destructive">
+                                {getApiErrorMessage(mutation.error)}
+                            </p>
+                        ) : null}
+                    </FieldGroup>
+
+                    <DialogFooter className="mt-4">
                         <Button type="submit" disabled={mutation.isPending}>
                             {submitLabel}
                         </Button>
-                        <SheetClose asChild>
+                        <DialogClose asChild>
                             <Button type="button" variant="outline">
                                 {t("cancel")}
                             </Button>
-                        </SheetClose>
-                    </SheetFooter>
+                        </DialogClose>
+                    </DialogFooter>
                 </form>
-            </SheetContent>
-        </Sheet>
+            </DialogContent>
+        </Dialog>
     )
 }

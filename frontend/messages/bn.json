@@ -416,7 +416,15 @@
     "configTitle": "ব্যবসার সেটিংস",
     "configDesc": "আপনার ব্যবসার তথ্য আপডেট করুন বা এটি মুছে ফেলুন।",
     "deleteBusiness": "ব্যবসা মুছুন",
-    "deleting": "মুছে ফেলা হচ্ছে..."
+    "deleting": "মুছে ফেলা হচ্ছে...",
+    "deleteTitle": "ব্যবসা মুছুন",
+    "removeTitle": "সদস্য সরান",
+    "activeBusinessTitle": "বর্তমান ব্যবসা",
+    "activeBusinessDesc": "আপনি বর্তমানে যে ওয়ার্কস্পেসে কাজ করছেন।",
+    "activeLabel": "সক্রিয়",
+    "allTitle": "সব ব্যবসা",
+    "allDesc": "আপনার অ্যাকাউন্টের সাথে যুক্ত সব ব্যবসা।",
+    "colTimezone": "টাইমজোন"
   },
   "Onboarding": {
     "badge": "শুরু করা যাক",

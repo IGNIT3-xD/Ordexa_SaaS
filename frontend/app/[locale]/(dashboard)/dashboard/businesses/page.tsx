@@ -4,20 +4,56 @@ import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { Building2, Plus } from "lucide-react"
 
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BusinessSheet } from "@/components/dashboard/businesses/BusinessSheet"
+import { ActiveBusinessSection } from "@/components/dashboard/businesses/ActiveBusinessSection"
+import { BusinessDialog } from "@/components/dashboard/businesses/BusinessDialog"
 import { BusinessesTable } from "@/components/dashboard/businesses/BusinessesTable"
-import { useMyBusinessList, type Business } from "@/hooks/useBusinessMutations"
+import {
+    useDeleteCurrentBusiness,
+    useMyBusinessList,
+    type Business,
+} from "@/hooks/useBusinessMutations"
+import { getLastBusinessId } from "@/lib/last-business"
 
 export default function BusinessesPage() {
     const t = useTranslations("Businesses")
     const { data, isLoading, isError, error } = useMyBusinessList()
+    const remove = useDeleteCurrentBusiness()
     const [editing, setEditing] = useState<Business | null>(null)
+    const [deleteTarget, setDeleteTarget] = useState<Business | null>(null)
     const businesses = data ?? []
 
+    const lastBusinessId = getLastBusinessId()
+    const activeBusiness =
+        businesses.find((business) => business.id === lastBusinessId) ??
+        businesses[0] ??
+        null
+
+    const handleDelete = async (event: React.MouseEvent) => {
+        event.preventDefault()
+        if (!deleteTarget) return
+
+        try {
+            await remove.mutateAsync(deleteTarget.id)
+            setDeleteTarget(null)
+        } catch {
+            // handled by mutation state / global handler
+        }
+    }
+
     return (
-        <div className="space-y-6">
+        <div className="space-y-10">
             <header className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-2">
                     <h1 className="heading text-color">{t("title")}</h1>
@@ -25,10 +61,10 @@ export default function BusinessesPage() {
                         {t("subtitle")}
                     </p>
                 </div>
-                <BusinessSheet
+                <BusinessDialog
                     mode="create"
                     trigger={
-                        <Button>
+                        <Button className="bg-orange-500">
                             <Plus className="size-4" />
                             {t("create")}
                         </Button>
@@ -56,10 +92,10 @@ export default function BusinessesPage() {
                         <p className="text-lg font-semibold">{t("emptyTitle")}</p>
                         <p className="max-w-md text-sm text-muted-foreground">{t("emptyDesc")}</p>
                     </div>
-                    <BusinessSheet
+                    <BusinessDialog
                         mode="create"
                         trigger={
-                            <Button>
+                            <Button className="bg-orange-500">
                                 <Plus className="size-4" />
                                 {t("emptyAction")}
                             </Button>
@@ -67,10 +103,30 @@ export default function BusinessesPage() {
                     />
                 </div>
             ) : (
-                <BusinessesTable businesses={businesses} onEdit={setEditing} />
+                <div className="space-y-10">
+                    {activeBusiness ? (
+                        <ActiveBusinessSection
+                            business={activeBusiness}
+                            onEdit={setEditing}
+                            onDelete={setDeleteTarget}
+                        />
+                    ) : null}
+
+                    <section className="space-y-4">
+                        <div>
+                            <h2 className="text-lg font-semibold">{t("allTitle")}</h2>
+                            <p className="text-sm text-muted-foreground">{t("allDesc")}</p>
+                        </div>
+                        <BusinessesTable
+                            businesses={businesses}
+                            onEdit={setEditing}
+                            onDelete={setDeleteTarget}
+                        />
+                    </section>
+                </div>
             )}
 
-            <BusinessSheet
+            <BusinessDialog
                 mode="edit"
                 business={editing ?? undefined}
                 open={!!editing}
@@ -78,6 +134,34 @@ export default function BusinessesPage() {
                     if (!open) setEditing(null)
                 }}
             />
+
+            <AlertDialog
+                open={!!deleteTarget}
+                onOpenChange={(open) => {
+                    if (!open) setDeleteTarget(null)
+                }}
+            >
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            {deleteTarget
+                                ? t("deleteConfirm", { name: deleteTarget.name })
+                                : undefined}
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                        <AlertDialogAction
+                            variant="destructive"
+                            disabled={remove.isPending}
+                            onClick={handleDelete}
+                        >
+                            {remove.isPending ? t("deleting") : t("delete")}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }
