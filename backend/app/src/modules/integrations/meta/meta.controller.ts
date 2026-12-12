@@ -83,9 +83,36 @@ export const metaCallback = asyncHandler(async (req: Request, res: Response) => 
             console.error("Webhook subscription failed:", error);
         }
 
-        res.redirect(`${env.FRONTEND_URL}/dashboard/integrations?status=success`);
+        const frontendUrl = `${env.FRONTEND_URL}/dashboard/${businessId}/settings/integrations?status=success`;
+        res.redirect(frontendUrl);
     } catch (err) {
         console.error("OAuth callback error:", err);
-        res.redirect(`${env.FRONTEND_URL}/dashboard/integrations?status=error`);
+        const frontendUrl = `${env.FRONTEND_URL}/dashboard/${businessId}/settings/integrations?status=error`;
+        res.redirect(frontendUrl);
     }
+});
+
+export const getMetaStatus = asyncHandler(async (req: Request, res: Response) => {
+    if (!req.tenant)
+        throw new ApiError(500, "Tenant missing");
+
+    const connection = await prisma.socialConnection.findUnique({
+        where: { businessId: req.tenant.businessId },
+        select: {
+            pageId: true,
+            pageName: true,
+            createdAt: true,
+        }
+    });
+
+    if (!connection) {
+        return res.json({ isConnected: false });
+    }
+
+    return res.json({
+        isConnected: true,
+        pageId: connection.pageId,
+        pageName: connection.pageName,
+        connectedAt: connection.createdAt
+    });
 });

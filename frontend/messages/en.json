@@ -562,6 +562,12 @@
     "metaStatusInvalidState": "The connection request expired. Please try again.",
     "metaStatusError": "Something went wrong while connecting your page.",
     "backToSettings": "Go to settings",
-    "chooseBusiness": "Choose a business"
+    "chooseBusiness": "Choose a business",
+    "metaStatusLoadError": "Could not load the connection status.",
+    "metaStatusLabel": "Status",
+    "metaPageNameLabel": "Connected page",
+    "metaPageIdLabel": "Page ID",
+    "metaConnectedAtLabel": "Connected on",
+    "metaNotConnectedDesc": "No Facebook page is connected yet."
   }
 }

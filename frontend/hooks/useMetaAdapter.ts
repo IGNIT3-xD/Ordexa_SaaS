@@ -21,3 +21,20 @@ export const useGetAuthUrl = (businessId?: string) => {
         gcTime: 0,
     })
 }
+
+export interface MetaStatusResponse {
+    isConnected: boolean;
+    pageId?: string;
+    pageName?: string;
+    connectedAt?: string;
+}
+
+export const useGetMetaStatus = (businessId?: string) => {
+    return useQuery({
+        queryKey: ["meta-status", businessId ?? null],
+        queryFn: async () => {
+            const res = await api.get("/integrations/meta/status", businessHeader(businessId));
+            return res.data as MetaStatusResponse;
+        },
+    });
+};
