@@ -85,7 +85,7 @@ export function InviteMemberSheet({
             }}
         >
             <SheetTrigger asChild>{trigger}</SheetTrigger>
-            <SheetContent side="top" className="data-[side=top]:max-h-[85vh]">
+            <SheetContent side="right" className="data-[side=top]:max-h-[85vh]">
                 <SheetHeader>
                     <SheetTitle>{t("inviteTitle")}</SheetTitle>
                     <SheetDescription>{t("inviteDesc")}</SheetDescription>
