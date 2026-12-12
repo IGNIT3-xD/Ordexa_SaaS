@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl"
 import { ArrowUpRight, Pencil, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { MembersTable } from "@/components/dashboard/businesses/MembersTable"
 import { type Business } from "@/hooks/useBusinessMutations"
 import { cn } from "@/lib/utils"
 
@@ -26,7 +25,6 @@ export function ActiveBusinessSection({
 }) {
     const t = useTranslations("Businesses")
     const isActive = business.status.toUpperCase() === "ACTIVE"
-    const canManage = business.role === "OWNER"
 
     const details = [
         { label: t("colStatus"), value: business.status.toLowerCase() },
@@ -102,8 +100,6 @@ export function ActiveBusinessSection({
                     ))}
                 </dl>
             </div>
-
-            <MembersTable canManage={canManage} businessId={business.id} />
         </section>
     )
 }

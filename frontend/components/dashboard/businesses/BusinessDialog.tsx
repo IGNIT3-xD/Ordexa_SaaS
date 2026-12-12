@@ -196,7 +196,7 @@ export function BusinessDialog({
                     </FieldGroup>
 
                     <DialogFooter className="mt-4">
-                        <Button type="submit" disabled={mutation.isPending}>
+                        <Button type="submit" disabled={mutation.isPending} className="bg-orange-500">
                             {submitLabel}
                         </Button>
                         <DialogClose asChild>

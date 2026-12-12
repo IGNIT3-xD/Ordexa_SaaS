@@ -134,9 +134,11 @@ function MemberRow({
 
 export function MembersTable({
     canManage,
+    canInvite = canManage,
     businessId,
 }: {
     canManage: boolean
+    canInvite?: boolean
     businessId?: string
 }) {
     const t = useTranslations("Businesses")
@@ -150,11 +152,11 @@ export function MembersTable({
                     <h2 className="text-lg font-semibold">{t("membersTitle")}</h2>
                     <p className="text-sm text-muted-foreground">{t("membersDesc")}</p>
                 </div>
-                {canManage ? (
+                {canInvite ? (
                     <InviteMemberSheet
                         businessId={businessId}
                         trigger={
-                            <Button>
+                            <Button className="bg-orange-500">
                                 <Plus className="size-4" />
                                 {t("invite")}
                             </Button>

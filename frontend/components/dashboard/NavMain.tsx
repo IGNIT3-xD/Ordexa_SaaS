@@ -12,6 +12,7 @@ import {
   Truck,
   type LucideIcon,
   Menu,
+  Cog,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
 
@@ -91,7 +92,7 @@ export function NavMain() {
       title: t("settingsProfile"),
       icon: Settings2,
       children: [
-        { title: t("addFacebookPage"), url: scoped("/facebook-page"), icon: Megaphone },
+        { title: t("manageBusinessSettings"), url: scoped("/settings"), icon: Cog },
         { title: t("billingsSubscriptions"), url: scoped("/billing"), icon: CreditCard },
         { title: t("myBusinesses"), url: "/dashboard/businesses", icon: Building2 },
       ],
