@@ -1,46 +1,65 @@
 import { api } from "@/lib/axios";
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query";
 
-// Dashboard Analytics
-export const useDashboardAnalytics = () => {
-    return useQuery({
-        queryKey: ["dashboard"],
+export interface AnalyticsOverview {
+    totalRevenue: number;
+    totalConfirmedOrders: number;
+    pendingOrders: number;
+    pendingSubmissions: number;
+}
+
+export interface SalesDataPoint {
+    date: string;
+    revenue: number;
+}
+
+export interface TopProduct {
+    productName: string;
+    unitsSold: number;
+    revenue: number | string;
+}
+
+export interface LowStockVariant {
+    id: string;
+    sku: string | null;
+    size: string | null;
+    color: string | null;
+    stock: number;
+    product: { name: string };
+}
+
+export const useDashboardAnalytics = () =>
+    useQuery({
+        queryKey: ["analytics", "overview"],
         queryFn: async () => {
             const res = await api.get("/analytics/overview");
-            return res.data
-        }
-    })
-}
+            return res.data as AnalyticsOverview;
+        },
+    });
 
-// Sales Chart
-export const useSalesChart = () => {
-    return useQuery({
-        queryKey: ["dashboard"],
+export const useSalesChart = () =>
+    useQuery({
+        queryKey: ["analytics", "sales-chart"],
         queryFn: async () => {
             const res = await api.get("/analytics/sales-chart");
-            return res.data
-        }
-    })
-}
+            return res.data as SalesDataPoint[];
+        },
+    });
 
-// Low Stock Alerts
-export const useGetLowStockAlerts = () => {
-    return useQuery({
-        queryKey: ["dashboard"],
+export const useGetLowStockAlerts = () =>
+    useQuery({
+        queryKey: ["analytics", "low-stock"],
         queryFn: async () => {
             const res = await api.get("/analytics/low-stock");
-            return res.data
-        }
-    })
-}
+            return res.data as LowStockVariant[];
+        },
+    });
 
-// Top 5 Products
-export const useTopProducts = () => {
-    return useQuery({
-        queryKey: ["dashboard"],
+export const useTopProducts = () =>
+    useQuery({
+        queryKey: ["analytics", "top-products"],
         queryFn: async () => {
             const res = await api.get("/analytics/top-products");
-            return res.data
-        }
-    })
-}
+            return res.data as TopProduct[];
+        },
+    });

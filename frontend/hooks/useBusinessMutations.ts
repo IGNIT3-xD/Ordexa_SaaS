@@ -56,11 +56,12 @@ export const useMyBusinessList = () => {
     return useQuery({
         queryKey: ["my-businesses"],
         queryFn: async () => {
-            const res = await api.get("/businesses")
-            return res.data as Business[]
+            const res = await api.get("/businesses");
+            return res.data as Business[];
         },
-    })
-}
+        staleTime: 60_000,
+    });
+};
 
 // Create Business
 export const useCreateBusiness = () => {

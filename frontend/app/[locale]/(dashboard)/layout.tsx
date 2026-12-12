@@ -7,6 +7,8 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar"
+import Link from "next/link"
+import { Code2 } from "lucide-react"
 
 export default function DashboardLayout({
     children,
@@ -24,6 +26,16 @@ export default function DashboardLayout({
                             orientation="vertical"
                             className="mr-2 data-[orientation=vertical]:h-4"
                         />
+                        <Link
+                            href={`/`}
+                            aria-label="Go to homepage"
+                            className="flex items-center gap-2 text-foreground"
+                        >
+                            <Code2 size={25} strokeWidth={2.2} color="#FF6900" />
+                            <span className="text-sm font-bold font-raleway tracking-tight">
+                                Ordexa
+                            </span>
+                        </Link>
                     </div>
                 </header>
                 <div className="flex flex-1 flex-col gap-4 p-4 pt-0">

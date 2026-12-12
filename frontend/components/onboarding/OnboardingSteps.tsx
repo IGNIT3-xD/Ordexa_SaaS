@@ -240,7 +240,7 @@ export function FormLinkStep({ businessId, onNext }: Omit<StepProps, "onSkip">) 
             }
         };
         void generateLink();
-    }, [businessId]); // 🚨 Added dependency array
+    }, [businessId]);
 
     const copyToClipboard = () => {
         void navigator.clipboard.writeText(formUrl);
@@ -253,7 +253,7 @@ export function FormLinkStep({ businessId, onNext }: Omit<StepProps, "onSkip">) 
                 <div className="w-20 h-20 rounded-full bg-[#FF6900]/10 flex items-center justify-center mb-6">
                     <CheckCircle2 className="w-10 h-10 text-[#FF6900]" />
                 </div>
-                <h2 className="font-raleway text-3xl font-bold mb-2">{t("title")}</h2>
+                <h2 className="font-raleway text-3xl font-semibold mb-2">{t("title")}</h2>
                 <p className="text-sm text-muted-foreground mb-8">
                     {t("desc")}
                 </p>
