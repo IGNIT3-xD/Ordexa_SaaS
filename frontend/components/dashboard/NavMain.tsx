@@ -10,7 +10,6 @@ import {
   Settings2,
   ShieldAlert,
   Truck,
-  User,
   type LucideIcon,
   Menu,
 } from "lucide-react"
@@ -31,6 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { useMyBusinessList } from "@/hooks/useBusinessMutations" // 🚨 Import this
 
 interface NavChild {
   title: string
@@ -49,35 +49,55 @@ export function NavMain() {
   const router = useRouter()
   const pathname = usePathname()
   const { state, isMobile } = useSidebar()
+  const { data: businesses } = useMyBusinessList()
 
   const segments = pathname.split("/").filter(Boolean)
   const dashboardIndex = segments.indexOf("dashboard")
-  const businessId = dashboardIndex !== -1 ? segments[dashboardIndex + 1] : undefined
-  const scoped = (path: string) =>
-    businessId ? `/dashboard/${businessId}${path === "/dashboard" ? "" : path}` : path
+
+  // Safely extract businessId, ignoring static routes
+  let businessId = undefined
+
+  if (dashboardIndex !== -1 && segments[dashboardIndex + 1]) {
+    const candidate = segments[dashboardIndex + 1]
+    if (candidate !== "businesses") {
+      businessId = candidate
+    }
+  }
+
+  // Fallback to the first business if we are on a global route
+  if (!businessId && businesses && businesses.length > 0) {
+    businessId = businesses[0].id
+  }
+
+  const scoped = (path: string) => {
+    if (!businessId) return path
+    // Since we now pass paths like "/products", we just append it
+    return `/dashboard/${businessId}${path}`
+  }
 
   const sections: NavSection[] = [
     {
       title: t("menu"),
       icon: Menu,
       children: [
-        { title: t("dashboard"), url: scoped("/dashboard"), icon: LayoutDashboard },
-        { title: t("productsInventory"), url: scoped("/dashboard/products"), icon: Package },
-        { title: t("ordersSubmissions"), url: scoped("/dashboard/orders"), icon: ClipboardList },
-        { title: t("shipmentsCourier"), url: scoped("/dashboard/shipments"), icon: Truck },
-        { title: t("fraudChecker"), url: scoped("/dashboard/fraud-checker"), icon: ShieldAlert },
+        { title: t("dashboard"), url: scoped(""), icon: LayoutDashboard },
+        { title: t("productsInventory"), url: scoped("/products"), icon: Package },
+        { title: t("ordersSubmissions"), url: scoped("/orders"), icon: ClipboardList },
+        { title: t("shipmentsCourier"), url: scoped("/shipments"), icon: Truck },
+        { title: t("fraudChecker"), url: scoped("/fraud-checker"), icon: ShieldAlert },
       ],
     },
     {
       title: t("settingsProfile"),
       icon: Settings2,
       children: [
-        { title: t("addFacebookPage"), url: scoped("/dashboard/facebook-page"), icon: Megaphone },
-        { title: t("billingsSubscriptions"), url: scoped("/dashboard/billing"), icon: CreditCard },
-        { title: t("myBusinesses"), url: scoped("/dashboard/businesses"), icon: Building2 },
+        { title: t("addFacebookPage"), url: scoped("/facebook-page"), icon: Megaphone },
+        { title: t("billingsSubscriptions"), url: scoped("/billing"), icon: CreditCard },
+        { title: t("myBusinesses"), url: "/dashboard/businesses", icon: Building2 },
       ],
     },
   ]
+
   const activeUrl =
     sections
       .flatMap((section) => section.children)
