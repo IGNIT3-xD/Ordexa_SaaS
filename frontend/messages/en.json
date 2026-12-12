@@ -463,7 +463,7 @@
       "skipBtn": "Skip for now"
     },
     "formLink": {
-      "title": "Your store is ready! 🎉",
+      "title": "Your store is ready!",
       "desc": "Share this link in your Facebook bio, Messenger auto-replies, or send it directly to customers.",
       "generating": "Generating your link...",
       "goToDashboard": "Go to Dashboard"
@@ -474,5 +474,21 @@
     "subtitle": "Select a workspace to continue. You can switch anytime from the sidebar.",
     "open": "Open workspace",
     "manage": "Manage businesses"
+  },
+  "Dashboard": {
+    "overview": "Overview",
+    "overviewDesc": "Here's how your business is performing.",
+    "totalRevenue": "Total Revenue",
+    "confirmedOrders": "Confirmed Orders",
+    "pendingOrders": "Pending Orders",
+    "lowStockItems": "Low Stock Items",
+    "toast": "Welcome to Ordexa! Your store is live.",
+    "subtitle": "submissions awaiting review",
+    "chartTitle": "Revenue (Last 30 Days)",
+    "chartPlaceHolder": "No sales data yet. Confirm your first order to see the chart",
+    "productTile": "Top Products",
+    "productPlaceholder": "No sales yet.",
+    "lowStockTitle": "Low Stock Alerts",
+    "lowStockPlaceholder": "All products are well-stocked !!!."
   }
 }

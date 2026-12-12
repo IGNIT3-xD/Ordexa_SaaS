@@ -1,7 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { ChevronsUpDown, Plus } from "lucide-react"
+import { ChevronsUpDown, Plus, Check } from "lucide-react"
 
 import {
     DropdownMenu,
@@ -34,6 +34,7 @@ export function BussinessSwitcher() {
     const currentId = dashboardIndex !== -1 ? segments[dashboardIndex + 1] : undefined
     const activeBusiness = businesses.find((business) => business.id === currentId) ?? businesses[0]
 
+    // ── Loading State ────────────────────────────────────────────
     if (isLoading) {
         return (
             <SidebarMenu>
@@ -50,12 +51,13 @@ export function BussinessSwitcher() {
         )
     }
 
+    // ── No Business State → Redirect to Onboarding ───────────────
     if (!activeBusiness) {
         return (
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild size="lg">
-                        <Link href="/businesses">
+                        <Link href="/onboard">
                             <div className="flex aspect-square size-8 items-center justify-center rounded-lg border bg-background">
                                 <Plus className="size-4" />
                             </div>
@@ -72,6 +74,7 @@ export function BussinessSwitcher() {
         )
     }
 
+    // ── Main Switcher ────────────────────────────────────────────
     return (
         <SidebarMenu>
             <SidebarMenuItem>
@@ -94,6 +97,7 @@ export function BussinessSwitcher() {
                             <ChevronsUpDown className="ml-auto" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
+
                     <DropdownMenuContent
                         className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
                         align="start"
@@ -103,26 +107,33 @@ export function BussinessSwitcher() {
                         <DropdownMenuLabel className="text-xs text-muted-foreground">
                             {t("business")}
                         </DropdownMenuLabel>
-                        {businesses.map((business) => (
-                            <DropdownMenuItem
-                                key={business.id}
-                                onSelect={() => router.push(`/dashboard/${business.id}`)}
-                                className="gap-2 p-2"
-                            >
-                                <div className="flex size-6 items-center justify-center rounded-md border text-xs font-semibold">
-                                    {business.name.charAt(0).toUpperCase()}
-                                </div>
-                                <span className="truncate">{business.name}</span>
-                            </DropdownMenuItem>
-                        ))}
+
+                        {businesses.map((business) => {
+                            const isActive = business.id === activeBusiness.id
+                            return (
+                                <DropdownMenuItem
+                                    key={business.id}
+                                    onSelect={() => router.push(`/dashboard/${business.id}`)}
+                                    className="gap-2 p-2 cursor-pointer"
+                                >
+                                    <div className="flex size-6 items-center justify-center rounded-md border text-xs font-semibold">
+                                        {business.name.charAt(0).toUpperCase()}
+                                    </div>
+                                    <span className="truncate flex-1">{business.name}</span>
+                                    {isActive && <Check className="size-4 text-orange-500 shrink-0" />}
+                                </DropdownMenuItem>
+                            )
+                        })}
+
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild className="gap-2 p-2">
-                            <Link href="/businesses">
+
+                        <DropdownMenuItem asChild className="gap-2 p-2 cursor-pointer">
+                            <Link href="/onboard">
                                 <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
                                     <Plus className="size-4" />
                                 </div>
                                 <span className="font-medium text-muted-foreground">
-                                    {t("manageBusinesses")}
+                                    {t("createBusiness")}
                                 </span>
                             </Link>
                         </DropdownMenuItem>

@@ -63,6 +63,7 @@ api.interceptors.response.use(
             "/auth/forgot-password",
             "/auth/verify-reset-code",
             "/auth/reset-password",
+            "/my-profile"
         ].some((url) => originalRequest.url?.includes(url));
 
         if (skipRefresh) {

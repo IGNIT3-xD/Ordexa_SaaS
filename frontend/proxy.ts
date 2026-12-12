@@ -12,7 +12,10 @@ export default function proxy(request: NextRequest) {
   const hasAuthCookie = request.cookies.has("accessToken");
 
   // 2. Define which paths require authentication
-  const isProtectedPath = pathname.includes("/dashboard") || pathname.includes("/onboard");
+  const isProtectedPath =
+    pathname.includes("/dashboard") ||
+    pathname.includes("/onboarding") ||
+    pathname.includes("/profile");
 
   // 3. Define which paths are for guests only (like login/register)
   const isAuthPath =

@@ -62,7 +62,6 @@ export function NavMain() {
       icon: Menu,
       children: [
         { title: t("dashboard"), url: scoped("/dashboard"), icon: LayoutDashboard },
-        { title: t("myBusinesses"), url: "/dashboard/businesses", icon: Building2 },
         { title: t("productsInventory"), url: scoped("/dashboard/products"), icon: Package },
         { title: t("ordersSubmissions"), url: scoped("/dashboard/orders"), icon: ClipboardList },
         { title: t("shipmentsCourier"), url: scoped("/dashboard/shipments"), icon: Truck },
@@ -73,12 +72,12 @@ export function NavMain() {
       title: t("settingsProfile"),
       icon: Settings2,
       children: [
-        { title: t("addFacebookPage"), url: scoped("/facebook-page"), icon: Megaphone },
-        { title: t("billingsSubscriptions"), url: scoped("/billing"), icon: CreditCard },
+        { title: t("addFacebookPage"), url: scoped("/dashboard/facebook-page"), icon: Megaphone },
+        { title: t("billingsSubscriptions"), url: scoped("/dashboard/billing"), icon: CreditCard },
+        { title: t("myBusinesses"), url: scoped("/dashboard/businesses"), icon: Building2 },
       ],
     },
   ]
-
   const activeUrl =
     sections
       .flatMap((section) => section.children)
