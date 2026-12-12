@@ -569,5 +569,24 @@
     "metaPageIdLabel": "Page ID",
     "metaConnectedAtLabel": "Connected on",
     "metaNotConnectedDesc": "No Facebook page is connected yet."
+  },
+  "AcceptInvitation": {
+    "title": "Business invitation",
+    "desc": "You have been invited to join a business on Ordexa.",
+    "signInTitle": "Sign in to accept",
+    "signInDesc": "Log in or create an account with the email that received the invitation.",
+    "accept": "Accept invitation",
+    "accepting": "Accepting...",
+    "acceptedTitle": "Invitation accepted",
+    "acceptedDesc": "You now have access to the business.",
+    "goToDashboard": "Go to dashboard",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "invalidTitle": "Invalid invitation link",
+    "invalidDesc": "This link is missing its invitation token.",
+    "signedInAs": "Signed in as {email}",
+    "emailNotice": "Make sure this is the email address the invitation was sent to.",
+    "errorFallback": "Something went wrong. Please try again.",
+    "loading": "Checking your session..."
   }
 }

@@ -37,6 +37,16 @@ type UpdatePassword = {
     newPassword: string
 }
 
+// Read a safe internal `?next=` redirect (used by invitation links).
+const getNextParam = () => {
+    if (typeof window === "undefined") return null
+
+    const next = new URLSearchParams(window.location.search).get("next")
+    if (!next || !next.startsWith("/") || next.startsWith("//")) return null
+
+    return next
+}
+
 // Login Hook
 export const useLogin = () => {
     const queryClient = useQueryClient();
@@ -48,9 +58,10 @@ export const useLogin = () => {
             return res.data;
         },
         onSuccess: async () => {
+            const next = getNextParam();
             await queryClient.invalidateQueries({ queryKey: ["me"] });
             toast.success("Successfully logged in!")
-            router.replace("/dashboard");
+            router.replace(next ?? "/dashboard");
         },
     });
 };
@@ -71,8 +82,13 @@ export const useRegister = () => {
             return { ...res.data, email };
         },
         onSuccess: (data) => {
+            const next = getNextParam();
             toast.success("A 6-digit code has been sent to your email.");
-            router.push(`/auth/verify-email?email=${encodeURIComponent(data.email)}`);
+            router.push(
+                `/auth/verify-email?email=${encodeURIComponent(data.email)}${
+                    next ? `&next=${encodeURIComponent(next)}` : ""
+                }`
+            );
         },
     });
 };
@@ -87,8 +103,11 @@ export const useVerifyEmail = () => {
             return res.data
         },
         onSuccess: async () => {
+            const next = getNextParam();
             toast.success("Successfully verified. You can login now.");
-            router.push("/auth/login")
+            router.push(
+                `/auth/login${next ? `?next=${encodeURIComponent(next)}` : ""}`
+            )
         }
     })
 }
