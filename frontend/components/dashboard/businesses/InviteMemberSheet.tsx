@@ -20,9 +20,15 @@ import { Input } from "@/components/ui/input"
 import { useSendInvitaion } from "@/hooks/useBusinessMutations"
 import { inviteUserSchema } from "@/schema/business/business.schema"
 
-export function InviteMemberSheet({ trigger }: { trigger: React.ReactNode }) {
+export function InviteMemberSheet({
+    trigger,
+    businessId,
+}: {
+    trigger: React.ReactNode
+    businessId?: string
+}) {
     const t = useTranslations("Businesses")
-    const invite = useSendInvitaion()
+    const invite = useSendInvitaion(businessId)
 
     const [open, setOpen] = useState(false)
     const [email, setEmail] = useState("")

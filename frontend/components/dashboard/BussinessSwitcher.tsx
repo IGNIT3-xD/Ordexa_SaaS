@@ -20,6 +20,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import { useMyBusinessList } from "@/hooks/useBusinessMutations"
+import { setLastBusinessId } from "@/lib/last-business"
 
 export function BussinessSwitcher() {
     const t = useTranslations("Sidebar")
@@ -57,7 +58,7 @@ export function BussinessSwitcher() {
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild size="lg">
-                        <Link href="/onboard">
+                        <Link href="/onboarding">
                             <div className="flex aspect-square size-8 items-center justify-center rounded-lg border bg-background">
                                 <Plus className="size-4" />
                             </div>
@@ -113,7 +114,10 @@ export function BussinessSwitcher() {
                             return (
                                 <DropdownMenuItem
                                     key={business.id}
-                                    onSelect={() => router.push(`/dashboard/${business.id}`)}
+                                    onSelect={() => {
+                                        setLastBusinessId(business.id)
+                                        router.push(`/dashboard/${business.id}`)
+                                    }}
                                     className="gap-2 p-2 cursor-pointer"
                                 >
                                     <div className="flex size-6 items-center justify-center rounded-md border text-xs font-semibold">
@@ -128,7 +132,7 @@ export function BussinessSwitcher() {
                         <DropdownMenuSeparator />
 
                         <DropdownMenuItem asChild className="gap-2 p-2 cursor-pointer">
-                            <Link href="/onboard">
+                            <Link href="/dashboard/businesses">
                                 <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
                                     <Plus className="size-4" />
                                 </div>

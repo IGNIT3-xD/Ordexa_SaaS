@@ -1,8 +1,20 @@
 "use client"
 
+import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { Plus, Trash2 } from "lucide-react"
 
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -22,17 +34,28 @@ import {
     type BusinessMember,
 } from "@/hooks/useBusinessMutations"
 
-function MemberRow({ member, canManage }: { member: BusinessMember; canManage: boolean }) {
+function MemberRow({
+    member,
+    canManage,
+    businessId,
+}: {
+    member: BusinessMember
+    canManage: boolean
+    businessId?: string
+}) {
     const t = useTranslations("Businesses")
-    const roleMutation = useUpdateMemberRole(member.id)
-    const removeMutation = useRemoveMember(member.id)
+    const roleMutation = useUpdateMemberRole(member.id, businessId)
+    const removeMutation = useRemoveMember(member.id, businessId)
     const isOwner = member.role === "OWNER"
+    const [confirmOpen, setConfirmOpen] = useState(false)
+    const name = member.user.name ?? member.user.email
 
-    const handleRemove = async () => {
-        const name = member.user.name ?? member.user.email
-        if (!window.confirm(t("removeConfirm", { name }))) return
+    const handleRemove = async (event: React.MouseEvent) => {
+        event.preventDefault()
+
         try {
             await removeMutation.mutateAsync()
+            setConfirmOpen(false)
         } catch {
             // handled globally
         }
@@ -43,13 +66,11 @@ function MemberRow({ member, canManage }: { member: BusinessMember; canManage: b
             <TableCell>
                 <div className="flex items-center gap-3">
                     <Avatar className="size-9">
-                        <AvatarImage src={member.user.profilePic ?? undefined} alt={member.user.name ?? ""} />
-                        <AvatarFallback>
-                            {(member.user.name ?? member.user.email).charAt(0).toUpperCase()}
-                        </AvatarFallback>
+                        <AvatarImage src={member.user.profilePic ?? undefined} alt={name} />
+                        <AvatarFallback>{name.charAt(0).toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
-                        <p className="truncate font-medium">{member.user.name ?? member.user.email}</p>
+                        <p className="truncate font-medium">{name}</p>
                         <p className="truncate text-xs text-muted-foreground">{member.user.email}</p>
                     </div>
                 </div>
@@ -75,15 +96,36 @@ function MemberRow({ member, canManage }: { member: BusinessMember; canManage: b
             </TableCell>
             <TableCell className="text-right">
                 {isOwner || !canManage ? null : (
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t("remove")}
-                        disabled={removeMutation.isPending}
-                        onClick={() => void handleRemove()}
-                    >
-                        <Trash2 className="size-4 text-destructive" />
-                    </Button>
+                    <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+                        <AlertDialogTrigger asChild>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={t("remove")}
+                                disabled={removeMutation.isPending}
+                            >
+                                <Trash2 className="size-4 text-destructive" />
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>{t("removeTitle")}</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    {t("removeConfirm", { name })}
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                                <AlertDialogAction
+                                    variant="destructive"
+                                    disabled={removeMutation.isPending}
+                                    onClick={handleRemove}
+                                >
+                                    {removeMutation.isPending ? t("deleting") : t("remove")}
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 )}
             </TableCell>
         </TableRow>
@@ -92,9 +134,11 @@ function MemberRow({ member, canManage }: { member: BusinessMember; canManage: b
 
 export function MembersTable({
     canManage,
+    canInvite = canManage,
     businessId,
 }: {
     canManage: boolean
+    canInvite?: boolean
     businessId?: string
 }) {
     const t = useTranslations("Businesses")
@@ -108,10 +152,11 @@ export function MembersTable({
                     <h2 className="text-lg font-semibold">{t("membersTitle")}</h2>
                     <p className="text-sm text-muted-foreground">{t("membersDesc")}</p>
                 </div>
-                {canManage ? (
+                {canInvite ? (
                     <InviteMemberSheet
+                        businessId={businessId}
                         trigger={
-                            <Button>
+                            <Button className="bg-orange-500">
                                 <Plus className="size-4" />
                                 {t("invite")}
                             </Button>
@@ -145,7 +190,12 @@ export function MembersTable({
                         </TableHeader>
                         <TableBody>
                             {members.map((member) => (
-                                <MemberRow key={member.id} member={member} canManage={canManage} />
+                                <MemberRow
+                                    key={member.id}
+                                    member={member}
+                                    canManage={canManage}
+                                    businessId={businessId}
+                                />
                             ))}
                         </TableBody>
                     </Table>

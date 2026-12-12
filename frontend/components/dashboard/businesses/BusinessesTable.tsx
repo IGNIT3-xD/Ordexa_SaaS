@@ -20,7 +20,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import { useDeleteCurrentBusiness, type Business } from "@/hooks/useBusinessMutations"
+import { type Business } from "@/hooks/useBusinessMutations"
 
 const roleLabels: Record<string, string> = {
     OWNER: "Owner",
@@ -38,21 +38,13 @@ const formatDate = (value: string) =>
 export function BusinessesTable({
     businesses,
     onEdit,
+    onDelete,
 }: {
     businesses: Business[]
     onEdit: (business: Business) => void
+    onDelete: (business: Business) => void
 }) {
     const t = useTranslations("Businesses")
-    const remove = useDeleteCurrentBusiness()
-
-    const handleDelete = async (business: Business) => {
-        if (!window.confirm(t("deleteConfirm", { name: business.name }))) return
-        try {
-            await remove.mutateAsync(business.id)
-        } catch {
-            // surfaced by mutation state / global handler
-        }
-    }
 
     return (
         <div className="rounded-2xl border border-black/10 dark:border-white/10">
@@ -135,8 +127,7 @@ export function BusinessesTable({
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem
                                                     variant="destructive"
-                                                    disabled={remove.isPending}
-                                                    onSelect={() => void handleDelete(business)}
+                                                    onSelect={() => onDelete(business)}
                                                 >
                                                     <Trash2 className="size-4" />
                                                     {t("delete")}

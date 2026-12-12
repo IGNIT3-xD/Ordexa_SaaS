@@ -136,12 +136,12 @@ export const useMemberList = (businessId?: string) => {
 }
 
 // Send Invitations
-export const useSendInvitaion = () => {
+export const useSendInvitaion = (businessId?: string) => {
     const qc = useQueryClient();
 
     return useMutation({
         mutationFn: async (data: InviteMember) => {
-            const res = await api.post("/businesses/current/invitations", data);
+            const res = await api.post("/businesses/current/invitations", data, businessHeader(businessId));
             return res.data
         },
         onSuccess: async () => {
@@ -170,12 +170,16 @@ export const useAcceptInvitaion = () => {
 }
 
 // Update Member Role
-export const useUpdateMemberRole = (id: string) => {
+export const useUpdateMemberRole = (id: string, businessId?: string) => {
     const qc = useQueryClient();
 
     return useMutation({
         mutationFn: async (role: "MANAGER" | "STAFF") => {
-            const res = await api.patch(`/businesses/current/members/${id}/role`, { role });
+            const res = await api.patch(
+                `/businesses/current/members/${id}/role`,
+                { role },
+                businessHeader(businessId)
+            );
             return res.data
         },
         onSuccess: async () => {
@@ -186,12 +190,15 @@ export const useUpdateMemberRole = (id: string) => {
 }
 
 // Remove Member
-export const useRemoveMember = (id: string) => {
+export const useRemoveMember = (id: string, businessId?: string) => {
     const qc = useQueryClient();
 
     return useMutation({
         mutationFn: async () => {
-            const res = await api.delete(`/businesses/current/members/${id}`);
+            const res = await api.delete(
+                `/businesses/current/members/${id}`,
+                businessHeader(businessId)
+            );
             return res.data
         },
         onSuccess: async () => {

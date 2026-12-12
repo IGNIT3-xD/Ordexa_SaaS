@@ -5,13 +5,19 @@ type AuthResponse = {
     authUrl: string
 }
 
-// Get Facebook Auth URL
-export const useGetAuthUrl = () => {
+const businessHeader = (businessId?: string) =>
+    businessId ? { headers: { "x-business-id": businessId } } : undefined
+
+// Get Facebook Auth URL (fetch on demand to avoid generating unused OAuth states)
+export const useGetAuthUrl = (businessId?: string) => {
     return useQuery({
-        queryKey: ["my-social"],
+        queryKey: ["meta-auth-url", businessId ?? null],
         queryFn: async () => {
-            const res = await api.get("/integrations/meta/connect");
+            const res = await api.get("/integrations/meta/connect", businessHeader(businessId));
             return res.data as AuthResponse
-        }
+        },
+        enabled: false,
+        staleTime: 0,
+        gcTime: 0,
     })
 }
