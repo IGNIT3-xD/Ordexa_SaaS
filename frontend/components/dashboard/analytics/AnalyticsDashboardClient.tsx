@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { DollarSign, ShoppingBag, Clock, AlertCircle } from "lucide-react";
+import { DollarSign, ShoppingBag, Clock, AlertCircle, Sparkles } from "lucide-react";
 
 import {
     useDashboardAnalytics,
@@ -12,6 +12,8 @@ import {
     useTopProducts,
     useGetLowStockAlerts,
 } from "@/hooks/useAnalytics";
+import { useMyBusinessList } from "@/hooks/useBusinessMutations";
+import { useAuth } from "@/providers/auth-provider";
 import { SalesChart } from "@/components/dashboard/analytics/SalesChart";
 import { LowStockAlert } from "@/components/dashboard/analytics/LowStockAlert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,11 +24,23 @@ export function AnalyticsDashboardClient() {
     const t = useTranslations("Dashboard");
     const params = useParams();
     const businessId = params.businessId as string;
+    const { user } = useAuth();
+    const { data: businesses } = useMyBusinessList();
 
-    const { data: overview, isLoading: overviewLoading } = useDashboardAnalytics();
-    const { data: sales, isLoading: salesLoading } = useSalesChart();
-    const { data: topProducts, isLoading: topLoading } = useTopProducts();
-    const { data: lowStock, isLoading: lowStockLoading } = useGetLowStockAlerts();
+    const { data: overview, isLoading: overviewLoading } = useDashboardAnalytics(businessId);
+    const { data: sales, isLoading: salesLoading } = useSalesChart(businessId);
+    const { data: topProducts, isLoading: topLoading } = useTopProducts(businessId);
+    const { data: lowStock, isLoading: lowStockLoading } = useGetLowStockAlerts(businessId);
+
+    const currentBusiness =
+        businesses?.find((business) => business.id === businessId) ?? businesses?.[0];
+    const firstName =
+        user?.name?.trim().split(/\s+/)[0] || user?.email?.split("@")[0] || "";
+    const heading = currentBusiness
+        ? firstName
+            ? t("welcome", { name: firstName, business: currentBusiness.name })
+            : t("welcomeBusiness", { business: currentBusiness.name })
+        : t("overview") || "Overview";
 
     // Welcome message for users who just finished onboarding
     useEffect(() => {
@@ -34,11 +48,15 @@ export function AnalyticsDashboardClient() {
             sessionStorage.removeItem("ordexa.pendingWelcome");
             toast.success(t("toast"));
         }
-    }, []);
+    }, [t]);
 
     if (overviewLoading || salesLoading || topLoading || lowStockLoading) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-6 pt-3 pb-8">
+                <div className="space-y-2">
+                    <Skeleton className="h-8 w-64" />
+                    <Skeleton className="h-4 w-80 max-w-full" />
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[1, 2, 3, 4].map((i) => (
                         <Skeleton key={i} className="h-32 rounded-2xl" />
@@ -52,13 +70,25 @@ export function AnalyticsDashboardClient() {
     return (
         <div className="space-y-6 pt-3 pb-8">
             {/* Header */}
-            <div>
-                <h1 className="font-raleway text-2xl md:text-3xl font-medium text-color">
-                    {t("overview") || "Overview"}
-                </h1>
-                <p className="text-sm md:text-base text-muted-foreground mt-1">
-                    {t("overviewDesc") || "Here's how your business is performing."}
-                </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div className="space-y-1.5">
+                    <h1 className="font-raleway text-2xl font-medium tracking-tight text-color md:text-3xl">
+                        {heading}
+                    </h1>
+                    <p className="text-sm text-muted-foreground md:text-base">
+                        {t("overviewDesc")}
+                    </p>
+                </div>
+                {currentBusiness ? (
+                    <div className="flex items-center gap-2 rounded-2xl border border-black/5 bg-white/50 px-4 py-2.5 text-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/3">
+                        <span className="grid size-7 place-items-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">
+                            {currentBusiness.name.charAt(0).toUpperCase()}
+                        </span>
+                        <span className="max-w-40 truncate font-medium">
+                            {currentBusiness.name}
+                        </span>
+                    </div>
+                ) : null}
             </div>
 
             {/* Stat Cards */}

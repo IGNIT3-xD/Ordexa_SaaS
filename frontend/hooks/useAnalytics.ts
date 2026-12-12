@@ -28,38 +28,44 @@ export interface LowStockVariant {
     product: { name: string };
 }
 
-export const useDashboardAnalytics = () =>
+const businessHeader = (businessId?: string) =>
+    businessId ? { headers: { "x-business-id": businessId } } : undefined
+
+const analyticsKey = (businessId: string | undefined, metric: string) =>
+    ["analytics", businessId ?? null, metric] as const
+
+export const useDashboardAnalytics = (businessId?: string) =>
     useQuery({
-        queryKey: ["analytics", "overview"],
+        queryKey: analyticsKey(businessId, "overview"),
         queryFn: async () => {
-            const res = await api.get("/analytics/overview");
+            const res = await api.get("/analytics/overview", businessHeader(businessId));
             return res.data as AnalyticsOverview;
         },
     });
 
-export const useSalesChart = () =>
+export const useSalesChart = (businessId?: string) =>
     useQuery({
-        queryKey: ["analytics", "sales-chart"],
+        queryKey: analyticsKey(businessId, "sales-chart"),
         queryFn: async () => {
-            const res = await api.get("/analytics/sales-chart");
+            const res = await api.get("/analytics/sales-chart", businessHeader(businessId));
             return res.data as SalesDataPoint[];
         },
     });
 
-export const useGetLowStockAlerts = () =>
+export const useGetLowStockAlerts = (businessId?: string) =>
     useQuery({
-        queryKey: ["analytics", "low-stock"],
+        queryKey: analyticsKey(businessId, "low-stock"),
         queryFn: async () => {
-            const res = await api.get("/analytics/low-stock");
+            const res = await api.get("/analytics/low-stock", businessHeader(businessId));
             return res.data as LowStockVariant[];
         },
     });
 
-export const useTopProducts = () =>
+export const useTopProducts = (businessId?: string) =>
     useQuery({
-        queryKey: ["analytics", "top-products"],
+        queryKey: analyticsKey(businessId, "top-products"),
         queryFn: async () => {
-            const res = await api.get("/analytics/top-products");
+            const res = await api.get("/analytics/top-products", businessHeader(businessId));
             return res.data as TopProduct[];
         },
     });
