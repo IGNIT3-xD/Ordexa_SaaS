@@ -17,6 +17,12 @@ export default function proxy(request: NextRequest) {
     pathname.includes("/onboarding") ||
     pathname.includes("/profile");
 
+  // OAuth providers redirect back from a different origin, so the auth cookie
+  // may be withheld on that top-level navigation (SameSite). Let this route
+  // render; its API calls will still carry the cookie and handle auth.
+  const isOAuthReturn =
+    /\/dashboard\/[^/]+\/settings\/integrations\/?$/.test(pathname);
+
   // 3. Define which paths are for guests only (like login/register)
   const isAuthPath =
     pathname.includes("/login") ||
@@ -32,7 +38,7 @@ export default function proxy(request: NextRequest) {
   const locale = hasLocale ? segment : routing.defaultLocale;
 
   // 5. Authentication Guard Logic
-  if (isProtectedPath && !hasAuthCookie) {
+  if (isProtectedPath && !hasAuthCookie && !isOAuthReturn) {
     // If trying to access dashboard without auth, redirect to login
     return NextResponse.redirect(
       new URL(`/${locale}/auth/login`, request.url)

@@ -35,6 +35,8 @@ export const metaCallback = asyncHandler(async (req: Request, res: Response) => 
         return res.redirect(`${env.FRONTEND_URL}/dashboard/integrations?status=failed`);
     }
 
+    const locale = "en";
+
     // Atomically read and delete the state so it can only be used once.
     const redisKey = `oauth:meta:${state}`;
     const businessId = await redisConnection.getdel(redisKey);
@@ -83,11 +85,11 @@ export const metaCallback = asyncHandler(async (req: Request, res: Response) => 
             console.error("Webhook subscription failed:", error);
         }
 
-        const frontendUrl = `${env.FRONTEND_URL}/dashboard/${businessId}/settings/integrations?status=success`;
+        const frontendUrl = `${env.FRONTEND_URL}/${locale}/dashboard/${businessId}/settings/integrations?status=success`;
         res.redirect(frontendUrl);
     } catch (err) {
         console.error("OAuth callback error:", err);
-        const frontendUrl = `${env.FRONTEND_URL}/dashboard/${businessId}/settings/integrations?status=error`;
+        const frontendUrl = `${env.FRONTEND_URL}/${locale}/dashboard/${businessId}/settings/integrations?status=error`;
         res.redirect(frontendUrl);
     }
 });

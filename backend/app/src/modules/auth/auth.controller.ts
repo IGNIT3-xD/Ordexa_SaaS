@@ -7,7 +7,10 @@ import { env } from "../../config/env.js";
 const cookieOptions = {
     httpOnly: true,
     secure: env.NODE_ENV === "production", // Only send over HTTPS in production
-    sameSite: "strict" as const, // Protects against CSRF
+    // Lax (not Strict) so cookies are sent on top-level navigations such as
+    // the OAuth redirect back from Facebook. State-changing requests (POST,
+    // PATCH, DELETE) still don't send them cross-site, so CSRF is covered.
+    sameSite: "lax" as const,
 };
 
 const accessTokenOptions = {
