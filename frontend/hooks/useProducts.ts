@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query"
+import {
+    useMutation,
+    useQueries,
+    useQuery,
+    useQueryClient,
+    type QueryClient,
+} from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 
@@ -88,6 +94,12 @@ const productKeys = {
     list: (businessId?: string) => ["products", businessId ?? null] as const,
     detail: (businessId: string | undefined, productId: string) =>
         ["product", businessId ?? null, productId] as const,
+}
+
+const archiveKeys = {
+    list: (businessId?: string) => ["products", businessId ?? null, "archive"] as const,
+    detail: (businessId: string | undefined, productId: string) =>
+        ["product", businessId ?? null, productId, "archive"] as const,
 }
 
 const businessHeader = (businessId?: string) =>
@@ -366,6 +378,109 @@ export const useDeleteProductImage = (businessId?: string) => {
         onSuccess: (_data, variables) => {
             invalidateProduct(queryClient, businessId, variables.productId)
             toast.success(t("toastImageDeleted"))
+        },
+    })
+}
+
+
+export interface ArchivedVariantEntry {
+    variant: ProductVariant
+    product: ProductDetail
+}
+
+// The archive needs deleted variants too. The list endpoint can include deleted
+// rows but only exposes variant stock, so we fetch each product's full detail
+// (with `includeDeleted=true`) and collect the soft-deleted variants.
+export const useArchivedCatalog = (businessId?: string) => {
+    const listQuery = useQuery({
+        queryKey: archiveKeys.list(businessId),
+        queryFn: async () => {
+            const res = await api.get("/products", {
+                ...businessHeader(businessId),
+                params: { includeDeleted: true },
+            })
+            return res.data as ProductListItem[]
+        },
+    })
+
+    const allProducts = listQuery.data ?? []
+
+    const detailQueries = useQueries({
+        queries: allProducts.map((product) => ({
+            queryKey: archiveKeys.detail(businessId, product.id),
+            queryFn: async () => {
+                const res = await api.get(`/products/${product.id}`, {
+                    ...businessHeader(businessId),
+                    params: { includeDeleted: true },
+                })
+                return res.data as ProductDetail
+            },
+            staleTime: 30_000,
+        })),
+    })
+
+    const details = detailQueries
+        .map((query) => query.data)
+        .filter((detail): detail is ProductDetail => !!detail)
+
+    const archivedProducts = allProducts.filter((product) => product.isDeleted)
+    const deletedVariants: ArchivedVariantEntry[] = details.flatMap((product) =>
+        product.variants
+            .filter((variant) => variant.isDeleted)
+            .map((variant) => ({ variant, product }))
+    )
+
+    return {
+        archivedProducts,
+        deletedVariants,
+        details,
+        isLoading:
+            listQuery.isLoading || detailQueries.some((query) => query.isLoading),
+        isError: listQuery.isError,
+        hasDetailError: detailQueries.some((query) => query.isError),
+        refetch: listQuery.refetch,
+        refetchDetails: () => detailQueries.forEach((query) => query.refetch()),
+    }
+}
+
+export const useRestoreProduct = (businessId?: string) => {
+    const queryClient = useQueryClient()
+    const t = useTranslations("Archive")
+
+    return useMutation({
+        mutationFn: async (productId: string) => {
+            const res = await api.patch(
+                `/products/${productId}/restore`,
+                undefined,
+                businessHeader(businessId)
+            )
+            return res.data as ProductDetail
+        },
+        onSuccess: (_data, productId) => {
+            invalidateProduct(queryClient, businessId, productId)
+            invalidateAnalytics(queryClient, businessId)
+            toast.success(t("toastProductRestored"))
+        },
+    })
+}
+
+export const useRestoreVariant = (businessId?: string) => {
+    const queryClient = useQueryClient()
+    const t = useTranslations("Archive")
+
+    return useMutation({
+        mutationFn: async ({ variantId, productId }: { variantId: string; productId: string }) => {
+            const res = await api.patch(
+                `/products/variants/${variantId}/restore`,
+                undefined,
+                businessHeader(businessId)
+            )
+            return res.data as ProductVariant
+        },
+        onSuccess: (_data, variables) => {
+            invalidateProduct(queryClient, businessId, variables.productId)
+            invalidateAnalytics(queryClient, businessId)
+            toast.success(t("toastVariantRestored"))
         },
     })
 }

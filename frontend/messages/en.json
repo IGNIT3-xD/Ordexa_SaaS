@@ -315,7 +315,8 @@
     "createBusiness": "Create business",
     "owner": "Owner",
     "manager": "Manager",
-    "staff": "Staff"
+    "staff": "Staff",
+    "archive": "Archive"
   },
   "Profile": {
     "title": "My Profile",
@@ -705,6 +706,40 @@
     "toastStockUpdated": "Stock updated",
     "toastImagesUploaded": "Photos uploaded",
     "toastPrimaryUpdated": "Primary photo updated",
-    "toastImageDeleted": "Photo deleted"
+    "toastImageDeleted": "Photo deleted",
+    "viewArchive": "Archive"
+  },
+  "Archive": {
+    "title": "Archive",
+    "subtitle": "Review deleted products and variants, and restore them to your catalog.",
+    "backToProducts": "Back to products",
+    "statProducts": "Archived products",
+    "statVariants": "Deleted variants",
+    "productsTitle": "Archived products",
+    "productsDesc": "Products that were removed from your catalog.",
+    "variantsTitle": "Deleted variants",
+    "variantsDesc": "Individual variants removed from products.",
+    "noProducts": "No archived products.",
+    "noVariants": "No deleted variants.",
+    "emptyTitle": "Archive is empty",
+    "emptyDesc": "Deleted products and variants will appear here so you can restore them later.",
+    "colProduct": "Product",
+    "colVariant": "Variant",
+    "colVariants": "Variants",
+    "colPrice": "Price",
+    "colStock": "Stock",
+    "colActions": "Actions",
+    "noDescription": "No description",
+    "productArchived": "Product archived",
+    "variant": "Variant",
+    "restore": "Restore",
+    "restoring": "Restoring...",
+    "ownerOnly": "Owner or manager only",
+    "retry": "Retry",
+    "loadError": "Could not load the archive.",
+    "detailLoadError": "Some product details could not be loaded, so deleted variants may be missing.",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "toastProductRestored": "Product restored",
+    "toastVariantRestored": "Variant restored"
   }
 }
