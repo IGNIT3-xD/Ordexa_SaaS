@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import PrimaryButton from "../shared/PrimaryButton";
 import { useRegister } from "@/hooks/useAuthMutations";
 import { registerSchema } from "@/schema/auth/auth.schema";
+import Image from 'next/image'
 
 const getFieldError = (errors: unknown[]): string | undefined => {
     const first = errors?.[0];
@@ -106,9 +107,9 @@ export function RegisterForm({
     });
 
     return (
-        <div className={cn("flex flex-col gap-6", className)} {...props}>
+        <div className={cn("flex flex-col gap-6 mt-10 md:mt-0", className)} {...props}>
             <Card className="overflow-hidden p-0 bg-white/40 dark:bg-black/40 backdrop-blur-xl border-black/5 dark:border-white/10">
-                <CardContent className="grid p-0 md:grid-cols-2">
+                <CardContent className="grid p-0 md:grid-cols-2 md:items-center md:justify-center">
                     <form
                         className="p-6 md:p-8"
                         onSubmit={(e) => {
@@ -304,7 +305,16 @@ export function RegisterForm({
                         </FieldGroup>
                     </form>
 
-                    <div className="relative hidden bg-muted md:block" />
+                    <div className="relative hidden md:block">
+                        <Image
+                            src="/OpenShop.svg"
+                            alt="Store opening animation"
+                            width={400}
+                            height={300}
+                            className="w-full max-w-md h-auto object-contain"
+                            priority
+                        />
+                    </div>
                 </CardContent>
             </Card>
 

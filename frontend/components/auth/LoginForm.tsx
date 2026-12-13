@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import PrimaryButton from "../shared/PrimaryButton";
 import { useLogin } from "@/hooks/useAuthMutations";
 import { loginFormSchema } from "@/schema/auth/auth.schema";
+import Image from 'next/image'
 
 export function LoginForm({
   className,
@@ -72,7 +73,7 @@ export function LoginForm({
       {...props}
     >
       <Card className="overflow-hidden p-0 bg-white/40 dark:bg-black/40">
-        <CardContent className="grid p-0 md:grid-cols-2">
+        <CardContent className="grid p-0 md:grid-cols-2 md:items-center md:justify-center">
           <form
             className="p-6 md:p-8"
             onSubmit={(e) => {
@@ -216,7 +217,7 @@ export function LoginForm({
               </FieldSeparator>
 
               {/* Social Login */}
-              <Field className="grid grid-cols-2 gap-4">
+              {/* <Field className="grid grid-cols-2 gap-4">
                 <Button variant="outline" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
@@ -236,7 +237,7 @@ export function LoginForm({
                   </svg>
                   <span className="sr-only">Login with Meta</span>
                 </Button>
-              </Field>
+              </Field> */}
 
               <FieldDescription className="text-center text-sm">
                 {t("signUpDesc")}{" "}
@@ -247,8 +248,15 @@ export function LoginForm({
             </FieldGroup>
           </form>
 
-          <div className="relative hidden bg-muted md:block">
-            {/* Your login illustration */}
+          <div className="relative hidden md:block">
+            <Image
+              src="/OpenShop.svg"
+              alt="Store opening animation"
+              width={400}
+              height={300}
+              className="w-full max-w-md h-auto object-contain"
+              priority
+            />
           </div>
         </CardContent>
       </Card>
