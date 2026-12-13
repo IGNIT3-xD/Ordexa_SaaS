@@ -315,7 +315,8 @@
     "createBusiness": "ব্যবসা তৈরি করুন",
     "owner": "মালিক",
     "manager": "ম্যানেজার",
-    "staff": "স্টাফ"
+    "staff": "স্টাফ",
+    "archive": "আর্কাইভ"
   },
   "Profile": {
     "title": "আমার প্রোফাইল",
@@ -705,6 +706,40 @@
     "toastStockUpdated": "স্টক হালনাগাদ হয়েছে",
     "toastImagesUploaded": "ছবি আপলোড হয়েছে",
     "toastPrimaryUpdated": "প্রাথমিক ছবি হালনাগাদ হয়েছে",
-    "toastImageDeleted": "ছবি মুছে ফেলা হয়েছে"
+    "toastImageDeleted": "ছবি মুছে ফেলা হয়েছে",
+    "viewArchive": "আর্কাইভ"
+  },
+  "Archive": {
+    "title": "আর্কাইভ",
+    "subtitle": "মুছে ফেলা পণ্য ও ভ্যারিয়েন্ট দেখুন এবং আবার ক্যাটালগে ফিরিয়ে আনুন।",
+    "backToProducts": "পণ্যে ফিরে যান",
+    "statProducts": "আর্কাইভ করা পণ্য",
+    "statVariants": "মুছে ফেলা ভ্যারিয়েন্ট",
+    "productsTitle": "আর্কাইভ করা পণ্য",
+    "productsDesc": "যেসব পণ্য আপনার ক্যাটালগ থেকে সরানো হয়েছে।",
+    "variantsTitle": "মুছে ফেলা ভ্যারিয়েন্ট",
+    "variantsDesc": "পণ্য থেকে আলাদাভাবে সরানো ভ্যারিয়েন্ট।",
+    "noProducts": "কোনো আর্কাইভ করা পণ্য নেই।",
+    "noVariants": "কোনো মুছে ফেলা ভ্যারিয়েন্ট নেই।",
+    "emptyTitle": "আর্কাইভ খালি",
+    "emptyDesc": "মুছে ফেলা পণ্য ও ভ্যারিয়েন্ট এখানে দেখা যাবে, যাতে পরে ফিরিয়ে আনতে পারেন।",
+    "colProduct": "পণ্য",
+    "colVariant": "ভ্যারিয়েন্ট",
+    "colVariants": "ভ্যারিয়েন্ট",
+    "colPrice": "মূল্য",
+    "colStock": "স্টক",
+    "colActions": "অ্যাকশন",
+    "noDescription": "বিবরণ নেই",
+    "productArchived": "পণ্য আর্কাইভ করা",
+    "variant": "ভ্যারিয়েন্ট",
+    "restore": "ফিরিয়ে আনুন",
+    "restoring": "ফিরিয়ে আনা হচ্ছে...",
+    "ownerOnly": "শুধু মালিক বা ম্যানেজার",
+    "retry": "আবার চেষ্টা করুন",
+    "loadError": "আর্কাইভ লোড করা যায়নি।",
+    "detailLoadError": "কিছু পণ্যের বিস্তারিত লোড করা যায়নি, তাই কিছু মুছে ফেলা ভ্যারিয়েন্ট দেখা নাও যেতে পারে।",
+    "somethingWentWrong": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+    "toastProductRestored": "পণ্য ফিরিয়ে আনা হয়েছে",
+    "toastVariantRestored": "ভ্যারিয়েন্ট ফিরিয়ে আনা হয়েছে"
   }
 }

@@ -1,11 +1,13 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { Link } from "@/i18n/navigation"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 import {
     AlertTriangle,
+    Archive,
     Boxes,
     Layers,
     Package,
@@ -124,12 +126,20 @@ export default function ProductsClient() {
                         {t("subtitle")}
                     </p>
                 </div>
-                {canManage ? (
-                    <Button className="bg-orange-500" onClick={() => setCreateOpen(true)}>
-                        <Plus className="size-4" />
-                        {t("addProduct")}
+                <div className="flex flex-wrap items-center gap-2">
+                    <Button asChild variant="outline">
+                        <Link href={`/dashboard/${businessId}/archive`}>
+                            <Archive className="size-4" />
+                            {t("viewArchive")}
+                        </Link>
                     </Button>
-                ) : null}
+                    {canManage ? (
+                        <Button className="bg-orange-500" onClick={() => setCreateOpen(true)}>
+                            <Plus className="size-4" />
+                            {t("addProduct")}
+                        </Button>
+                    ) : null}
+                </div>
             </header>
 
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

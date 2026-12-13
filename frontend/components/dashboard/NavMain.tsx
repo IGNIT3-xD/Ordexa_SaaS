@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  Archive,
   Building2,
   ClipboardList,
   CreditCard,
@@ -84,6 +85,7 @@ export function NavMain() {
       children: [
         { title: t("dashboard"), url: scoped(""), icon: LayoutDashboard },
         { title: t("productsInventory"), url: scoped("/products"), icon: Package },
+        { title: t("archive"), url: scoped("/archive"), icon: Archive },
         { title: t("ordersSubmissions"), url: scoped("/orders"), icon: ClipboardList },
         { title: t("shipmentsCourier"), url: scoped("/shipments"), icon: Truck },
         { title: t("fraudChecker"), url: scoped("/fraud-checker"), icon: ShieldAlert },
