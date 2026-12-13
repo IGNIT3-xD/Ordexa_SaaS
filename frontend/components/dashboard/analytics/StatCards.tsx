@@ -29,14 +29,14 @@ export function StatCard({
             <CardContent className="p-5">
                 <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0 space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground">
+                        <p className="text-sm md:text-[16px] font-medium text-muted-foreground">
                             {title}
                         </p>
                         <p className="truncate text-2xl font-semibold tracking-tight text-foreground tabular-nums md:text-[28px]">
                             {value}
                         </p>
                         {subtitle ? (
-                            <p className="truncate text-xs text-muted-foreground/85">
+                            <p className="truncate text-sm md:text-[16px] text-muted-foreground/85">
                                 {subtitle}
                             </p>
                         ) : null}
