@@ -34,10 +34,10 @@ import {
     useUpdateFormStatus,
     type OrderForm,
 } from "@/hooks/useOrderForm"
+import { getPublicOrderUrl } from "@/lib/public-order-url"
 import { createFormSchema } from "@/schema/order/form.schema"
 
-const publicUrl = (token: string) =>
-    typeof window === "undefined" ? "" : `${window.location.origin}/order/${token}`
+const publicUrl = (token: string) => getPublicOrderUrl(token)
 
 function CreateFormDialog({
     businessId,

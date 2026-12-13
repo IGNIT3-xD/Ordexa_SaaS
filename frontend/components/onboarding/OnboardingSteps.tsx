@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { api } from "@/lib/axios";
+import { api } from "@/lib/axios"
+import { getPublicOrderUrl } from "@/lib/public-order-url";
 import { toast } from "sonner";
 import { CheckCircle2, Shield, Truck, Package, Link2, Copy } from "lucide-react";
 import { useSearchParams } from "next/navigation"; // 🚨 Import useSearchParams
@@ -231,7 +232,7 @@ export function FormLinkStep({ businessId, onNext }: Omit<StepProps, "onSkip">) 
                 });
                 const token = res.data.tokens[0]?.token;
                 if (token) {
-                    setFormUrl(`${window.location.origin}/order/${token}`);
+                    setFormUrl(getPublicOrderUrl(token));
                 }
             } catch (error) {
                 toast.error("Failed to generate link.");
