@@ -1,0 +1,188 @@
+<!-- OpenShop Motion Studio — 3.8s Self-Contained Animated Vector ("A Shop Owner Opens His Shop" • Mint & Cream) -->
+<svg width="440" height="340" viewBox="0 0 440 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A friendly shop owner lifts the rolling shutter of his neighborhood store and welcomes customers">
+  <style>
+    @keyframes osShutterLift {
+      0%, 24% { transform: translateY(0px); }
+      54%, 88% { transform: translateY(-142px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes osSignIlluminate {
+      0%, 34% { opacity: 0; }
+      52%, 88% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes osOwnerStep {
+      0%, 54% { transform: translateX(36px); }
+      70%, 88% { transform: translateX(0px); }
+      100% { transform: translateX(36px); }
+    }
+    @keyframes osOwnerUpperBody {
+      0%, 100% { transform: translateY(0px); }
+      15% { transform: translateY(-1.5px); }
+      38% { transform: translateY(-2.5px); }
+      74% { transform: translateY(-2.5px); }
+    }
+    @keyframes osOwnerRightArm {
+      0%, 14% { transform: rotate(15deg); }
+      24% { transform: rotate(-32deg); }
+      54% { transform: rotate(-108deg); }
+      66%, 86% { transform: rotate(-38deg); }
+      100% { transform: rotate(15deg); }
+    }
+    @keyframes osOwnerRightForearm {
+      0%, 14% { transform: rotate(10deg); }
+      24% { transform: rotate(-24deg); }
+      54% { transform: rotate(10deg); }
+      66%, 86% { transform: rotate(-20deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes osOwnerLeftArm {
+      0%, 55% { transform: rotate(0deg); }
+      68%, 86% { transform: rotate(72deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes osOwnerLeftForearm {
+      0%, 55% { transform: rotate(0deg); }
+      68% { transform: rotate(58deg); }
+      74% { transform: rotate(72deg); }
+      80% { transform: rotate(46deg); }
+      86% { transform: rotate(62deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes osSparklePop {
+      0%, 53% { opacity: 0; transform: scale(0); }
+      65%, 83% { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0); }
+    }
+
+    .os-shutter { animation: osShutterLift 3.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .os-sign-lit { animation: osSignIlluminate 3.8s ease-in-out infinite; }
+    .os-owner { animation: osOwnerStep 3.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .os-body { animation: osOwnerUpperBody 3.8s ease-in-out infinite; }
+    .os-r-arm { transform-origin: 136px 176px; animation: osOwnerRightArm 3.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+    .os-r-forearm { transform-origin: 150px 198px; animation: osOwnerRightForearm 3.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite; }
+    .os-l-arm { transform-origin: 100px 176px; animation: osOwnerLeftArm 3.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .os-l-forearm { transform-origin: 88px 198px; animation: osOwnerLeftForearm 3.8s ease-in-out infinite; }
+    .os-sparkle { transform-origin: center; animation: osSparklePop 3.8s ease-out infinite; }
+  </style>
+
+  <defs>
+    <clipPath id="osExpApertureClip">
+      <rect x="154" y="144" width="144" height="144" rx="4" />
+    </clipPath>
+  </defs>
+
+  <!-- Ambient Minimalist Accents -->
+  <g opacity="0.55">
+    <circle cx="88" cy="78" r="24" fill="#bbf7d0" opacity="0.45" />
+    <rect x="336" y="64" width="38" height="14" rx="7" fill="#bbf7d0" opacity="0.55" />
+  </g>
+
+  <!-- Ground Line & Shadow -->
+  <ellipse cx="220" cy="296" rx="184" ry="9" fill="rgba(30, 58, 47, 0.11)" />
+  <line x1="44" y1="292" x2="396" y2="292" stroke="#1e3a2f" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Storefront Architecture -->
+  <rect x="118" y="96" width="216" height="196" rx="12" fill="#f0fdf4" stroke="#1e3a2f" stroke-width="2.6" />
+  <rect x="110" y="84" width="232" height="18" rx="9" fill="#bbf7d0" stroke="#1e3a2f" stroke-width="2.6" />
+  <rect x="130" y="164" width="12" height="18" rx="6" fill="#bbf7d0" stroke="#1e3a2f" stroke-width="2.2" />
+  <rect x="310" y="164" width="12" height="18" rx="6" fill="#bbf7d0" stroke="#1e3a2f" stroke-width="2.2" />
+
+  <!-- Signage Board -->
+  <line x1="184" y1="74" x2="184" y2="84" stroke="#1e3a2f" stroke-width="2.6" stroke-linecap="round" />
+  <line x1="268" y1="74" x2="268" y2="84" stroke="#1e3a2f" stroke-width="2.6" stroke-linecap="round" />
+  <rect x="164" y="48" width="124" height="28" rx="14" fill="#bbf7d0" stroke="#1e3a2f" stroke-width="2.5" />
+  <rect class="os-sign-lit" x="164" y="48" width="124" height="28" rx="14" fill="#059669" stroke="#1e3a2f" stroke-width="2.5" />
+  <text x="226" y="66.5" text-anchor="middle" fill="#1e3a2f" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.09em">OPEN</text>
+
+  <!-- Warm Shop Interior -->
+  <g clip-path="url(#osExpApertureClip)">
+    <rect x="154" y="144" width="144" height="144" fill="#fef9c3" />
+    <ellipse cx="226" cy="176" rx="68" ry="48" fill="#fef08a" opacity="0.85" />
+    <line x1="226" y1="144" x2="226" y2="164" stroke="#1e3a2f" stroke-width="2.2" />
+    <path d="M214 172C214 165.4 219.4 161 226 161C232.6 161 238 165.4 238 172H214Z" fill="#10b981" stroke="#1e3a2f" stroke-width="2.2" />
+    <line x1="238" y1="204" x2="288" y2="204" stroke="#1e3a2f" stroke-width="2.4" stroke-linecap="round" />
+    <rect x="246" y="188" width="14" height="16" rx="4" fill="#059669" stroke="#1e3a2f" stroke-width="2" />
+    <rect x="266" y="191" width="15" height="13" rx="3" fill="#f59e0b" stroke="#1e3a2f" stroke-width="2" />
+    <rect x="214" y="236" width="84" height="52" rx="4" fill="#10b981" stroke="#1e3a2f" stroke-width="2.3" />
+    <rect x="210" y="232" width="90" height="8" rx="4" fill="#f0fdf4" stroke="#1e3a2f" stroke-width="2.2" />
+    <path d="M170 264H190L187 288H173L170 264Z" fill="#10b981" stroke="#1e3a2f" stroke-width="2.1" />
+    <path d="M180 264C180 250 168 244 164 249C161 253 169 262 180 264Z" fill="#059669" stroke="#1e3a2f" stroke-width="2" />
+    <path d="M180 264C180 248 192 242 196 247C199 251 191 261 180 264Z" fill="#059669" stroke="#1e3a2f" stroke-width="2" />
+  </g>
+
+  <!-- Ribbed Rolling Shutter -->
+  <g clip-path="url(#osExpApertureClip)">
+    <g class="os-shutter">
+      <rect x="154" y="140" width="144" height="148" fill="#e2e8f0" stroke="#1e3a2f" stroke-width="2.4" />
+      <g stroke="#cbd5e1" stroke-width="3" stroke-linecap="round">
+        <line x1="160" y1="154" x2="292" y2="154" />
+        <line x1="160" y1="168" x2="292" y2="168" />
+        <line x1="160" y1="182" x2="292" y2="182" />
+        <line x1="160" y1="196" x2="292" y2="196" />
+        <line x1="160" y1="210" x2="292" y2="210" />
+        <line x1="160" y1="224" x2="292" y2="224" />
+        <line x1="160" y1="238" x2="292" y2="238" />
+        <line x1="160" y1="252" x2="292" y2="252" />
+        <line x1="160" y1="266" x2="292" y2="266" />
+      </g>
+      <rect x="154" y="275" width="144" height="13" rx="2" fill="#cbd5e1" stroke="#1e3a2f" stroke-width="2.4" />
+      <rect x="210" y="278" width="32" height="7" rx="3.5" fill="#10b981" stroke="#1e3a2f" stroke-width="1.8" />
+    </g>
+  </g>
+
+  <!-- Doorway Frame & Scalloped Awning -->
+  <rect x="154" y="144" width="144" height="148" rx="6" stroke="#1e3a2f" stroke-width="2.8" fill="none" />
+  <rect x="146" y="106" width="160" height="20" rx="7" fill="#bbf7d0" stroke="#1e3a2f" stroke-width="2.5" />
+  <path d="M144 122H171.3V140C171.3 145.2 165.2 149 157.65 149C150.1 149 144 145.2 144 140V122Z" fill="#10b981" stroke="#1e3a2f" stroke-width="2.4" />
+  <path d="M171.3 122H198.6V140C198.6 145.2 192.5 149 184.95 149C177.4 149 171.3 145.2 171.3 140V122Z" fill="#ffffff" stroke="#1e3a2f" stroke-width="2.4" />
+  <path d="M198.6 122H225.9V140C225.9 145.2 219.8 149 212.25 149C204.7 149 198.6 145.2 198.6 140V122Z" fill="#10b981" stroke="#1e3a2f" stroke-width="2.4" />
+  <path d="M225.9 122H253.2V140C253.2 145.2 247.1 149 239.55 149C232 149 225.9 145.2 225.9 140V122Z" fill="#ffffff" stroke="#1e3a2f" stroke-width="2.4" />
+  <path d="M253.2 122H280.5V140C280.5 145.2 274.4 149 266.85 149C259.3 149 253.2 145.2 253.2 140V122Z" fill="#10b981" stroke="#1e3a2f" stroke-width="2.4" />
+  <path d="M280.5 122H308V140C308 145.2 301.9 149 294.25 149C286.6 149 280.5 145.2 280.5 140V122Z" fill="#ffffff" stroke="#1e3a2f" stroke-width="2.4" />
+
+  <!-- Welcome Sparkles -->
+  <path class="os-sparkle" d="M138 118L140.5 124.5L147 127L140.5 129.5L138 136L135.5 129.5L129 127L135.5 124.5L138 118Z" fill="#f59e0b" />
+  <path class="os-sparkle" d="M306 54L308 59L313 61L308 63L306 68L304 63L299 61L304 59L306 54Z" fill="#059669" />
+
+  <!-- Friendly Shop Owner Character -->
+  <g class="os-owner">
+    <ellipse cx="118" cy="292" rx="26" ry="5" fill="rgba(30, 58, 47, 0.11)" />
+    <rect x="104" y="232" width="11" height="54" rx="5.5" fill="#1e293b" stroke="#1e3a2f" stroke-width="2.4" />
+    <path d="M98 286H116C118.5 286 120 288 120 291H96V288C96 286.9 96.9 286 98 286Z" fill="#1e3a2f" />
+    <rect x="121" y="232" width="11" height="54" rx="5.5" fill="#1e293b" stroke="#1e3a2f" stroke-width="2.4" />
+    <path d="M119 286H137C139.5 286 141 288 141 291H117V288C117 286.9 117.9 286 119 286Z" fill="#1e3a2f" />
+
+    <g class="os-body">
+      <g class="os-l-arm">
+        <path d="M100 176L88 198" stroke="#fbbf24" stroke-width="11" stroke-linecap="round" />
+        <path d="M100 176L88 198" stroke="#1e3a2f" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        <g class="os-l-forearm">
+          <path d="M88 198L84 218" stroke="#f8c4a0" stroke-width="8.5" stroke-linecap="round" />
+          <path d="M88 198L84 218" stroke="#1e3a2f" stroke-width="2.3" stroke-linecap="round" fill="none" />
+          <circle cx="83" cy="221" r="5.5" fill="#f8c4a0" stroke="#1e3a2f" stroke-width="2.2" />
+        </g>
+      </g>
+
+      <rect x="97" y="166" width="42" height="70" rx="16" fill="#fbbf24" stroke="#1e3a2f" stroke-width="2.5" />
+      <path d="M104 176H132L135 236H101L104 176Z" fill="#ffffff" stroke="#1e3a2f" stroke-width="2.3" stroke-linejoin="round" />
+
+      <rect x="113" y="154" width="10" height="14" rx="5" fill="#f8c4a0" stroke="#1e3a2f" stroke-width="2.2" />
+      <rect x="102" y="122" width="32" height="35" rx="16" fill="#f8c4a0" stroke="#1e3a2f" stroke-width="2.5" />
+      <path d="M101 137C100 125 108 118 119 118C129 118 135 124 135 134C131 129 125 127 118 127C111 127 105 130 101 137Z" fill="#1e3a2f" stroke="#1e3a2f" stroke-width="2.2" />
+      <circle cx="113" cy="139" r="2.1" fill="#1e3a2f" />
+      <circle cx="125" cy="139" r="2.1" fill="#1e3a2f" />
+      <path d="M114.5 146.5C116.8 149.2 121.2 149.2 123.5 146.5" stroke="#1e3a2f" stroke-width="2.2" stroke-linecap="round" />
+
+      <g class="os-r-arm">
+        <path d="M136 176L150 198" stroke="#fbbf24" stroke-width="11" stroke-linecap="round" />
+        <path d="M136 176L150 198" stroke="#1e3a2f" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        <g class="os-r-forearm">
+          <path d="M150 198L164 214" stroke="#f8c4a0" stroke-width="8.5" stroke-linecap="round" />
+          <path d="M150 198L164 214" stroke="#1e3a2f" stroke-width="2.3" stroke-linecap="round" fill="none" />
+          <circle cx="166" cy="216" r="5.5" fill="#f8c4a0" stroke="#1e3a2f" stroke-width="2.2" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
