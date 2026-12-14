@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useMyBusinessList } from "@/hooks/useBusinessMutations";
 import { setLastBusinessId } from "@/lib/last-business";
-import { Loader2 } from "lucide-react";
+import Loading from "@/components/shared/Loading";
 
 export default function BusinessLayout({ children }: { children: React.ReactNode }) {
     const params = useParams();
@@ -35,7 +35,7 @@ export default function BusinessLayout({ children }: { children: React.ReactNode
     if (isLoading || !isValidBusiness) {
         return (
             <div className="flex flex-1 items-center justify-center min-h-[60vh]">
-                <Loader2 className="w-10 h-10 animate-spin text-orange-500" />
+                <Loading />
             </div>
         );
     }

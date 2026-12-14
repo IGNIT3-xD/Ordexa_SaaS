@@ -8,6 +8,7 @@ import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
 import Link from "next/link";
 import { ProfileMenu } from "../home/ProfileMenu";
+import Logo from "./Logo";
 
 export function NavWithoutMenu() {
     const locale = useLocale();
@@ -40,16 +41,7 @@ export function NavWithoutMenu() {
         >
             <nav className="mx-auto flex w-full main-layout items-center justify-between">
                 {/* Logo */}
-                <Link
-                    href={`/${locale}`}
-                    aria-label="Go to homepage"
-                    className="flex items-center gap-2 text-foreground"
-                >
-                    <Code2 size={25} strokeWidth={2.2} color="#FF6900" />
-                    <span className="text-sm font-bold font-raleway tracking-tight">
-                        Ordexa
-                    </span>
-                </Link>
+                <Logo showText size="md" />
 
                 {/* Desktop Actions */}
                 <div className="hidden md:flex items-center gap-2">

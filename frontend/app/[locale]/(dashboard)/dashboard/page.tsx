@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useMyBusinessList } from "@/hooks/useBusinessMutations";
-import { Loader2 } from "lucide-react";
+import Loading from "@/components/shared/Loading";
 
 export default function DashboardRedirect() {
     const router = useRouter();
@@ -24,8 +24,7 @@ export default function DashboardRedirect() {
     return (
         <div className="flex flex-1 items-center justify-center min-h-[60vh]">
             <div className="flex flex-col items-center gap-4">
-                <Loader2 className="w-10 h-10 animate-spin text-orange-500" />
-                <p className="text-sm text-muted-foreground">Loading your dashboard...</p>
+                <Loading />
             </div>
         </div>
     );
