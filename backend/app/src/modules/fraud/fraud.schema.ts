@@ -8,3 +8,12 @@ export const fraudCheckSchema = z.object({
         }),
     }),
 });
+
+export const fraudHistorySchema = z.object({
+    query: z.object({
+        page: z.preprocess((val) => Number(val) || 1, z.number().int().positive()),
+        limit: z.preprocess((val) => Number(val) || 10, z.number().int().positive().max(50)),
+        search: z.string().optional(),
+        status: z.enum(["SAFE", "RISKY"]).optional(),
+    }),
+});
