@@ -27,6 +27,7 @@ interface GooeyNavProps {
   initialActiveIndex?: number;
   activeIndex?: number;
   onChange?: (index: number, item: GooeyNavItem) => void;
+  onNavigate?: (event: MouseEvent, index: number, item: GooeyNavItem) => void;
   theme?: Palette;
   color?: string;
   activeTextColor?: string;
@@ -319,6 +320,7 @@ const GooeyNav = ({
   initialActiveIndex = 0,
   activeIndex,
   onChange,
+  onNavigate,
   theme = 'dark',
   color,
   activeTextColor,
@@ -881,6 +883,7 @@ const GooeyNav = ({
         className: LINK,
         'aria-current': index === current ? ('page' as const) : undefined,
         onClick: (event: MouseEvent) => {
+          onNavigate?.(event, index, item);
           if (!item.href || item.href === '#') event.preventDefault();
           select(index);
         }

@@ -1,5 +1,3 @@
-import { Navbar } from '@/components/home/Navbar';
-import Footer from '@/components/shared/Footer';
 import { NavWithoutMenu } from '@/components/shared/NavWithoutMenu';
 import LightRays from '@/components/ui/LightRays';
 
