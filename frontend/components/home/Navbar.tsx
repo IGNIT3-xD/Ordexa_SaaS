@@ -3,12 +3,12 @@
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
-import { Code2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import GooeyNav from "../ui/GooeyNav";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
-import Link from "next/link";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { ProfileMenu } from "./ProfileMenu";
 import Logo from "../shared/Logo";
 
@@ -17,11 +17,16 @@ const NAV_LABELS = {
     bn: ["হোম", "এটি যেভাবে কাজ করে", "গ্রাহকদের রিভিউ", "মূল্য", "সচরাচর জিজ্ঞাসা"],
 };
 
-const SECTIONS = ["hero", "how-it-works", "testimonials", "pricing", "faq"];
+const SECTIONS = ["hero", "how-it-works", "testimonials", "pricing", "faq"] as const;
+
+type SectionId = (typeof SECTIONS)[number];
 
 export function Navbar() {
     const locale = useLocale();
     const { resolvedTheme } = useTheme();
+    const pathname = usePathname();
+    const router = useRouter();
+    const isHome = pathname === "/" || pathname === "";
 
     // Hydration-safe "is mounted" without setState-in-effect.
     const mounted = useSyncExternalStore(
@@ -31,6 +36,7 @@ export function Navbar() {
     );
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState<SectionId>("hero");
 
     useEffect(() => {
         const handleScroll = () => {
@@ -42,13 +48,92 @@ export function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Highlight the section currently in view while on the homepage.
+    useEffect(() => {
+        if (!isHome) {
+            setActiveSection("hero");
+            return;
+        }
+
+        const elements = SECTIONS.map((id) => document.getElementById(id)).filter(
+            (element): element is HTMLElement => element !== null
+        );
+
+        if (elements.length === 0) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+                if (visible[0]) {
+                    setActiveSection(visible[0].target.id as SectionId);
+                }
+            },
+            { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+        );
+
+        elements.forEach((element) => observer.observe(element));
+        return () => observer.disconnect();
+    }, [isHome]);
+
+    // When landing from another page with a hash, make sure we end up at the section.
+    useEffect(() => {
+        if (!isHome) return;
+
+        const hash = window.location.hash.replace("#", "");
+        if (!hash || !SECTIONS.includes(hash as SectionId)) return;
+
+        const timer = window.setTimeout(() => {
+            document.getElementById(hash)?.scrollIntoView({ block: "start" });
+        }, 100);
+
+        return () => window.clearTimeout(timer);
+    }, [isHome]);
+
     const labels =
         NAV_LABELS[locale as keyof typeof NAV_LABELS] ?? NAV_LABELS.en;
 
     const items = SECTIONS.map((section, index) => ({
         label: labels[index],
-        href: `#${section}`,
+        href: section === "hero" ? `/${locale}` : `/${locale}/#${section}`,
     }));
+
+    const scrollToSection = (section: SectionId) => {
+        const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth";
+
+        if (section === "hero") {
+            window.scrollTo({ top: 0, behavior });
+            window.history.replaceState(null, "", `/${locale}`);
+            return;
+        }
+
+        const element = document.getElementById(section);
+        if (!element) return;
+
+        element.scrollIntoView({ behavior, block: "start" });
+        window.history.replaceState(null, "", `/${locale}/#${section}`);
+    };
+
+    const navigateToSection = (event: React.MouseEvent, index: number) => {
+        event.preventDefault();
+        setMenuOpen(false);
+
+        const section = SECTIONS[index] ?? "hero";
+
+        if (isHome) {
+            scrollToSection(section);
+            return;
+        }
+
+        router.push(section === "hero" ? "/" : `/#${section}`);
+    };
+
+    const activeIndex = isHome ? Math.max(0, SECTIONS.indexOf(activeSection)) : 0;
 
     return (
         <header
@@ -65,7 +150,8 @@ export function Navbar() {
                 <div className="hidden md:flex items-center justify-center shadow-2xs rounded-full">
                     <GooeyNav
                         items={items}
-                        initialActiveIndex={0}
+                        activeIndex={activeIndex}
+                        onNavigate={navigateToSection}
                         theme={
                             mounted && resolvedTheme === "light" ? "light" : "dark"
                         }
@@ -114,11 +200,11 @@ export function Navbar() {
                     }`}
             >
                 <div className="flex flex-col gap-1">
-                    {items.map((item) => (
+                    {items.map((item, index) => (
                         <a
                             key={item.href}
                             href={item.href}
-                            onClick={() => setMenuOpen(false)}
+                            onClick={(event) => navigateToSection(event, index)}
                             className="rounded-xl px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                         >
                             {item.label}

@@ -4,6 +4,16 @@ import { ProfileCard } from "@/components/dashboard/profile/ProfileCard"
 import { ProfileDetailsForm } from "@/components/dashboard/profile/ProfileDetailsForm"
 import { ProfilePasswordForm } from "@/components/dashboard/profile/ProfilePasswordForm"
 import { ProfilePhotoForm } from "@/components/dashboard/profile/ProfilePhotoForm"
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "My Profile",
+    description: "User profile",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function ProfilePage() {
     const t = useTranslations("Profile")

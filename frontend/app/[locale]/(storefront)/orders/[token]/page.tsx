@@ -5,7 +5,7 @@ import { PublicOrderForm } from "@/components/storefront/PublicOrderForm"
 export const instant = false
 
 export const metadata: Metadata = {
-    title: "Place an order | Ordexa",
+    title: "Place an order",
     robots: {
         index: false,
         follow: false,

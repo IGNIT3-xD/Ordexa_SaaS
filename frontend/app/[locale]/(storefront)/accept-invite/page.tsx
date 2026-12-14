@@ -1,6 +1,15 @@
+import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { AcceptInvitation } from "@/components/invitation/AcceptInvitation"
+
+export const metadata: Metadata = {
+    title: "Accept invitation",
+    robots: {
+        index: false,
+        follow: false,
+    },
+}
 
 export default function AcceptInvitePage() {
     return (

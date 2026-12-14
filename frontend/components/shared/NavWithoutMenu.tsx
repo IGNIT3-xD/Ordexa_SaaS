@@ -1,25 +1,12 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
-import { useLocale } from "next-intl";
-import { useTheme } from "next-themes";
-import { Code2, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
-import Link from "next/link";
 import { ProfileMenu } from "../home/ProfileMenu";
 import Logo from "./Logo";
 
 export function NavWithoutMenu() {
-    const locale = useLocale();
-
-    // Hydration-safe "is mounted" without setState-in-effect.
-    const mounted = useSyncExternalStore(
-        () => () => { },
-        () => true,
-        () => false
-    );
-    const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -53,16 +40,6 @@ export function NavWithoutMenu() {
                 {/* Mobile Actions */}
                 <div className="flex items-center gap-2 md:hidden">
                     <ProfileMenu compact />
-                    <button
-                        type="button"
-                        onClick={() => setMenuOpen((prev) => !prev)}
-                        aria-label={menuOpen ? "Close menu" : "Open menu"}
-                        aria-expanded={menuOpen}
-                        aria-controls="mobile-navigation"
-                        className="flex size-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur-md transition-colors hover:bg-muted"
-                    >
-                        {menuOpen ? <X size={21} /> : <Menu size={21} />}
-                    </button>
                 </div>
             </nav>
         </header>

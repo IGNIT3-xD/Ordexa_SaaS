@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
 
@@ -60,6 +60,7 @@ export const LogoIcon = ({ size = "md", className }: LogoIconProps) => {
 const Logo = ({ size = "md", showText = true, className }: LogoProps) => {
     const locale = useLocale()
     const current = SIZE_STYLES[size]
+    const t = useTranslations("LogoTitle")
 
     return (
         <Link
@@ -73,7 +74,7 @@ const Logo = ({ size = "md", showText = true, className }: LogoProps) => {
             <LogoIcon size={size} />
             {showText ? (
                 <span className={cn("font-raleway font-semibold", current.textClass)}>
-                    Ordexa
+                    {t('title')}
                 </span>
             ) : null}
         </Link>

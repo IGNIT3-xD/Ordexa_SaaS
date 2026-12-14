@@ -1,5 +1,14 @@
+import type { Metadata } from "next"
+
 import LightRays from "@/components/ui/LightRays"
 import { NavWithoutMenu } from "@/components/shared/NavWithoutMenu"
+
+export const metadata: Metadata = {
+    robots: {
+        index: false,
+        follow: false,
+    },
+}
 
 export default function OnboardingLayout({
     children,
