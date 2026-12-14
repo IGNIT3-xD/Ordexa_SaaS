@@ -43,4 +43,43 @@ export class FraudService {
 
         return { ...result, cached: false };
     }
+
+    static async getRecentChecks(
+        businessId: string,
+        page = 1,
+        limit = 10,
+        search?: string,
+        status?: "SAFE" | "RISKY"
+    ) {
+        const skip = (page - 1) * limit;
+
+        // Build the dynamic filter
+        const whereClause = {
+            businessId,
+            ...(status && { status }),
+            ...(search && {
+                phone: { contains: search },
+            }),
+        };
+
+        const [checks, total] = await Promise.all([
+            prisma.fraudCheck.findMany({
+                where: whereClause,
+                orderBy: { createdAt: "desc" },
+                skip,
+                take: limit,
+            }),
+            prisma.fraudCheck.count({ where: whereClause }),
+        ]);
+
+        return {
+            data: checks,
+            meta: {
+                total,
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+            },
+        };
+    }
 }

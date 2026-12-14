@@ -76,12 +76,14 @@ export function PaginationControls({
     meta,
     onPageChange,
     onLimitChange,
+    namespace = "Shipments",
 }: {
     meta: PaginationMeta
     onPageChange: (page: number) => void
     onLimitChange: (limit: number) => void
+    namespace?: "Shipments" | "Fraud"
 }) {
-    const t = useTranslations("Shipments")
+    const t = useTranslations(namespace)
     const from = meta.total === 0 ? 0 : (meta.page - 1) * meta.limit + 1
     const to = Math.min(meta.page * meta.limit, meta.total)
     const numbers = getPageNumbers(meta.page, meta.totalPages)

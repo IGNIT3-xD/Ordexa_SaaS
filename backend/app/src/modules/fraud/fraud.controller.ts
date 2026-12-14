@@ -20,3 +20,20 @@ export const manualFraudCheck = asyncHandler(async (req: Request, res: Response)
 
     res.json(result);
 });
+
+export const getFraudHistory = asyncHandler(async (req: Request, res: Response) => {
+    if (!req.tenant)
+        throw new ApiError(500, "Tenant missing");
+
+    const { page, limit, search, status } = (req as any).validatedQuery;
+
+    const result = await FraudService.getRecentChecks(
+        req.tenant.businessId,
+        page,
+        limit,
+        search,
+        status
+    );
+
+    res.json(result);
+});
