@@ -12,7 +12,7 @@ export const api = axios.create({
 
 // Dashboard routes that are not scoped to a single business. Their path
 // segment must never be treated as a business id.
-const UNSCOPED_DASHBOARD_SEGMENTS = new Set(["businesses", "integrations"]);
+const UNSCOPED_DASHBOARD_SEGMENTS = new Set(["businesses", "integrations", "billing"]);
 
 // REQUEST INTERCEPTOR: Extract businessId from URL
 api.interceptors.request.use(

@@ -1,47 +1,48 @@
 import { api } from "@/lib/axios"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { toast } from "sonner";
+import { useMutation, useQuery } from "@tanstack/react-query"
 
-export type SubscriptionPlan = "MONTHLY" | "YEARLY" | "FREE";
-export type SubscriptionStatus = "ACTIVE" | "EXPIRED";
+export type SubscriptionPlan = "FREE" | "MONTHLY" | "YEARLY"
+export type SubscriptionStatus = "ACTIVE" | "EXPIRED"
+export type CheckoutPlan = Exclude<SubscriptionPlan, "FREE">
 
-export interface SubscriptionUsage {
-    ordersUsed: number;
-    maxOrders: number;
-    isLimitReached: boolean;
+export interface Subscription {
+    plan: SubscriptionPlan
+    status: SubscriptionStatus
+    currentPeriodStart: string
+    currentPeriodEnd: string
+    usage: {
+        ordersUsed: number
+        maxOrders: number | "Unlimited"
+        isLimitReached: boolean
+    }
+    canUpgradeTo: SubscriptionPlan[]
 }
 
-export interface SubscriptionResponse {
-    plan: SubscriptionPlan;
-    status: SubscriptionStatus;
-    currentPeriodStart: string;
-    currentPeriodEnd: string;
-    usage: SubscriptionUsage;
-    canUpgradeTo: SubscriptionPlan[];
-}
+const businessHeader = (businessId?: string) =>
+    businessId ? { headers: { "x-business-id": businessId } } : undefined
 
-// Current Subscription Hook
-export const useGetCurrentSubscription = () => {
+export const billingQueryKey = (businessId?: string) =>
+    ["billing-subscription", businessId ?? null] as const
+
+export const useSubscription = (businessId?: string) => {
     return useQuery({
-        queryKey: ["my-subscription"],
+        queryKey: billingQueryKey(businessId),
         queryFn: async () => {
-            const res = await api.get("/billing");
-            return res.data as SubscriptionResponse
-        }
+            const res = await api.get("/billing", businessHeader(businessId))
+            return res.data as Subscription
+        },
     })
 }
 
-// Create Checkout Hook
-export const useCheckout = () => {
-    const qc = useQueryClient()
-
+export const useCheckout = (businessId?: string) => {
     return useMutation({
-        mutationFn: async (data: SubscriptionPlan) => {
-            const res = await api.post("/billing/checkout", data)
+        mutationFn: async (plan: CheckoutPlan) => {
+            const res = await api.post(
+                "/billing/checkout",
+                { plan },
+                businessHeader(businessId)
+            )
+            return res.data as { gatewayUrl: string }
         },
-        onSuccess: async () => {
-            await qc.invalidateQueries({ queryKey: ["my-subscription"] });
-            toast.success("Payment made successfully!")
-        }
     })
 }

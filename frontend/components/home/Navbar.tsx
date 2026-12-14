@@ -10,6 +10,7 @@ import { ThemeToggle } from "../ui/ThemeToggle";
 import { LocaleSwitcher } from "../ui/LocaleSwitcher";
 import Link from "next/link";
 import { ProfileMenu } from "./ProfileMenu";
+import Logo from "../shared/Logo";
 
 const NAV_LABELS = {
     en: ["Home", "How It Works", "Testimonials", "Pricing", "Faq"],
@@ -63,10 +64,7 @@ export function Navbar() {
                     aria-label="Go to homepage"
                     className="flex items-center gap-2 text-foreground"
                 >
-                    <Code2 size={25} strokeWidth={2.2} color="#FF6900" />
-                    <span className="text-sm font-bold font-raleway tracking-tight">
-                        Ordexa
-                    </span>
+                    <Logo />
                 </Link>
 
                 {/* Desktop Navigation */}

@@ -972,5 +972,32 @@
     "trackingTitle": "Track your order",
     "trackingLoadError": "This tracking link is unavailable.",
     "trackingLoadErrorDesc": "The link may be invalid. Please ask the seller for a new tracking link."
+  },
+  "Billing": {
+    "title": "Billing & subscription",
+    "subtitle": "Review your current plan, track usage, and upgrade whenever you're ready.",
+    "currentTitle": "Current subscription",
+    "currentDesc": "Your plan, billing period, and confirmed-order usage.",
+    "statusActive": "Active",
+    "statusExpired": "Expired",
+    "expiredWarning": "Your subscription has expired, so your business is back on Free plan limits. Upgrade to restore full access.",
+    "periodStart": "Period start",
+    "periodEnd": "Period end",
+    "ordersThisPeriod": "Orders this period",
+    "usageLabel": "{used} of {max} orders used",
+    "usageUnlimited": "{used} orders used",
+    "limitReachedDesc": "You've reached your plan's order limit. Upgrade to keep confirming orders.",
+    "plansTitle": "Plans & pricing",
+    "plansDesc": "Upgrade or renew to unlock more orders and features. Payments are handled securely via SSLCommerz.",
+    "ownerNote": "Only the business owner can purchase or change the subscription.",
+    "ownerOnly": "Owner only",
+    "unavailable": "Unavailable",
+    "currentPlan": "Current plan",
+    "redirecting": "Redirecting to checkout...",
+    "paymentSuccess": "Payment successful. Your plan has been upgraded.",
+    "paymentCancelled": "Payment was cancelled. Your plan is unchanged.",
+    "paymentFailed": "Payment failed. Please try again.",
+    "loadError": "Could not load your subscription details.",
+    "somethingWentWrong": "Something went wrong. Please try again."
   }
 }
