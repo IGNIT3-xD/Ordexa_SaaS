@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: false,
+  outputFileTracingIncludes: {
+    "/*": ["./assets/fonts/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {

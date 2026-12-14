@@ -7,9 +7,16 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar"
-import Link from "next/link"
-import { Code2 } from "lucide-react"
 import Logo from "@/components/shared/Logo"
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function DashboardLayout({
     children,
@@ -28,7 +35,7 @@ export default function DashboardLayout({
                             className="mr-2 data-[orientation=vertical]:h-4"
                         />
                     </div>
-                    <Logo showText size="md" className="mr-6"/>
+                    <Logo showText size="md" className="mr-6" />
                 </header>
                 <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
                     {children}

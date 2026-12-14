@@ -1,0 +1,214 @@
+<!-- CourierSync Motion Studio — 4.0s 1-Click Steadfast Booking (Steadfast Emerald) -->
+<svg width="460" height="420" viewBox="0 0 460 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1-Click Steadfast Booking vector animation">
+  <style>
+    @keyframes csCursorGlide {
+      0%, 18% { opacity: 0; transform: translate(36px, 38px) scale(1); }
+      26% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      29% { opacity: 1; transform: translate(0px, 0px) scale(0.86); }
+      33% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      40%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
+    }
+    @keyframes csBtnInitial {
+      0%, 28% { opacity: 1; }
+      29%, 92% { opacity: 0; }
+      95%, 100% { opacity: 1; }
+    }
+    @keyframes csBtnBooked {
+      0%, 28% { opacity: 0; }
+      29%, 92% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes csFwdBeam {
+      0%, 30% { opacity: 0; transform: translateX(0px); }
+      35% { opacity: 1; transform: translateX(14px); }
+      41%, 100% { opacity: 0; transform: translateX(28px); }
+    }
+    @keyframes csWaybillReveal {
+      0%, 39% { opacity: 0; transform: scale(0.92); }
+      46%, 91% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(1); }
+    }
+    @keyframes csRetBeam {
+      0%, 48% { opacity: 0; transform: translateX(0px); }
+      53% { opacity: 1; transform: translateX(-14px); }
+      59%, 100% { opacity: 0; transform: translateX(-28px); }
+    }
+    @keyframes csTrackPop {
+      0%, 56% { opacity: 0; transform: scale(0.92); }
+      63%, 91% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(1); }
+    }
+    @keyframes csVanDrive {
+      0%, 63% { transform: translateX(0px); }
+      83%, 92% { transform: translateX(160px); }
+      98%, 100% { transform: translateX(0px); }
+    }
+    @keyframes csRouteFill {
+      0%, 63% { x2: 56; }
+      83%, 92% { x2: 274; }
+      98%, 100% { x2: 56; }
+    }
+    @keyframes csStatusPending {
+      0%, 63% { opacity: 1; }
+      64%, 93% { opacity: 0; }
+      96%, 100% { opacity: 1; }
+    }
+    @keyframes csStatusDelivered {
+      0%, 79% { opacity: 0; transform: scale(0.94); }
+      84%, 91% { opacity: 1; transform: scale(1); }
+      96%, 100% { opacity: 0; transform: scale(1); }
+    }
+
+    .cs-cursor-anim { transform-origin: 132px 236px; animation: csCursorGlide 4s ease-out infinite; }
+    .cs-lbl-init { animation: csBtnInitial 4s linear infinite; }
+    .cs-lbl-book { animation: csBtnBooked 4s linear infinite; }
+    .cs-fwd-anim { animation: csFwdBeam 4s ease-in-out infinite; }
+    .cs-waybill-anim { transform-origin: 342px 169px; animation: csWaybillReveal 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .cs-ret-anim { animation: csRetBeam 4s ease-in-out infinite; }
+    .cs-track-anim { transform-origin: 121px 189px; animation: csTrackPop 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .cs-van-anim { animation: csVanDrive 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .cs-route-anim { animation: csRouteFill 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .cs-stat-pend { animation: csStatusPending 4s linear infinite; }
+    .cs-stat-deliv { transform-origin: 359px 323px; animation: csStatusDelivered 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  </style>
+
+  <defs>
+    <linearGradient id="csExpBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00b894" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient Shapes & Contact Shadows -->
+  <g opacity="0.55">
+    <circle cx="96" cy="96" r="46" fill="#ecfdf5" />
+    <circle cx="372" cy="112" r="40" fill="#ecfdf5" />
+    <rect x="192" y="54" width="76" height="12" rx="6" fill="#ecfdf5" />
+  </g>
+  <ellipse cx="122" cy="278" rx="92" ry="8" fill="rgba(15, 23, 42, 0.09)" />
+  <ellipse cx="342" cy="278" rx="92" ry="8" fill="rgba(15, 23, 42, 0.09)" />
+  <ellipse cx="230" cy="368" rx="185" ry="7" fill="rgba(15, 23, 42, 0.09)" />
+
+  <!-- Bidirectional Sync Bridge -->
+  <path d="M218 156 L246 156" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5" />
+  <path d="M246 194 L218 194" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5" />
+  <g class="cs-fwd-anim">
+    <circle cx="218" cy="156" r="14" fill="#00b894" opacity="0.22" />
+    <circle cx="218" cy="156" r="8.5" fill="url(#csExpBrandGrad)" stroke="#1e293b" stroke-width="2" />
+  </g>
+  <g class="cs-ret-anim">
+    <circle cx="246" cy="194" r="14" fill="#00b894" opacity="0.22" />
+    <circle cx="246" cy="194" r="8.5" fill="#10b981" stroke="#1e293b" stroke-width="2" />
+  </g>
+
+  <!-- Left Merchant Dashboard Card -->
+  <rect x="24" y="76" width="194" height="192" rx="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+  <rect x="34" y="86" width="174" height="32" rx="10" fill="#f1f5f9" />
+  <circle cx="46" cy="102" r="4" fill="#00b894" />
+  <text x="56" y="105.5" fill="#1e293b" font-family="monospace" font-size="10" font-weight="800">#ORD-512</text>
+  <rect x="150" y="93" width="50" height="18" rx="6" fill="#ecfdf5" stroke="#00b894" stroke-width="1.4" />
+  <text x="175" y="105" text-anchor="middle" fill="#009477" font-family="Inter, sans-serif" font-size="8" font-weight="800">COD ৳1,450</text>
+
+  <circle cx="46" cy="134" r="9" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.6" />
+  <rect x="61" y="128" width="76" height="6" rx="3" fill="#1e293b" opacity="0.8" />
+  <rect x="61" y="138" width="52" height="5" rx="2.5" fill="#cbd5e1" />
+
+  <circle cx="46" cy="159" r="9" fill="#f1f5f9" />
+  <text x="61" y="162" fill="#1e293b" opacity="0.78" font-family="Inter, sans-serif" font-size="8.6" font-weight="600">Dhanmondi, Dhaka</text>
+
+  <!-- Tracking Slot -->
+  <rect x="34" y="176" width="174" height="26" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="3 3" />
+  <text x="121" y="192" text-anchor="middle" fill="#1e293b" opacity="0.45" font-family="monospace" font-size="8.2" font-weight="600">Awaiting tracking sync...</text>
+  <g class="cs-track-anim">
+    <rect x="34" y="176" width="174" height="26" rx="8" fill="#d1fae5" stroke="#00b894" stroke-width="1.8" />
+    <circle cx="47" cy="189" r="4" fill="#00b894" />
+    <text x="57" y="192.2" fill="#009477" font-family="monospace" font-size="8.8" font-weight="800">ID: SF-948210</text>
+    <text x="199" y="192" text-anchor="end" fill="#009477" font-family="Inter, sans-serif" font-size="7.5" font-weight="800">SYNCED</text>
+  </g>
+
+  <!-- 1-Click Book / Booked Button -->
+  <g class="cs-lbl-init">
+    <rect x="34" y="212" width="174" height="42" rx="12" fill="url(#csExpBrandGrad)" stroke="#1e293b" stroke-width="2.2" />
+    <text x="121" y="236.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="800">1-Click Book</text>
+  </g>
+  <g class="cs-lbl-book">
+    <rect x="34" y="212" width="174" height="42" rx="12" fill="#10b981" stroke="#1e293b" stroke-width="2.2" />
+    <text x="121" y="236.8" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="11.5" font-weight="800">Booked ✓</text>
+  </g>
+  <circle cx="218" cy="156" r="5.5" fill="url(#csExpBrandGrad)" stroke="#1e293b" stroke-width="2" />
+  <circle cx="218" cy="194" r="5.5" fill="#10b981" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Right Courier Hub Card -->
+  <rect x="246" y="76" width="192" height="192" rx="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+  <circle cx="246" cy="156" r="5.5" fill="url(#csExpBrandGrad)" stroke="#1e293b" stroke-width="2" />
+  <circle cx="246" cy="194" r="5.5" fill="#10b981" stroke="#1e293b" stroke-width="2" />
+
+  <rect x="256" y="86" width="172" height="34" rx="10" fill="#ecfdf5" />
+  <rect x="263" y="92" width="22" height="22" rx="6" fill="#00b894" stroke="#1e293b" stroke-width="1.6" />
+  <text x="291" y="106.5" fill="#1e293b" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">Steadfast</text>
+  <rect x="373" y="94" width="48" height="18" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+  <text x="397" y="106" text-anchor="middle" fill="#1e293b" opacity="0.75" font-family="Inter, sans-serif" font-size="7.5" font-weight="800">API LIVE</text>
+
+  <!-- Parcel Standby -->
+  <rect x="256" y="128" width="172" height="76" rx="12" fill="#f1f5f9" />
+  <rect x="319" y="138" width="46" height="40" rx="8" fill="#fbbf24" stroke="#1e293b" stroke-width="2" />
+  <text x="342" y="194" text-anchor="middle" fill="#1e293b" opacity="0.6" font-family="Inter, sans-serif" font-size="8.2" font-weight="700">Awaiting 1-Click Dispatch</text>
+
+  <!-- Waybill Card Reveal -->
+  <g class="cs-waybill-anim">
+    <rect x="256" y="128" width="172" height="82" rx="12" fill="#ffffff" stroke="#00b894" stroke-width="2" />
+    <g fill="#1e293b">
+      <rect x="268" y="137" width="3" height="24" rx="1" />
+      <rect x="274" y="137" width="2" height="24" rx="1" />
+      <rect x="279" y="137" width="4" height="24" rx="1" />
+      <rect x="286" y="137" width="2" height="24" rx="1" />
+      <rect x="291" y="137" width="3.5" height="24" rx="1" />
+      <rect x="298" y="137" width="2" height="24" rx="1" />
+      <rect x="303" y="137" width="4" height="24" rx="1" />
+      <rect x="310" y="137" width="2.2" height="24" rx="1" />
+    </g>
+    <rect x="334" y="136" width="84" height="26" rx="7" fill="#d1fae5" />
+    <text x="376" y="147.5" text-anchor="middle" fill="#009477" font-family="Inter, sans-serif" font-size="7.2" font-weight="800">WAYBILL CREATED</text>
+    <text x="376" y="157.5" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="8.6" font-weight="800">SF-948210</text>
+    <rect x="266" y="168" width="152" height="32" rx="8" fill="#f1f5f9" />
+    <text x="274" y="181" fill="#1e293b" opacity="0.7" font-family="Inter, sans-serif" font-size="7.6" font-weight="700">AUTO-SYNCED FIELDS</text>
+    <text x="274" y="193" fill="#009477" font-family="Inter, sans-serif" font-size="8" font-weight="800">✓ Name  ✓ Phone  ✓ COD</text>
+  </g>
+
+  <rect x="256" y="218" width="172" height="36" rx="10" fill="#f1f5f9" />
+  <circle cx="270" cy="236" r="4.5" fill="#00b894" />
+  <text x="281" y="239.5" fill="#1e293b" opacity="0.75" font-family="Inter, sans-serif" font-size="8.8" font-weight="700">Zero manual entry</text>
+
+  <!-- Bottom Live Delivery Van Bar -->
+  <rect x="24" y="286" width="414" height="74" rx="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+  <line x1="56" y1="336" x2="274" y2="336" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+  <line class="cs-route-anim" x1="56" y1="336" x2="56" y2="336" stroke="url(#csExpBrandGrad)" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="56" cy="336" r="5" fill="#00b894" stroke="#1e293b" stroke-width="1.8" />
+  <circle cx="274" cy="336" r="6" fill="#10b981" stroke="#1e293b" stroke-width="1.8" />
+
+  <g class="cs-van-anim">
+    <rect x="52" y="302" width="42" height="26" rx="6" fill="#00b894" stroke="#1e293b" stroke-width="2" />
+    <rect x="58" y="311" width="24" height="5" rx="2.5" fill="#ffffff" />
+    <path d="M94 308H105C107.5 308 109.5 309.6 110.2 312L113 321V326C113 327.1 112.1 328 111 328H94V308Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+    <circle cx="65" cy="329" r="6.5" fill="#1e293b" />
+    <circle cx="65" cy="329" r="2.6" fill="#ffffff" />
+    <circle cx="101" cy="329" r="6.5" fill="#1e293b" />
+    <circle cx="101" cy="329" r="2.6" fill="#ffffff" />
+  </g>
+
+  <g class="cs-stat-pend">
+    <rect x="292" y="301" width="134" height="44" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8" />
+    <text x="359" y="317" text-anchor="middle" fill="#1e293b" opacity="0.62" font-family="Inter, sans-serif" font-size="7.5" font-weight="800">LIVE STATUS</text>
+    <text x="359" y="334" text-anchor="middle" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.2" font-weight="800">Pending Pickup</text>
+  </g>
+  <g class="cs-stat-deliv">
+    <rect x="292" y="301" width="134" height="44" rx="12" fill="#10b981" stroke="#1e293b" stroke-width="1.8" />
+    <text x="359" y="317" text-anchor="middle" fill="#ffffff" opacity="0.85" font-family="Inter, sans-serif" font-size="7.5" font-weight="800">LIVE STATUS</text>
+    <text x="359" y="334" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="9.2" font-weight="800">Delivered ✓</text>
+  </g>
+
+  <!-- Pointer Cursor -->
+  <g class="cs-cursor-anim">
+    <path d="M132 236L132 256L137.5 251L141.5 259.5L145 257.8L141 249.5L148 249.5L132 236Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+</svg>

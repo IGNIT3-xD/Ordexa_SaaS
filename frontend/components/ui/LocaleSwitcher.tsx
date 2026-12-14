@@ -35,7 +35,7 @@ export function LocaleSwitcher() {
             }
             aria-current={isActive ? "true" : undefined}
             className={cn(
-              "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+              "rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
               isActive
                 ? "bg-orange-500 text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"

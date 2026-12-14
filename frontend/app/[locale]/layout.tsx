@@ -3,7 +3,7 @@ import { Raleway, Inter, Hind_Siliguri } from "next/font/google";
 import "../globals.css";
 
 import { cn } from "@/lib/utils";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 
@@ -13,6 +13,75 @@ import QueryProvider from "@/providers/query-provider";
 import { AuthProvider } from "@/providers/auth-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_URL } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  const isBn = locale === "bn";
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("title"),
+      template: `%s | Ordexa`, // For sub-pages: <title>Pricing | Ordexa</title>
+    },
+    description: t("description"),
+    keywords: t("keywords")
+      .split(",")
+      .map((k) => k.trim()),
+
+    applicationName: "Ordexa",
+    authors: [{ name: "Ordexa" }],
+    creator: "Ordexa",
+    publisher: "Ordexa",
+
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        "en": "/en",
+        "bn": "/bn",
+        "x-default": "/en",
+      },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "Ordexa",
+      locale: isBn ? "bn_BD" : "en_US",
+      alternateLocale: isBn ? ["en_US"] : ["bn_BD"],
+      url: `/${locale}`,
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+      creator: "@ordexa",
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
+    category: "business",
+  };
+}
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,11 +103,6 @@ const hindSiliguri = Hind_Siliguri({
   variable: "--font-bangla",
   display: "swap",
 });
-
-export const metadata: Metadata = {
-  title: "Ordexa",
-  description: "",
-};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

@@ -1,5 +1,13 @@
 import { NavWithoutMenu } from '@/components/shared/NavWithoutMenu';
 import LightRays from '@/components/ui/LightRays';
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function HomeLayout({
     children,

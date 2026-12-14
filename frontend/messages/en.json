@@ -42,8 +42,8 @@
     "heading": "Everything you need to <Anim>scale</Anim>",
     "subheading": "Stop paying for 5 different tools. Ordexa gives you everything to run your fashion business from one dashboard.",
     "fraud": {
-      "title": "AI-Powered Fraud Checker",
-      "description": "Never lose money to fake COD orders again. Instantly check customer phone numbers against delivery history across Bangladesh."
+      "title": "Built-in Fraud Checker",
+      "description": "Instantly check customer phone numbers against delivery history across Bangladesh. Spot risky COD orders before you confirm them."
     },
     "courier": {
       "title": "1-Click Steadfast Booking",
@@ -1055,5 +1055,16 @@
     "next": "Next page",
     "pageNumber": "Page {page}",
     "status": "Status"
+  },
+  "Metadata": {
+    "title": "Ordexa — Social Commerce Order Management for Bangladesh",
+    "description": "Turn Facebook chats into confirmed orders. Manage inventory, prevent fake COD orders, and book Steadfast deliveries from one dashboard built for Bangladeshi clothing sellers.",
+    "keywords": "order management Bangladesh, Facebook order management, social commerce BD, clothing seller software, Steadfast integration, COD fraud checker, online order form Bangladesh, Facebook seller dashboard, Messenger automation, order tracking Bangladesh, ecommerce dashboard BD",
+    "ogTitle": "Ordexa — Sell on Facebook, Manage on Ordexa",
+    "ogDescription": "The all-in-one dashboard for Bangladeshi fashion sellers. Custom order forms, fraud checks, Steadfast booking, and automatic Messenger updates.",
+    "ogImageAlt": "Ordexa dashboard showing orders, revenue, and fraud checks"
+  },
+  "LogoTitle": {
+    "title": "Ordexa"
   }
 }

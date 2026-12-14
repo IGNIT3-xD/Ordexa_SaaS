@@ -5,7 +5,7 @@ import { PublicTracking } from "@/components/storefront/PublicTracking"
 export const instant = false
 
 export const metadata: Metadata = {
-    title: "Track your order | Ordexa",
+    title: "Track your order",
     robots: {
         index: false,
         follow: false,

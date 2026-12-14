@@ -17,7 +17,7 @@ export function ThemeToggle() {
             <button
                 type="button"
                 aria-label="Toggle theme"
-                className="flex size-9 items-center justify-center rounded-full border border-border"
+                className="flex size-9 items-center justify-center rounded-full border border-border cursor-pointer"
             >
                 <Moon size={17} />
             </button>
@@ -32,7 +32,7 @@ export function ThemeToggle() {
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
             title={`Switch to ${isDark ? "light" : "dark"} mode`}
-            className="flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+            className="cursor-pointer flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
         >
             {isDark ? <Sun size={17} /> : <Moon size={17} />}
         </button>
