@@ -1,47 +1,82 @@
-import Image from 'next/image'
-import { cn } from '@/lib/utils'
+"use client"
 
-type LogoSize = 'sm' | 'md' | 'lg'
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { useLocale } from "next-intl"
+import { useTheme } from "next-themes"
+import { cn } from "@/lib/utils"
 
-interface LogoProps {
+type LogoSize = "sm" | "md" | "lg"
+
+interface LogoIconProps {
     size?: LogoSize
     className?: string
 }
 
-const SIZE_STYLES: Record<LogoSize, { className: string; dimension: number }> = {
-    // Navbar / compact header
+interface LogoProps {
+    size?: LogoSize
+    showText?: boolean
+    className?: string
+}
+
+const SIZE_STYLES: Record<LogoSize, { iconClass: string; dimension: number; textClass: string }> = {
     sm: {
-        className: 'h-7 w-auto max-w-[132px]',
-        dimension: 28,
+        iconClass: "size-6",
+        dimension: 24,
+        textClass: "text-base md:text-lg",
     },
-    // Default header / card / auth screen
     md: {
-        className: 'h-9 w-auto max-w-[168px]',
-        dimension: 36,
+        iconClass: "size-8",
+        dimension: 32,
+        textClass: "text-lg md:text-xl",
     },
-    // Hero / splash / brand showcase
     lg: {
-        className: 'h-12 w-auto max-w-[220px]',
-        dimension: 48,
+        iconClass: "size-10",
+        dimension: 40,
+        textClass: "text-xl md:text-2xl",
     },
 }
 
-const Logo = ({ size = 'md', className }: LogoProps) => {
+export const LogoIcon = ({ size = "md", className }: LogoIconProps) => {
     const current = SIZE_STYLES[size]
 
     return (
         <Image
-            src="/logo.webp"
+            src="/logo.svg"
             alt="Ordexa logo"
             width={current.dimension}
             height={current.dimension}
             className={cn(
-                'shrink-0 select-none object-contain',
-                current.className,
+                "shrink-0 select-none object-contain",
+                current.iconClass,
                 className
             )}
             priority
         />
+    )
+}
+
+const Logo = ({ size = "md", showText = true, className }: LogoProps) => {
+    const locale = useLocale()
+    const current = SIZE_STYLES[size]
+
+    return (
+        <Link
+            href={`/${locale}`}
+            aria-label="Go to homepage"
+            className={cn(
+                "inline-flex items-center gap-2 text-foreground transition-opacity hover:opacity-90",
+                className
+            )}
+        >
+            <LogoIcon size={size} />
+            {showText ? (
+                <span className={cn("font-raleway font-semibold", current.textClass)}>
+                    Ordexa
+                </span>
+            ) : null}
+        </Link>
     )
 }
 

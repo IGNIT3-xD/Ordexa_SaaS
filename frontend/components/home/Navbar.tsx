@@ -59,13 +59,7 @@ export function Navbar() {
         >
             <nav className="mx-auto flex w-full main-layout items-center justify-between">
                 {/* Logo */}
-                <Link
-                    href={`/${locale}`}
-                    aria-label="Go to homepage"
-                    className="flex items-center gap-2 text-foreground"
-                >
-                    <Logo />
-                </Link>
+                <Logo showText size="md" />
 
                 {/* Desktop Navigation */}
                 <div className="hidden md:flex items-center justify-center shadow-2xs rounded-full">
