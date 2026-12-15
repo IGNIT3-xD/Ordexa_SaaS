@@ -21,8 +21,10 @@ const accessTokenOptions = {
 const refreshTokenOptions = {
     ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    // Sent to /refresh and /logout (logout needs it to revoke the session)
-    path: "/api/auth",
+    // Path "/" so the frontend middleware can see the refresh cookie on page
+    // navigations (not just /api/auth calls) and let expired-access sessions
+    // through to silent-refresh instead of bouncing to login at 15 minutes.
+    path: "/",
 };
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
@@ -69,9 +71,9 @@ export const logout = asyncHandler(async (req: Request, res: Response) => {
 
     await AuthService.logout(refreshToken);
 
-    // Clear the cookies
-    res.clearCookie("accessToken");
-    res.clearCookie("refreshToken", { path: "/api/auth" });
+    // Clear the cookies (paths must match how they were set)
+    res.clearCookie("accessToken", { path: "/" });
+    res.clearCookie("refreshToken", { path: "/" });
 
     res.json({ message: "Logged out successfully" });
 });
@@ -83,13 +85,22 @@ export const refresh = asyncHandler(async (req: Request, res: Response) => {
         throw new ApiError(401, "No refresh token provided");
     }
 
-    const result = await AuthService.refresh(refreshToken);
+    try {
+        const result = await AuthService.refresh(refreshToken);
 
-    // Set new cookies
-    res.cookie("accessToken", result.newAccessToken, accessTokenOptions);
-    res.cookie("refreshToken", result.newRefreshToken, refreshTokenOptions);
+        // Set new cookies
+        res.cookie("accessToken", result.newAccessToken, accessTokenOptions);
+        res.cookie("refreshToken", result.newRefreshToken, refreshTokenOptions);
 
-    res.json({ message: "Token refreshed" });
+        res.json({ message: "Token refreshed" });
+    } catch (error) {
+        // Dead session (expired/revoked/rotated): clear both cookies so the
+        // frontend middleware stops treating this browser as logged in —
+        // otherwise it bounces forever between dashboard and login.
+        res.clearCookie("accessToken", { path: "/" });
+        res.clearCookie("refreshToken", { path: "/" });
+        throw error;
+    }
 });
 
 export const forgotPassword = asyncHandler(async (req: Request, res: Response) => {

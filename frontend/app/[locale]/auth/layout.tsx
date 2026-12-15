@@ -1,4 +1,5 @@
 import { NavWithoutMenu } from '@/components/shared/NavWithoutMenu';
+import { AuthGuard } from '@/components/auth/AuthGuard';
 import LightRays from '@/components/ui/LightRays';
 import type { Metadata } from "next";
 
@@ -46,7 +47,7 @@ export default function HomeLayout({
 
             <div className="relative z-10">
                 <NavWithoutMenu />
-                {children}
+                <AuthGuard>{children}</AuthGuard>
             </div>
         </div>
     );

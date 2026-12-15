@@ -62,10 +62,11 @@ api.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config;
 
-        // Skip refresh logic for auth endpoints and /my-profile.
-        // These endpoints return 401 for legitimate "not logged in" reasons,
-        // not because a valid session expired. Refreshing here would cause the
-        // app to bounce every logged-out visitor to /login on first load.
+        // Skip refresh logic for auth endpoints only. /my-profile IS included
+        // so an expired access token can silently refresh on load (it returns
+        // 401 for both "logged out" and "token expired" — the refresh attempt
+        // distinguishes them, and the protected-path redirect below keeps
+        // logged-out visitors on public pages from bouncing to login).
         const skipRefresh = [
             "/auth/login",
             "/auth/register",
@@ -74,8 +75,7 @@ api.interceptors.response.use(
             "/auth/verify-email",
             "/auth/forgot-password",
             "/auth/verify-reset-code",
-            "/auth/reset-password",
-            "/my-profile"
+            "/auth/reset-password"
         ].some((url) => originalRequest.url?.includes(url));
 
         if (skipRefresh) {
@@ -101,14 +101,17 @@ api.interceptors.response.use(
             } catch (refreshError) {
                 processQueue(refreshError);
 
-                // Only redirect if we're NOT already on the login/register page
+                // Only redirect from protected pages. On public pages a failed
+                // refresh just means "logged out" — stay put and let the UI
+                // render its logged-out state.
                 if (typeof window !== "undefined") {
                     const { pathname } = window.location;
-                    const isOnAuthPage =
-                        pathname.includes("/login") ||
-                        pathname.includes("/register");
+                    const isProtectedPath =
+                        pathname.includes("/dashboard") ||
+                        pathname.includes("/onboarding") ||
+                        pathname.includes("/profile");
 
-                    if (!isOnAuthPage) {
+                    if (isProtectedPath) {
                         const segment = pathname.split("/").filter(Boolean)[0];
                         const locale =
                             segment === "bn" || segment === "en" ? segment : "en";
