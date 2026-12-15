@@ -24,7 +24,7 @@ export default function HomeLayout({
                     tilt={0}
                     raySharpness={0.5}
                     atmosphere={1}
-                    intensity={1}
+                    intensity={0.8}
                     fadeDistance={1}
                     saturation={1}
                     noiseAmount={0}
@@ -32,7 +32,7 @@ export default function HomeLayout({
                     pulsating={false}
                     cursorShadow
                     clickPulse
-                    intro
+                    intro={false}
                     lightMode={false}
                 />
             </div>

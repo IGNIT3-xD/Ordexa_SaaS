@@ -1,35 +1,22 @@
 "use client"
-import { useTranslations } from "next-intl";
-import {
-    AiSecurity01Icon,
-    BoxesIcon,
-    BubbleChatDoneIcon,
-    DeliveryTracking01Icon,
-} from "@hugeicons/core-free-icons";
-import ReflectiveCard from "../ui/ReflectiveCard";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+
+import { useTranslations } from "next-intl"
+
+import { NotchedProjectCard } from "@/components/shared/NotchedProjectCard"
 
 const FEATURES = [
-    { key: "fraud", icon: AiSecurity01Icon },
-    { key: "courier", icon: DeliveryTracking01Icon },
-    { key: "messenger", icon: BubbleChatDoneIcon },
-    { key: "inventory", icon: BoxesIcon },
-] as const;
+    { key: "fraud", image: "/fraudguard.svg" },
+    { key: "courier", image: "/steadfast-booking.svg" },
+    { key: "messenger", image: "/automated-messenger-update.svg" },
+    { key: "inventory", image: "/real-time-inventory.svg" },
+] as const
 
 export const Features = () => {
-    const t = useTranslations("Features");
-    const { resolvedTheme } = useTheme()
-
-    const [mounted, setMounted] = useState(false)
-
-    useEffect(() => setMounted(true), [])
-
-    const isDark = mounted ? resolvedTheme === "dark" : true;
+    const t = useTranslations("Features")
 
     return (
-        <section className="main-layout pt-4 pb-8 md:pb-12">
-            <div className="text-center mb-12">
+        <section id="features" className="main-layout scroll-mt-24 pt-4 pb-8 md:pb-12">
+            <div className="mb-12 text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
                         Anim: (chunks) => (
@@ -39,38 +26,24 @@ export const Features = () => {
                         ),
                     })}
                 </h2>
-                <p className="para-color para">
-                    {t('subheading')}
-                </p>
+                <p className="para-color para">{t("subheading")}</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {FEATURES.map(({ key, icon }) => (
-                    <ReflectiveCard
-                        key={key}
-                        name={t(`${key}.title`)}
-                        role={t(`${key}.description`)}
-                        icon={icon}
-                        webcam={false}
-                        tint={isDark ? "#322F3C" : "#ffffff"}
-                        metalness={0.6}
-                        roughness={0.3}
-                        blurStrength={6}
-                        shine={1}
-                        glare={0.5}
-                        grayscale={0}
-                        warp={0.6}
-                        warpScale={1}
-                        bevel={2}
-                        tiltStrength={12}
-                        radius={26}
-                        width="100%"
-                        height={280}
-                        enableTilt
-                        intro={false}
-                        theme={isDark ? "dark" : "light"}
-                    />
-                ))}
+            <div className="main-layout grid gap-x-5 gap-y-12 md:grid-cols-2 lg:gap-x-8 xl:grid-cols-4">
+                {FEATURES.map(({ key, image }) => {
+                    const title = t(`${key}.title`)
+
+                    return (
+                        <NotchedProjectCard
+                            key={key}
+                            title={title}
+                            description={t(`${key}.description`)}
+                            image={image}
+                            imageAlt={title}
+                            accent="#FF6900"
+                        />
+                    )
+                })}
             </div>
         </section>
     )
