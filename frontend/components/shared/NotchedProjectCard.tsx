@@ -20,8 +20,6 @@ export interface NotchedProjectCardProps {
     /** a dark wash between the cover and the screen, 0 to 1 */
     dim?: number;
     monochrome?: boolean;
-    /** the colour behind the card; the notch is painted in it */
-    surface?: string;
     /** the arrow disc's fill on hover (any CSS colour); defaults to the theme's primary */
     accent?: string;
     /** the arrow's colour on that fill; pick one that contrasts with `accent` */
@@ -30,8 +28,7 @@ export interface NotchedProjectCardProps {
 }
 
 const DISC = 64; // the arrow disc, px
-const BLOCK = 80; // the notch block, px (radius = BLOCK - DISC / 2)
-const FILLET = 28; // the curve where the cut meets the cover's edges, px
+const NOTCH = DISC / 2 + 8; // the rounded bite around the disc, px
 
 export function NotchedProjectCard({
     href,
@@ -44,7 +41,6 @@ export function NotchedProjectCard({
     screen,
     dim = screen ? 0.45 : 0,
     monochrome = false,
-    surface = "var(--color-background)",
     accent,
     accentForeground = "#0a0a0a",
     className,
@@ -53,11 +49,19 @@ export function NotchedProjectCard({
         ? "grayscale transition-[filter,scale] duration-500 group-hover:grayscale-0 group-focus-visible:grayscale-0"
         : "transition-[scale] duration-500";
 
+    const notchMask = `radial-gradient(circle ${NOTCH}px at calc(100% - ${DISC / 2}px) calc(100% - ${DISC / 2}px), transparent ${NOTCH - 0.5}px, #000 ${NOTCH}px)`;
+
     const content = (
         <>
             <div className="relative">
                 {/* the cover */}
-                <div className="relative aspect-4/3 overflow-hidden rounded-[24px] bg-muted shadow-lg">
+                <div
+                    className="relative aspect-4/3 overflow-hidden rounded-[24px] bg-white/40 dark:bg-white/5 shadow-lg"
+                    style={{
+                        WebkitMaskImage: notchMask,
+                        maskImage: notchMask,
+                    }}
+                >
                     {image ? (
                         <img
                             src={image}
@@ -95,35 +99,6 @@ export function NotchedProjectCard({
                         </div>
                     )}
                 </div>
-
-                {/* the notch: a block with a concave corner, and a fillet at each
-            end where the cut meets the cover's right and bottom edges */}
-                <div
-                    aria-hidden
-                    className="absolute bottom-0 right-0"
-                    style={{
-                        width: BLOCK,
-                        height: BLOCK,
-                        borderTopLeftRadius: BLOCK - DISC / 2,
-                        background: surface,
-                    }}
-                />
-                {[
-                    { bottom: BLOCK, right: 0 },
-                    { bottom: 0, right: BLOCK },
-                ].map((pos, i) => (
-                    <div
-                        key={i}
-                        aria-hidden
-                        className="absolute"
-                        style={{
-                            ...pos,
-                            width: FILLET,
-                            height: FILLET,
-                            background: `radial-gradient(circle at top left, transparent ${FILLET - 0.5}px, ${surface} ${FILLET}px)`,
-                        }}
-                    />
-                ))}
 
                 {/* the arrow, nested in the notch */}
                 <span

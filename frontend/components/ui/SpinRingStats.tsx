@@ -413,44 +413,6 @@ export function SpinRingStats({
                     ))}
                 </div>
             </div>
-
-            {/* <div className="mx-auto mt-8 flex max-w-300 items-center justify-between gap-6 md:mt-10">
-                <p className="text-[14px]" aria-live="polite">
-                    <span className="tabular-nums" style={{ color: MUTED }}>
-                        {String(front + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-                    </span>
-                    <span className="ml-4">
-                        {stat.title.replace("\n", " ")}, {stat.value}
-                        {stat.unit ? ` ${stat.unit}` : ""}
-                    </span>
-                </p>
-                <div className="flex gap-2">
-                    <button
-                        type="button"
-                        className="srs-btn"
-                        aria-label="Previous figure"
-                        onClick={() => step(-1)}
-                        style={{ "--to": "-140%", "--from": "140%" } as CSSProperties}
-                    >
-                        <span className="srs-track" aria-hidden>
-                            <ArrowLeft className="srs-a h-4 w-4" strokeWidth={1.8} />
-                            <ArrowLeft className="srs-b h-4 w-4" strokeWidth={1.8} />
-                        </span>
-                    </button>
-                    <button
-                        type="button"
-                        className="srs-btn"
-                        aria-label="Next figure"
-                        onClick={() => step(1)}
-                        style={{ "--to": "140%", "--from": "-140%" } as CSSProperties}
-                    >
-                        <span className="srs-track" aria-hidden>
-                            <ArrowRight className="srs-a h-4 w-4" strokeWidth={1.8} />
-                            <ArrowRight className="srs-b h-4 w-4" strokeWidth={1.8} />
-                        </span>
-                    </button>
-                </div>
-            </div> */}
         </section>
     );
 }
