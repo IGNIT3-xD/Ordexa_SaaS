@@ -158,12 +158,12 @@ export function Navbar() {
                         color="#FF6900"
                         size="sm"
                         frame
-                        particleCount={15}
-                        spread={56}
-                        animationTime={600}
+                        particleCount={1}
+                        spread={0}
+                        animationTime={300}
                         timeVariance={300}
-                        gooeyness={0.5}
-                        wobble={0.5}
+                        gooeyness={0}
+                        wobble={0}
                         hoverEffect
                     />
                 </div>

@@ -93,6 +93,11 @@
       "location": "Rajshahi"
     }
   },
+  "NotFound": {
+    "heading": "Page not found",
+    "message": "The page you're looking for doesn't exist or may have been moved.",
+    "home": "Back to home"
+  },
   "Pricing": {
     "heading": "Simple, transparent <Anim>pricing</Anim>",
     "subheading": "Start for free, upgrade when you're ready to scale. No hidden fees.",
