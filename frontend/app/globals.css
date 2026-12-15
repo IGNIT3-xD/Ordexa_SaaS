@@ -157,7 +157,7 @@
     @apply text-xl md:text-3xl lg:text-4xl font-raleway font-medium
   }
 
-  .para{
+  .para {
     @apply font-light text-sm md:text-[16px] max-w-2xl mx-auto
   }
 
@@ -294,4 +294,26 @@ html[lang="bn"] a {
   .animate-marquee-ltr {
     animation-play-state: paused;
   }
+}
+
+.folder-paper-vars {
+  /* ── Light mode: frosted paper over the warm LightRays ── */
+  --folder-paper-bg: rgb(255, 255, 255);
+  --folder-paper-border: rgb(23 23 23 / 0.06);
+  --folder-paper-blur: blur(16px) saturate(1.4);
+  --folder-paper-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --folder-paper-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px -12px rgb(0 0 0 / 0.10);
+}
+
+.dark .folder-paper-vars {
+  /* ── Dark mode: dark glass, subtle top edge catching light ── */
+  --folder-paper-bg: rgb(18 18 21 / 0.85);
+  --folder-paper-border: rgb(255 255 255 / 0.08);
+  --folder-paper-blur: blur(16px) saturate(1.2);
+  --folder-paper-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --folder-paper-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 8px 24px -12px rgb(0 0 0 / 0.5);
 }
