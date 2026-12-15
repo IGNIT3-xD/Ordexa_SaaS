@@ -39,9 +39,8 @@ function TestimonialPaper({
                 ★★★★★
             </div>
 
-            <p
+            <p className="text-[#1a1a1b] dark:text-[#F5F5F0]"
                 style={{
-                    color: "#404040",
                     fontSize: "calc(6.9px * var(--folder-scale))",
                     lineHeight: 1.45,
                     margin: 0,
@@ -57,9 +56,8 @@ function TestimonialPaper({
                     paddingTop: "calc(6px * var(--folder-scale))",
                 }}
             >
-                <p
+                <p className="text-[#1a1a1b] dark:text-[#F5F5F0] font-raleway font-semibold"
                     style={{
-                        color: "#171717",
                         fontSize: "calc(7.8px * var(--folder-scale))",
                         fontWeight: 600,
                         lineHeight: 1.25,
@@ -68,9 +66,8 @@ function TestimonialPaper({
                 >
                     {name}
                 </p>
-                <p
+                <p className="text-[#1a1a1b] dark:text-[#F5F5F0]"
                     style={{
-                        color: "#737373",
                         fontSize: "calc(6.4px * var(--folder-scale))",
                         lineHeight: 1.3,
                         margin: "calc(2px * var(--folder-scale)) 0 0",
@@ -137,7 +134,7 @@ export const Testimonials = () => {
                     color="#f97316"
                     paperColor="#FFF"
                     tabPosition="center"
-                    openOn="click"
+                    openOn="hover"
                     size={folderSize}
                     tilt={0.5}
                     speed={1}
@@ -146,8 +143,9 @@ export const Testimonials = () => {
                     intro
                     draggable
                     zoomOnClick
-                    defaultOpen
+                    defaultOpen={false}
                     theme={resolvedTheme === "light" ? "light" : "dark"}
+                    className="folder-paper-vars"
                 />
             </div>
         </section>

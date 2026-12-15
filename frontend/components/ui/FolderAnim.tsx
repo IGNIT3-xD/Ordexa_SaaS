@@ -2383,7 +2383,10 @@ const Folder = ({
                                 width: 'var(--folder-doc-w)',
                                 height: 'var(--folder-doc-h)',
                                 borderRadius: 'calc(7px * var(--folder-scale))',
-                                background: 'var(--folder-paper)',
+                                background: 'var(--folder-paper-bg, var(--folder-paper))',
+                                border: '1px solid var(--folder-paper-border, transparent)',
+                                WebkitBackdropFilter: 'var(--folder-paper-blur, none)',
+                                backdropFilter: 'var(--folder-paper-blur, none)',
                                 boxShadow: PAPER_SHADOW,
                                 cursor: draggable ? 'grab' : isOpen ? 'pointer' : undefined,
                                 touchAction: draggable ? 'none' : undefined
