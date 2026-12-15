@@ -79,7 +79,7 @@ export const Pricing = () => {
                         onClick={() => setIsYearly(false)}
                         aria-pressed={!isYearly}
                         className={cn(
-                            "rounded-full px-4 py-1.5 font-raleway text-sm font-medium transition",
+                            "cursor-pointer rounded-full px-4 py-1.5 font-raleway text-sm font-medium transition",
                             !isYearly
                                 ? "bg-orange-500 text-white shadow-sm"
                                 : "text-color hover:opacity-75"
@@ -92,7 +92,7 @@ export const Pricing = () => {
                         onClick={() => setIsYearly(true)}
                         aria-pressed={isYearly}
                         className={cn(
-                            "flex items-center gap-1.5 rounded-full px-4 py-1.5 font-raleway text-sm font-medium transition",
+                            "cursor-pointer flex items-center gap-1.5 rounded-full px-4 py-1.5 font-raleway text-sm font-medium transition",
                             isYearly
                                 ? "bg-orange-500 text-white shadow-sm"
                                 : "text-color hover:opacity-75"
