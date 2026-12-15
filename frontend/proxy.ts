@@ -8,8 +8,12 @@ const intlMiddleware = createMiddleware(routing);
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Check for the presence of the auth cookie
-  const hasAuthCookie = request.cookies.has("accessToken");
+  // 1. Check for the refresh cookie. The access token (and its cookie) only
+  // lives 15 minutes, so gating on it would bounce every session to login on
+  // the first post-expiry navigation — before the client can silent-refresh.
+  // The httpOnly refresh cookie (7 days) is the session signal; the backend
+  // still verifies the JWT on every API call.
+  const hasRefreshCookie = request.cookies.has("refreshToken");
 
   // 2. Define which paths require authentication
   const isProtectedPath =
@@ -38,22 +42,31 @@ export default function proxy(request: NextRequest) {
   const locale = hasLocale ? segment : routing.defaultLocale;
 
   // 5. Authentication Guard Logic
-  if (isProtectedPath && !hasAuthCookie && !isOAuthReturn) {
-    // If trying to access dashboard without auth, redirect to login
+  if (isProtectedPath && !hasRefreshCookie && !isOAuthReturn) {
+    // If trying to access dashboard without a session, redirect to login
     return NextResponse.redirect(
       new URL(`/${locale}/auth/login`, request.url)
     );
   }
 
-  if (isAuthPath && hasAuthCookie) {
+  if (isAuthPath && hasRefreshCookie) {
     // If trying to access login/register while already logged in, redirect to dashboard
     return NextResponse.redirect(
       new URL(`/${locale}/dashboard`, request.url)
     );
   }
 
-  // 6. Let next-intl handle the locale routing for all other paths
-  return intlMiddleware(request);
+  // 6. Let next-intl handle the locale routing for all other paths.
+  // Auth pages must never be cached/restored from bfcache, otherwise the
+  // browser Back button can resurrect a stale login page after sign-in.
+  const response = intlMiddleware(request);
+  if (isAuthPath) {
+    response.headers.set(
+      "Cache-Control",
+      "private, no-cache, no-store, max-age=0"
+    );
+  }
+  return response;
 }
 
 export const config = {

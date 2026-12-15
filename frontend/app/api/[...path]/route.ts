@@ -21,7 +21,20 @@ async function forward(
 ) {
   const { path } = await ctx.params;
 
-  const target = new URL(`${API_URL}/${path.join("/")}`);
+  let target: URL;
+  try {
+    target = new URL(`${API_URL}/${path.join("/")}`);
+  } catch (error) {
+    console.error(`[api-proxy] Invalid API_URL "${API_URL}":`, error);
+    return NextResponse.json(
+      {
+        status: "error",
+        message:
+          "Upstream API unavailable. Check that API_URL is configured correctly.",
+      },
+      { status: 502 }
+    );
+  }
   request.nextUrl.searchParams.forEach((value, key) => {
     target.searchParams.append(key, value);
   });
@@ -37,12 +50,28 @@ async function forward(
   const method = request.method;
   const hasBody = method !== "GET" && method !== "HEAD";
 
-  const upstream = await fetch(target, {
-    method,
-    headers,
-    body: hasBody ? await request.arrayBuffer() : undefined,
-    redirect: "manual",
-  });
+  let upstream: Response;
+  try {
+    upstream = await fetch(target, {
+      method,
+      headers,
+      body: hasBody ? await request.arrayBuffer() : undefined,
+      redirect: "manual",
+    });
+  } catch (error) {
+    console.error(
+      `[api-proxy] Failed to reach upstream ${target.origin} for ${method} /${path.join("/")}:`,
+      error
+    );
+    return NextResponse.json(
+      {
+        status: "error",
+        message:
+          "Upstream API unavailable. Check that API_URL is configured correctly.",
+      },
+      { status: 502 }
+    );
+  }
 
   const responseHeaders = new Headers();
   upstream.headers.forEach((value, key) => {

@@ -36,7 +36,7 @@ export function createApp() {
     app.use(express.urlencoded({ extended: true }));
     app.use(cookieParser())
     app.use(cors({
-        origin: env.FRONTEND_URL || "http://localhost:3000",
+        origin: env.FRONTEND_URL || "https://ordexa-saas.vercel.app" || "http://localhost:3000",
         credentials: true,
     }));
 

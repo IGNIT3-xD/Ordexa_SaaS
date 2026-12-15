@@ -134,7 +134,7 @@ export const Testimonials = () => {
                     color="#f97316"
                     paperColor="#FFF"
                     tabPosition="center"
-                    openOn="hover"
+                    openOn="click"
                     size={folderSize}
                     tilt={0.5}
                     speed={1}
