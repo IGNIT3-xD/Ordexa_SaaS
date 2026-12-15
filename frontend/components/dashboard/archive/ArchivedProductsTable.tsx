@@ -18,6 +18,16 @@ import {
     type ProductListItem,
 } from "@/hooks/useProducts"
 
+const DESCRIPTION_PREVIEW_LIMIT = 25
+
+function formatDescriptionPreview(text: string, maxLength = DESCRIPTION_PREVIEW_LIMIT): string {
+    const trimmed = text.trim()
+    if (trimmed.length <= maxLength) {
+        return trimmed
+    }
+    return `${trimmed.slice(0, maxLength).trimEnd()}...`
+}
+
 export function ArchivedProductsTable({
     products,
     details,
@@ -60,6 +70,9 @@ export function ArchivedProductsTable({
                         const primary =
                             product.images.find((image) => image.isPrimary) ?? product.images[0]
 
+                        const rawDescription = product.description || t("noDescription")
+                        const descriptionPreview = formatDescriptionPreview(rawDescription)
+
                         return (
                             <TableRow key={product.id}>
                                 <TableCell>
@@ -79,8 +92,11 @@ export function ArchivedProductsTable({
                                         </div>
                                         <div className="min-w-0">
                                             <p className="truncate font-medium">{product.name}</p>
-                                            <p className="truncate text-xs text-muted-foreground">
-                                                {product.description || t("noDescription")}
+                                            <p
+                                                title={rawDescription}
+                                                className="line-clamp-1 text-xs text-muted-foreground"
+                                            >
+                                                {descriptionPreview}
                                             </p>
                                         </div>
                                     </div>

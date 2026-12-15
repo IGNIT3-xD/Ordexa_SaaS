@@ -23,6 +23,15 @@ import {
 import { type ProductListItem } from "@/hooks/useProducts"
 
 const LOW_STOCK_THRESHOLD = 5
+const DESCRIPTION_PREVIEW_LIMIT = 25
+
+function formatDescriptionPreview(text: string, maxLength = DESCRIPTION_PREVIEW_LIMIT): string {
+    const trimmed = text.trim()
+    if (trimmed.length <= maxLength) {
+        return trimmed
+    }
+    return `${trimmed.slice(0, maxLength).trimEnd()}...`
+}
 
 function StatusBadge({ status }: { status: ProductListItem["status"] }) {
     const t = useTranslations("Products")
@@ -76,6 +85,8 @@ export function ProductsTable({
                         const lowStock = product.variants.some(
                             (variant) => variant.stock <= LOW_STOCK_THRESHOLD
                         )
+                        const rawDescription = product.description || t("noDescription")
+                        const descriptionPreview = formatDescriptionPreview(rawDescription)
 
                         return (
                             <TableRow key={product.id}>
@@ -98,10 +109,14 @@ export function ProductsTable({
                                                 <Package className="size-5 text-muted-foreground" />
                                             )}
                                         </div>
+
                                         <div className="min-w-0">
                                             <p className="truncate font-medium">{product.name}</p>
-                                            <p className="line-clamp-1 text-xs text-muted-foreground">
-                                                {product.description || t("noDescription")}
+                                            <p
+                                                title={rawDescription}
+                                                className="line-clamp-1 text-xs text-muted-foreground"
+                                            >
+                                                {descriptionPreview}
                                             </p>
                                         </div>
                                     </button>
