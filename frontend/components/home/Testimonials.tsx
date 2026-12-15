@@ -1,44 +1,117 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
-import { TiltCard } from "@/components/motion/tilt-card"
-import { ProgressiveBlur } from '@/components/ui/Marquee'
+import { useTheme } from "next-themes"
+import Folder, { type FolderItem } from "@/components/ui/FolderAnim"
 
 const TESTIMONIAL_KEYS = ["t1", "t2", "t3", "t4", "t5"] as const
 
+function TestimonialPaper({
+    quote,
+    name,
+    brand,
+    location,
+}: {
+    quote: string
+    name: string
+    brand: string
+    location: string
+}) {
+    return (
+        <div
+            className="box-border flex h-full flex-col"
+            style={{
+                gap: "calc(5px * var(--folder-scale))",
+                padding:
+                    "calc(10px * var(--folder-scale)) calc(11px * var(--folder-scale))",
+            }}
+        >
+            <div
+                aria-label="5 out of 5 stars"
+                style={{
+                    color: "#f97316",
+                    fontSize: "calc(8.5px * var(--folder-scale))",
+                    letterSpacing: "calc(1.5px * var(--folder-scale))",
+                    lineHeight: 1,
+                }}
+            >
+                ★★★★★
+            </div>
+
+            <p
+                style={{
+                    color: "#404040",
+                    fontSize: "calc(6.9px * var(--folder-scale))",
+                    lineHeight: 1.45,
+                    margin: 0,
+                }}
+            >
+                &ldquo;{quote}&rdquo;
+            </p>
+
+            <div
+                style={{
+                    borderTop: "1px solid rgb(23 23 23 / 0.12)",
+                    marginTop: "auto",
+                    paddingTop: "calc(6px * var(--folder-scale))",
+                }}
+            >
+                <p
+                    style={{
+                        color: "#171717",
+                        fontSize: "calc(7.8px * var(--folder-scale))",
+                        fontWeight: 600,
+                        lineHeight: 1.25,
+                        margin: 0,
+                    }}
+                >
+                    {name}
+                </p>
+                <p
+                    style={{
+                        color: "#737373",
+                        fontSize: "calc(6.4px * var(--folder-scale))",
+                        lineHeight: 1.3,
+                        margin: "calc(2px * var(--folder-scale)) 0 0",
+                    }}
+                >
+                    {brand} · {location}
+                </p>
+            </div>
+        </div>
+    )
+}
+
 export const Testimonials = () => {
     const t = useTranslations("Testimonials")
+    const { resolvedTheme } = useTheme()
+    const [folderSize, setFolderSize] = useState(1.35)
 
-    const cards = TESTIMONIAL_KEYS.map(key => (
-        <TiltCard
-            key={key}
-            className="w-75 shrink-0 rounded-2xl border border-white/15 bg-white/10 p-6 shadow-[0_8px_32px_-16px_rgb(0_0_0/0.35)] backdrop-blur-md backdrop-saturate-150 ring-1 ring-white/20 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent md:w-85 dark:border-white/5 dark:bg-background/30 dark:ring-white/5"
-        >
-            <div className="flex h-full min-h-65 flex-col">
-                <div className="mb-3 flex gap-0.5" aria-label="5 out of 5 stars">
-                    {[0, 1, 2, 3, 4].map(star => (
-                        <span key={star} className="text-sm text-orange-500" aria-hidden="true">★</span>
-                    ))}
-                </div>
+    useEffect(() => {
+        const update = () => {
+            setFolderSize(Math.min(1.85, Math.max(0.68, window.innerWidth / 740)))
+        }
 
-                <p className="flex-1 text-sm leading-relaxed para-color">
-                    &ldquo;{t(`${key}.quote`)}&rdquo;
-                </p>
+        update()
+        window.addEventListener("resize", update)
+        return () => window.removeEventListener("resize", update)
+    }, [])
 
-                <div className="mt-5 border-t border-border/50 pt-4 dark:border-white/10">
-                    <p className="font-raleway text-sm md:text-lg font-medium text-color">
-                        {t(`${key}.name`)}
-                    </p>
-                    <p className="mt-0.5 text-xs para-color">
-                        {t(`${key}.brand`)} · {t(`${key}.location`)}
-                    </p>
-                </div>
-            </div>
-        </TiltCard>
-    ))
+    const items: FolderItem[] = TESTIMONIAL_KEYS.map(key => ({
+        title: t(`${key}.name`),
+        content: (
+            <TestimonialPaper
+                quote={t(`${key}.quote`)}
+                name={t(`${key}.name`)}
+                brand={t(`${key}.brand`)}
+                location={t(`${key}.location`)}
+            />
+        ),
+    }))
 
     return (
-        <section id="testimonials" className="overflow-hidden py-8 md:py-12 scroll-mt-24">
+        <section id="testimonials" className="overflow-x-clip py-8 md:py-12 scroll-mt-24">
             <div className="text-center">
                 <h2 className="heading text-color mb-4">
                     {t.rich("heading", {
@@ -54,28 +127,27 @@ export const Testimonials = () => {
                 </p>
             </div>
 
-            <div className="group relative mt-12">
-                <div
-                    className="animate-marquee-ltr"
-                    style={{ "--marquee-duration": "55s" } as React.CSSProperties}
-                >
-                    <div className="flex shrink-0 gap-6 pr-6">
-                        {cards}
-                    </div>
-                    <div className="flex shrink-0 gap-6 pr-6" aria-hidden="true">
-                        {cards}
-                    </div>
-                </div>
-
-                <ProgressiveBlur
-                    direction="left"
-                    blurIntensity={1}
-                    className="pointer-events-none absolute top-0 left-0 z-10 h-full w-24 md:w-30"
-                />
-                <ProgressiveBlur
-                    direction="right"
-                    blurIntensity={1}
-                    className="pointer-events-none absolute top-0 right-0 z-10 h-full w-24 md:w-30"
+            <div className="mt-24 flex justify-center px-4 pb-6">
+                <Folder
+                    label={t("folderLabel")}
+                    items={items}
+                    mode="flap"
+                    variant="glass"
+                    layout="spread"
+                    color="#f97316"
+                    paperColor="#FFF"
+                    tabPosition="center"
+                    openOn="click"
+                    size={folderSize}
+                    tilt={0.5}
+                    speed={1}
+                    bounce={0.4}
+                    peek
+                    intro
+                    draggable
+                    zoomOnClick
+                    defaultOpen
+                    theme={resolvedTheme === "light" ? "light" : "dark"}
                 />
             </div>
         </section>
