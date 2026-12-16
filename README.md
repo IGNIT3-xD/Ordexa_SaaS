@@ -119,7 +119,7 @@ Create the environment files first: `frontend/.env.local` (API base URL, keys) a
 
 | Landing page | Dashboard |
 | --- | --- |
-| ![Landing page](frontend/public/home.png) | ![Seller dashboard](frontend/public/dashboard.png) |
+| ![Landing page](frontend/public/Home.png) | ![Seller dashboard](frontend/public/dashboard.png) |
 
 | Order form | Profile |
 | --- | --- |

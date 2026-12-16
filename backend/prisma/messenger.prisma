@@ -1,0 +1,17 @@
+model MessengerContact {
+    id            String   @id @default(uuid())
+    businessId    String
+    pageId        String
+    psid          String
+    name          String?
+    lastMessage   String?
+    lastMessageAt DateTime @default(now())
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
+
+    business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+    @@unique([businessId, psid])
+    @@index([businessId, lastMessageAt])
+    @@map("messenger_contacts")
+}

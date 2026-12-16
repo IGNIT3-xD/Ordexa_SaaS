@@ -577,7 +577,22 @@
     "metaPageNameLabel": "সংযুক্ত পেজ",
     "metaPageIdLabel": "পেজ আইডি",
     "metaConnectedAtLabel": "সংযুক্ত হয়েছে",
-    "metaNotConnectedDesc": "এখনো কোনো ফেসবুক পেজ সংযুক্ত হয়নি।"
+    "metaNotConnectedDesc": "এখনো কোনো ফেসবুক পেজ সংযুক্ত হয়নি।",
+    "sendViaMessenger": "মেসেঞ্জারে পাঠান",
+    "messengerDialogTitle": "অর্ডার লিংক পাঠান",
+    "messengerDialogDesc": "যে গ্রাহকের সাথে চ্যাট করছেন তাকে বাছুন। মেসেঞ্জারে তিনি একটি ব্যক্তিগত অর্ডার লিংক পাবেন।",
+    "messengerSearchPlaceholder": "নাম বা PSID দিয়ে খুঁজুন",
+    "messengerLoading": "গ্রাহক লোড হচ্ছে...",
+    "messengerLoadError": "মেসেঞ্জার গ্রাহক লোড করা যায়নি।",
+    "messengerRetry": "আবার চেষ্টা করুন",
+    "messengerNoContacts": "এখনো কোনো মেসেঞ্জার গ্রাহক নেই",
+    "messengerNoContactsDesc": "যারা আপনার ফেসবুক পেজে মেসেজ পাঠাবেন তারা স্বয়ংক্রিয়ভাবে এখানে দেখা যাবেন।",
+    "messengerNoMatch": "খোঁজার সাথে কোনো গ্রাহক মেলে না।",
+    "messengerUnknownCustomer": "মেসেঞ্জার গ্রাহক",
+    "messengerSendLink": "লিংক পাঠান",
+    "messengerSending": "পাঠানো হচ্ছে...",
+    "messengerLinkSent": "{name}-কে অর্ডার লিংক পাঠানো হয়েছে।",
+    "messengerSendFailed": "অর্ডার লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।"
   },
   "AcceptInvitation": {
     "title": "ব্যবসার আমন্ত্রণ",

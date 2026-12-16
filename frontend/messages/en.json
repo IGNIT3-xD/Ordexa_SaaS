@@ -577,7 +577,22 @@
     "metaPageNameLabel": "Connected page",
     "metaPageIdLabel": "Page ID",
     "metaConnectedAtLabel": "Connected on",
-    "metaNotConnectedDesc": "No Facebook page is connected yet."
+    "metaNotConnectedDesc": "No Facebook page is connected yet.",
+    "sendViaMessenger": "Send via Messenger",
+    "messengerDialogTitle": "Send order link",
+    "messengerDialogDesc": "Pick the customer you're chatting with. They'll receive a personal order link in Messenger.",
+    "messengerSearchPlaceholder": "Search by name or PSID",
+    "messengerLoading": "Loading customers...",
+    "messengerLoadError": "Couldn't load Messenger customers.",
+    "messengerRetry": "Try again",
+    "messengerNoContacts": "No Messenger customers yet",
+    "messengerNoContactsDesc": "People who message your Facebook Page will appear here automatically.",
+    "messengerNoMatch": "No customers match your search.",
+    "messengerUnknownCustomer": "Messenger customer",
+    "messengerSendLink": "Send link",
+    "messengerSending": "Sending...",
+    "messengerLinkSent": "Order link sent to {name}.",
+    "messengerSendFailed": "Couldn't send the order link. Please try again."
   },
   "AcceptInvitation": {
     "title": "Business invitation",

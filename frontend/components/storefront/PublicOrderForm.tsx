@@ -129,11 +129,14 @@ export function PublicOrderForm({ token }: { token: string }) {
         setSubmitError(null)
         if (!validate() || submit.isPending) return
 
+        const psid = new URLSearchParams(window.location.search).get("psid")?.trim()
+
         try {
             await submit.mutateAsync({
                 customerName: customerName.trim(),
                 customerPhone: customerPhone.trim(),
                 deliveryAddress: deliveryAddress.trim(),
+                ...(psid ? { psid } : {}),
                 items: selectedItems.map((item) => ({
                     variantId: item.variant.id,
                     quantity: item.quantity,

@@ -18,6 +18,7 @@ model Business {
     courierConnections CourierConnection[]
     subscription       Subscription?
     socialConnection   SocialConnection?
+    messengerContacts  MessengerContact[]
 
     @@map("businesses")
 }
