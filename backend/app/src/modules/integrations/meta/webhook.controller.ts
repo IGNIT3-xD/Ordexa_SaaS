@@ -1,6 +1,9 @@
 import { type Request, type Response } from "express";
-import { env } from "../../../config/env.js";
 import crypto from "node:crypto";
+import { env } from "../../../config/env.js";
+import { prisma } from "../../../lib/prisma.js";
+import { decrypt } from "../../../lib/encryption.js";
+import { MetaAdapter } from "./meta.adapter.js";
 
 // Meta calls this GET endpoint once to verify the webhook
 export const verifyWebhook = (req: Request, res: Response) => {
@@ -14,6 +17,56 @@ export const verifyWebhook = (req: Request, res: Response) => {
     } else {
         res.sendStatus(403);
     }
+};
+
+const saveInboundContact = async (
+    pageId: string,
+    psid: string,
+    text: string,
+    timestamp: unknown
+) => {
+    const connection = await prisma.socialConnection.findFirst({
+        where: { pageId },
+        select: { businessId: true, pageAccessToken: true },
+    });
+
+    if (!connection) return;
+
+    const parsedTime =
+        typeof timestamp === "number" ? new Date(timestamp) : new Date();
+    const lastMessageAt = Number.isNaN(parsedTime.getTime()) ? new Date() : parsedTime;
+    const lastMessage = text ? text.slice(0, 500) : null;
+
+    const existing = await prisma.messengerContact.findUnique({
+        where: { businessId_psid: { businessId: connection.businessId, psid } },
+        select: { id: true },
+    });
+
+    if (!existing) {
+        const name = await MetaAdapter.getUserProfile(
+            decrypt(connection.pageAccessToken),
+            psid
+        );
+
+        await prisma.messengerContact.upsert({
+            where: { businessId_psid: { businessId: connection.businessId, psid } },
+            update: { pageId, lastMessage, lastMessageAt },
+            create: {
+                businessId: connection.businessId,
+                pageId,
+                psid,
+                name,
+                lastMessage,
+                lastMessageAt,
+            },
+        });
+        return;
+    }
+
+    await prisma.messengerContact.update({
+        where: { id: existing.id },
+        data: { pageId, lastMessage, lastMessageAt },
+    });
 };
 
 // Meta calls this POST endpoint on every message
@@ -56,15 +109,29 @@ export const handleWebhook = async (req: any, res: Response) => {
             if (!entry.messaging) continue;
 
             for (const webhookEvent of entry.messaging) {
-                if (webhookEvent.message) {
-                    const senderPsid = webhookEvent.sender.id;
-                    const pageId = webhookEvent.recipient.id;
-                    const messageText = webhookEvent.message.text;
+                if (!webhookEvent.message) continue;
 
-                    console.log(`\n\n🎯🎯🎯 [WEBHOOK] RECEIVED MESSAGE!`);
-                    console.log(`📱 Sender PSID: ${senderPsid}`);
-                    console.log(`📄 Text: "${messageText}"`);
-                    console.log(`🏢 Page ID: ${pageId}\n\n`);
+                const senderPsid = webhookEvent.sender.id;
+                const pageId = webhookEvent.recipient.id;
+                const messageText = webhookEvent.message.text;
+
+                console.log(`\n\n🎯🎯🎯 [WEBHOOK] RECEIVED MESSAGE!`);
+                console.log(`📱 Sender PSID: ${senderPsid}`);
+                console.log(`📄 Text: "${messageText}"`);
+                console.log(`🏢 Page ID: ${pageId}\n\n`);
+
+                // Echoes are the page's own outgoing messages, not customers.
+                if (webhookEvent.message.is_echo) continue;
+
+                try {
+                    await saveInboundContact(
+                        pageId,
+                        senderPsid,
+                        messageText ?? "",
+                        webhookEvent.timestamp
+                    );
+                } catch (error: any) {
+                    console.error("❌ [WEBHOOK] Failed to save Messenger contact:", error.message);
                 }
             }
         }

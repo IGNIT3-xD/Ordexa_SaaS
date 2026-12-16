@@ -69,6 +69,25 @@ export class MetaAdapter {
         }
     }
 
+    static async getUserProfile(pageAccessToken: string, psid: string) {
+        try {
+            const response = await axios.get(`${this.baseUrl}/${psid}`, {
+                params: {
+                    fields: "first_name,last_name",
+                    access_token: pageAccessToken,
+                },
+                timeout: 5000,
+            });
+            const name = [response.data?.first_name, response.data?.last_name]
+                .filter(Boolean)
+                .join(" ")
+                .trim();
+            return name || null;
+        } catch {
+            return null;
+        }
+    }
+
     static async getLongLivedUserToken(shortLivedToken: string) {
         try {
             const response = await axios.get(`${this.baseUrl}/oauth/access_token`, {

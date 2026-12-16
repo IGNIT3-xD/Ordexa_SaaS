@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { isAxiosError } from "axios"
 import { useTranslations } from "next-intl"
-import { Copy, ExternalLink, Link2, Plus, RefreshCw } from "lucide-react"
+import { Copy, ExternalLink, Link2, Plus, RefreshCw, Send } from "lucide-react"
 import { toast } from "sonner"
 
 import {
@@ -36,6 +36,7 @@ import {
 } from "@/hooks/useOrderForm"
 import { getPublicOrderUrl } from "@/lib/public-order-url"
 import { createFormSchema } from "@/schema/order/form.schema"
+import { SendOrderLinkDialog } from "@/components/dashboard/settings/SendOrderLinkDialog"
 
 const publicUrl = (token: string) => getPublicOrderUrl(token)
 
@@ -232,6 +233,16 @@ function FormRow({
 
                     {canManage ? (
                         <>
+                            <SendOrderLinkDialog
+                                formId={form.id}
+                                businessId={businessId}
+                                trigger={
+                                    <Button variant="outline" size="sm">
+                                        <Send className="size-4" />
+                                        {t("sendViaMessenger")}
+                                    </Button>
+                                }
+                            />
                             <Button
                                 variant="outline"
                                 size="sm"

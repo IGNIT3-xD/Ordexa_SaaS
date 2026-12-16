@@ -39,6 +39,7 @@ export interface PublicOrderInput {
     customerName: string
     customerPhone: string
     deliveryAddress: string
+    psid?: string
     items: PublicOrderItemInput[]
 }
 

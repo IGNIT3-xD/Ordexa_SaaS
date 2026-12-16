@@ -1,7 +1,13 @@
 import { Router } from "express";
 import { protect } from "../../../middleware/auth.middleware.js";
 import { requireRole, resolveBusiness } from "../../../middleware/tenant.middleware.js";
-import { connectMeta, getMetaStatus, metaCallback } from "./meta.controller.js";
+import {
+    connectMeta,
+    getMetaStatus,
+    listMessengerContacts,
+    metaCallback,
+    sendOrderLinkToContact,
+} from "./meta.controller.js";
 import { handleWebhook, verifyWebhook } from "./webhook.controller.js";
 import { Role } from "../../../../generated/prisma/enums.js";
 
@@ -16,6 +22,14 @@ router.get("/connect", protect, resolveBusiness, requireRole([Role.OWNER]), conn
 router.get("/webhook", verifyWebhook);
 router.post("/webhook", handleWebhook);
 router.get("/status", protect, resolveBusiness, getMetaStatus);
+router.get("/contacts", protect, resolveBusiness, listMessengerContacts);
+router.post(
+    "/order-forms/:formId/send-link",
+    protect,
+    resolveBusiness,
+    requireRole([Role.OWNER, Role.MANAGER]),
+    sendOrderLinkToContact
+);
 
 // router.post("/test-notification", protect, resolveBusiness, async (req, res) => {
 //     const { psid } = req.body;
