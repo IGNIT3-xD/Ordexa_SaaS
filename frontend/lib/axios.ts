@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { isAxiosError } from 'axios'
 
 export const api = axios.create({
     // Always hit our own `/api` route handler, which proxies to the real backend.
@@ -84,6 +84,7 @@ api.interceptors.response.use(
 
         if (error.response?.status === 401 && !originalRequest._retry) {
             if (isRefreshing) {
+                originalRequest._retry = true;
                 return new Promise((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
                 })
@@ -101,10 +102,17 @@ api.interceptors.response.use(
             } catch (refreshError) {
                 processQueue(refreshError);
 
+                // Only a definitive auth rejection means the session is dead.
+                // Network blips and 5xx responses should not log the user out.
+                const refreshStatus = isAxiosError(refreshError)
+                    ? refreshError.response?.status
+                    : undefined;
+                const sessionRejected = refreshStatus === 401 || refreshStatus === 403;
+
                 // Only redirect from protected pages. On public pages a failed
                 // refresh just means "logged out" — stay put and let the UI
                 // render its logged-out state.
-                if (typeof window !== "undefined") {
+                if (sessionRejected && typeof window !== "undefined") {
                     const { pathname } = window.location;
                     const isProtectedPath =
                         pathname.includes("/dashboard") ||

@@ -164,19 +164,12 @@ export class AuthService {
             throw new ApiError(401, "Invalid or expired refresh token");
         }
 
-        // Generate new tokens
         const newAccessToken = generateAccessToken(session.user.id);
-        const newRefreshToken = generateRefreshToken(session.user.id, session.id);
 
-        // Update session with new hash (Rotation)
-        const newRefreshHash = createHash("sha256").update(newRefreshToken).digest("hex");
-
-        await prisma.userSession.update({
-            where: { id: session.id },
-            data: { refreshHash: newRefreshHash, expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
-        });
-
-        return { newAccessToken, newRefreshToken };
+        // Keep the same refresh token for the session lifetime. Rotating the
+        // stored hash here lets concurrent refreshes (multiple tabs/requests)
+        // invalidate each other and log the user out at the 15-minute mark.
+        return { newAccessToken, refreshToken };
     }
 
     static async forgotPassword(email: string) {

@@ -15,7 +15,54 @@ const cookieOptions = {
 
 const accessTokenOptions = {
     ...cookieOptions,
-    maxAge: 24 * 60 * 60 * 1000,
+    maxAge: 15 * 60 * 1000,
+};
+
+// Older builds stored the refresh cookie under /api/auth. Browsers prefer the
+// more specific path when duplicate names exist, so a stale legacy cookie can
+// shadow the current "/" cookie and make silent refresh fail. Clear both.
+const LEGACY_AUTH_PATH = "/api/auth";
+
+const clearLegacyAuthCookies = (res: Response) => {
+    res.clearCookie("accessToken", { ...cookieOptions, path: LEGACY_AUTH_PATH });
+    res.clearCookie("refreshToken", { ...cookieOptions, path: LEGACY_AUTH_PATH });
+};
+
+const clearAuthCookies = (res: Response) => {
+    res.clearCookie("accessToken", { ...cookieOptions, path: "/" });
+    res.clearCookie("refreshToken", { ...cookieOptions, path: "/" });
+    clearLegacyAuthCookies(res);
+};
+
+// Read every refreshToken value the browser sent (duplicates included) instead
+// of trusting cookie-parser, which only keeps the first occurrence.
+const readRefreshTokens = (req: Request): string[] => {
+    const tokens = new Set<string>();
+    const add = (value: unknown) => {
+        if (typeof value !== "string") return;
+        const trimmed = value.trim();
+        if (trimmed) tokens.add(trimmed);
+    };
+
+    add(req.cookies?.refreshToken);
+
+    const header = req.headers.cookie;
+    if (header) {
+        for (const part of header.split(";")) {
+            const separator = part.indexOf("=");
+            if (separator === -1) continue;
+            if (part.slice(0, separator).trim() !== "refreshToken") continue;
+
+            const rawValue = part.slice(separator + 1).trim();
+            try {
+                add(decodeURIComponent(rawValue));
+            } catch {
+                add(rawValue);
+            }
+        }
+    }
+
+    return [...tokens];
 };
 
 const refreshTokenOptions = {
@@ -47,6 +94,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
     const result = await AuthService.login({ email, password });
 
     // Attach cookies to the response
+    clearLegacyAuthCookies(res);
     res.cookie("accessToken", result.accessToken, accessTokenOptions);
     res.cookie("refreshToken", result.refreshToken, refreshTokenOptions);
 
@@ -63,44 +111,55 @@ export const verifyEmail = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const logout = asyncHandler(async (req: Request, res: Response) => {
-    const refreshToken = req.cookies?.refreshToken || req.body.refreshToken;
-
-    if (!refreshToken) {
-        throw new ApiError(400, "Refresh token required");
+    const tokens = readRefreshTokens(req);
+    if (typeof req.body?.refreshToken === "string" && req.body.refreshToken.trim()) {
+        tokens.push(req.body.refreshToken.trim());
     }
 
-    await AuthService.logout(refreshToken);
+    // Revoke every session referenced by the browser's cookies (including
+    // legacy-path duplicates). Logout is idempotent.
+    for (const token of tokens) {
+        await AuthService.logout(token);
+    }
 
-    // Clear the cookies (paths must match how they were set)
-    res.clearCookie("accessToken", { path: "/" });
-    res.clearCookie("refreshToken", { path: "/" });
+    clearAuthCookies(res);
 
     res.json({ message: "Logged out successfully" });
 });
 
 export const refresh = asyncHandler(async (req: Request, res: Response) => {
-    const refreshToken = req.cookies?.refreshToken;
+    const tokens = readRefreshTokens(req);
 
-    if (!refreshToken) {
+    if (tokens.length === 0) {
         throw new ApiError(401, "No refresh token provided");
     }
 
-    try {
-        const result = await AuthService.refresh(refreshToken);
+    let result: { newAccessToken: string; refreshToken: string } | null = null;
 
-        // Set new cookies
-        res.cookie("accessToken", result.newAccessToken, accessTokenOptions);
-        res.cookie("refreshToken", result.newRefreshToken, refreshTokenOptions);
-
-        res.json({ message: "Token refreshed" });
-    } catch (error) {
-        // Dead session (expired/revoked/rotated): clear both cookies so the
-        // frontend middleware stops treating this browser as logged in —
-        // otherwise it bounces forever between dashboard and login.
-        res.clearCookie("accessToken", { path: "/" });
-        res.clearCookie("refreshToken", { path: "/" });
-        throw error;
+    // Try every refresh cookie value in case duplicates from different paths
+    // were sent. The first one backed by a live session wins.
+    for (const token of tokens) {
+        try {
+            result = await AuthService.refresh(token);
+            break;
+        } catch {
+            continue;
+        }
     }
+
+    if (!result) {
+        // Dead session (expired/revoked): clear cookies so the frontend
+        // middleware stops treating this browser as logged in — otherwise it
+        // bounces forever between dashboard and login.
+        clearAuthCookies(res);
+        throw new ApiError(401, "Invalid or expired refresh token");
+    }
+
+    clearLegacyAuthCookies(res);
+    res.cookie("accessToken", result.newAccessToken, accessTokenOptions);
+    res.cookie("refreshToken", result.refreshToken, refreshTokenOptions);
+
+    res.json({ message: "Token refreshed" });
 });
 
 export const forgotPassword = asyncHandler(async (req: Request, res: Response) => {
